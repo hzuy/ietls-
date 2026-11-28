@@ -117,6 +117,9 @@ describe('Home Page Standardization', () => {
     const speakingTabBtn = screen.getByRole('button', { name: 'Speaking' })
     fireEvent.click(speakingTabBtn)
     expect(screen.getAllByText('Speaking Part 2 Cue Card').length).toBeGreaterThan(0)
+    const speakingMeta = screen.getByText('Part 1, 2, 3').closest('p')
+    expect(speakingMeta?.className).toContain('whitespace-nowrap')
+    expect(speakingMeta?.className).not.toContain('flex-wrap')
   })
 
   it('does not show resume card when there is no draft', async () => {

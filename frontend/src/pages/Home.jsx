@@ -102,6 +102,7 @@ function CompactBookScrollList({ books, onBookClick }) {
 function ItemCoverCard({
   title,
   subtitle,
+  subtitleTitle,
   actionText = 'Xem bài test',
   coverImageUrl,
   fallbackSkill,
@@ -113,10 +114,10 @@ function ItemCoverCard({
   return (
     <div
       onClick={onClick}
-      className="group w-full max-w-[252px] flex flex-col transition-all duration-200 cursor-pointer"
+      className="group w-full max-w-[252px] h-full flex flex-col transition-all duration-200 cursor-pointer"
     >
       {/* Cover — chuẩn tỷ lệ 3:2 kích thước 252x168 px, nền #E3E7ED */}
-      <div className="w-full aspect-[3/2] rounded-xl overflow-hidden border border-zinc-200/90 bg-[#E3E7ED] dark:bg-zinc-800 shadow-2xs group-hover:shadow-md group-hover:border-zinc-400 transition-all duration-300 relative flex items-center justify-center">
+      <div className="w-full aspect-[3/2] rounded-xl overflow-hidden border border-zinc-200/90 bg-[#E3E7ED] dark:bg-zinc-800 shadow-2xs group-hover:shadow-md group-hover:border-zinc-400 transition-all duration-300 relative flex items-center justify-center shrink-0">
         {hasImage ? (
           <img
             src={resolveImg(coverImageUrl)}
@@ -148,18 +149,21 @@ function ItemCoverCard({
         )}
       </div>
 
-      {/* Info — tên bài, thông tin tóm tắt và link hành động đồng bộ BookCard */}
-      <div className="mt-2.5 text-left flex flex-col">
+      {/* Info — tên bài, thông tin tóm tắt 1 dòng và link hành động đồng bộ BookCard */}
+      <div className="mt-2.5 text-left flex flex-col flex-1 min-w-0">
         <h3
           className="text-sm sm:text-[15px] font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-zinc-700 transition-colors line-clamp-1"
           title={title}
         >
           {title}
         </h3>
-        <p className="text-[13px] sm:text-[13.5px] font-medium text-zinc-500 dark:text-zinc-400 mt-1 flex items-center gap-1.5 flex-wrap">
+        <p
+          className="text-[13px] sm:text-[13.5px] font-medium text-zinc-500 dark:text-zinc-400 mt-1 flex items-center gap-1.5 whitespace-nowrap overflow-hidden"
+          title={subtitleTitle}
+        >
           {subtitle}
         </p>
-        <div className="mt-1.5 text-[13px] sm:text-[13.5px] font-semibold text-rose-600 dark:text-rose-400 group-hover:text-rose-700 flex items-center gap-1">
+        <div className="mt-auto pt-1.5 text-[13px] sm:text-[13.5px] font-semibold text-rose-600 dark:text-rose-400 group-hover:text-rose-700 flex items-center gap-1">
           <span>{actionText}</span>
           <span className="transition-transform duration-200 group-hover:translate-x-0.5 font-bold">›</span>
         </div>
@@ -630,11 +634,12 @@ export default function Home() {
                       title={item.title}
                       subtitle={
                         <>
-                          <span>{item.questionCount ? `${item.questionCount} câu hỏi` : 'Luyện tập'}</span>
-                          <span className="text-zinc-300 dark:text-zinc-600">·</span>
-                          <span>{item.level || (practiceSkillTab === 'reading' ? 'Reading' : 'Listening')}</span>
+                          <span className="shrink-0">{item.questionCount ? `${item.questionCount} câu hỏi` : 'Luyện tập'}</span>
+                          <span className="text-zinc-300 dark:text-zinc-600 shrink-0">·</span>
+                          <span className="truncate min-w-0">{item.level || (practiceSkillTab === 'reading' ? 'Reading' : 'Listening')}</span>
                         </>
                       }
+                      subtitleTitle={`${item.questionCount ? `${item.questionCount} câu hỏi` : 'Luyện tập'} · ${item.level || (practiceSkillTab === 'reading' ? 'Reading' : 'Listening')}`}
                       actionText="Xem bài test"
                       coverImageUrl={item.thumbnailUrl}
                       fallbackSkill={practiceSkillTab}
@@ -706,38 +711,46 @@ export default function Home() {
               ) : (
                 <CompactItemScrollList
                   items={referenceTab === 'writing' ? writingSamples : speakingSamples}
-                  renderItem={(item) => (
-                    <ItemCoverCard
-                      title={item.title}
-                      subtitle={
-                        referenceTab === 'writing' ? (
-                          <>
-                            <span>
-                              {item.level
-                                ? item.level.toLowerCase() === 'task1'
-                                  ? 'Task 1'
-                                  : item.level.toLowerCase() === 'task2'
-                                  ? 'Task 2'
-                                  : item.level
-                                : 'Writing'}
-                            </span>
-                            <span className="text-zinc-300 dark:text-zinc-600">·</span>
-                            <span>{item.examType || 'Band 8.0+'}</span>
-                          </>
-                        ) : (
-                          <>
-                            <span>{item.examType || 'Part 1, 2, 3'}</span>
-                            <span className="text-zinc-300 dark:text-zinc-600">·</span>
-                            <span>Band 8.0+</span>
-                          </>
-                        )
-                      }
-                      actionText="Xem bài mẫu"
-                      coverImageUrl={item.thumbnailUrl}
-                      fallbackSkill={referenceTab}
-                      onClick={() => navigate(`/samples/${referenceTab}/${item.id}`)}
-                    />
-                  )}
+                  renderItem={(item) => {
+                    const writingLevelLabel = item.level
+                      ? item.level.toLowerCase() === 'task1'
+                        ? 'Task 1'
+                        : item.level.toLowerCase() === 'task2'
+                        ? 'Task 2'
+                        : item.level
+                      : 'Writing'
+                    const writingTypeLabel = item.examType || 'Band 8.0+'
+                    const speakingTypeLabel = item.examType || 'Part 1, 2, 3'
+                    return (
+                      <ItemCoverCard
+                        title={item.title}
+                        subtitle={
+                          referenceTab === 'writing' ? (
+                            <>
+                              <span className="shrink-0">{writingLevelLabel}</span>
+                              <span className="text-zinc-300 dark:text-zinc-600 shrink-0">·</span>
+                              <span className="truncate min-w-0">{writingTypeLabel}</span>
+                            </>
+                          ) : (
+                            <>
+                              <span className="truncate min-w-0">{speakingTypeLabel}</span>
+                              <span className="text-zinc-300 dark:text-zinc-600 shrink-0">·</span>
+                              <span className="shrink-0">Band 8.0+</span>
+                            </>
+                          )
+                        }
+                        subtitleTitle={
+                          referenceTab === 'writing'
+                            ? `${writingLevelLabel} · ${writingTypeLabel}`
+                            : `${speakingTypeLabel} · Band 8.0+`
+                        }
+                        actionText="Xem bài mẫu"
+                        coverImageUrl={item.thumbnailUrl}
+                        fallbackSkill={referenceTab}
+                        onClick={() => navigate(`/samples/${referenceTab}/${item.id}`)}
+                      />
+                    )
+                  }}
                   emptyText={`Chưa có bài mẫu ${referenceTab === 'writing' ? 'Writing' : 'Speaking'}`}
                 />
               )}
