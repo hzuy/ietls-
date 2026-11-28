@@ -60,13 +60,11 @@ export default function SamplesPage({ skill }) {
 
   const [searchParams, setSearchParams] = useSearchParams()
   const [samples, setSamples] = useState([])
-  const [examTypes, setExamTypes] = useState([])
   const [pagination, setPagination] = useState({ page: 1, pageSize: PAGE_SIZE, total: 0, totalPages: 0 })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
   const selectedLevel = searchParams.get(meta.paramKey) || ''
-  const selectedType = searchParams.get('type') || ''
   const page = Math.max(1, Number.parseInt(searchParams.get('page') || '1', 10) || 1)
   const searchQuery = searchParams.get('q') || ''
   const [searchValue, setSearchValue] = useState(searchQuery)
@@ -94,16 +92,15 @@ export default function SamplesPage({ skill }) {
     const query = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) })
     if (searchQuery) query.set('search', searchQuery)
     if (selectedLevel) query.set('level', selectedLevel)
-    if (selectedType) query.set('type', selectedType)
     fetch(`${API_BASE}/samples/${skill}?${query}`, { signal: controller.signal })
       .then(r => {
         if (!r.ok) throw new Error('API Error')
         return r.json()
       })
-      .then(data => { setSamples(data.items || []); setExamTypes(data.examTypes || []); setPagination(data.pagination || { page: 1, total: data.length, totalPages: 1 }); setLoading(false) })
+      .then(data => { setSamples(data.items || []); setPagination(data.pagination || { page: 1, total: data.length, totalPages: 1 }); setLoading(false) })
       .catch(err => { if (err.name !== 'AbortError') { setError(true); setLoading(false) } })
     return () => controller.abort()
-  }, [skill, meta.title, page, searchQuery, selectedLevel, selectedType])
+  }, [skill, meta.title, page, searchQuery, selectedLevel])
 
   const setFilter = (key, value) => {
     const next = new URLSearchParams(searchParams)
@@ -137,7 +134,7 @@ export default function SamplesPage({ skill }) {
         {/* Sidebar */}
         <Card as="aside" className="w-full p-4 md:w-56 md:shrink-0 md:p-5 md:sticky md:top-24">
           {/* Level filter (Task/Part) */}
-          <div className="mb-4 md:mb-6">
+          <div>
             <p className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider ml-1 mb-3">{meta.groupLabel}</p>
             <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] md:flex-col md:overflow-visible">
               <FilterBtn active={!selectedLevel} onClick={() => setFilter(meta.paramKey, '')}>Tất cả</FilterBtn>
@@ -148,21 +145,6 @@ export default function SamplesPage({ skill }) {
               ))}
             </div>
           </div>
-
-          {/* Dạng bài filter */}
-          {examTypes.length > 0 && (
-            <div>
-              <p className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider ml-1 mb-3">Dạng bài</p>
-              <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] md:flex-col md:overflow-visible">
-                <FilterBtn active={!selectedType} onClick={() => setFilter('type', '')}>Tất cả</FilterBtn>
-                {examTypes.map(t => (
-                  <FilterBtn key={t} active={selectedType === t} onClick={() => setFilter('type', selectedType === t ? '' : t)}>
-                    {t}
-                  </FilterBtn>
-                ))}
-              </div>
-            </div>
-          )}
         </Card>
 
         {/* Grid */}

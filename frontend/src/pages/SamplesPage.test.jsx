@@ -54,7 +54,7 @@ describe('SamplesPage', () => {
     expect(screen.getByText('Trang 2 / 3')).toBeInTheDocument()
   })
 
-  it('keeps filters in the left column without a filter icon or active-filter chips below search', async () => {
+  it('keeps only the Task/Part filter in the left column without Dạng bài filter or active-filter chips', async () => {
     render(
       <MemoryRouter initialEntries={['/writing-samples?task=task2&type=Opinion%20essay']}>
         <Routes><Route path="/writing-samples" element={<SamplesPage skill="writing" />} /></Routes>
@@ -62,11 +62,15 @@ describe('SamplesPage', () => {
     )
 
     await screen.findAllByText('Education and technology')
-    expect(screen.getByText('Dạng bài')).toBeInTheDocument()
+    expect(screen.getByText('Task')).toBeInTheDocument()
+    expect(screen.queryByText('Dạng bài')).not.toBeInTheDocument()
     expect(screen.queryByText('Bộ lọc')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Task 2 ×' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Opinion essay ×' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Xóa tất cả' })).not.toBeInTheDocument()
+    const requestedUrl = new URL(globalThis.fetch.mock.calls[0][0])
+    expect(requestedUrl.searchParams.get('level')).toBe('task2')
+    expect(requestedUrl.searchParams.get('type')).toBeNull()
   })
 
   it('debounces title search and sends the query to the API', async () => {
