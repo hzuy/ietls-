@@ -164,6 +164,7 @@ export default function SampleManager({ kind }) {
   const [view, setView] = useState('list')
   const [editing, setEditing] = useState(null)
   const [form, setForm] = useState(EMPTY_FORM)
+  const [formError, setFormError] = useState('')
   const [saving, setSaving] = useState(false)
   const [delConfirm, setDelConfirm] = useState(null)
   const [deleting, setDeleting] = useState(false)
@@ -241,6 +242,7 @@ export default function SampleManager({ kind }) {
     setView('list')
     setEditing(null)
     setForm(EMPTY_FORM)
+    setFormError('')
     setDelConfirm(null)
     setIsDirty(false)
     pristineRef.current = ''
@@ -248,7 +250,7 @@ export default function SampleManager({ kind }) {
 
   const openAdd = () => {
     pristineRef.current = formSig(EMPTY_FORM)
-    setForm(EMPTY_FORM); setEditing(null); setIsDirty(false); setView('form')
+    setForm(EMPTY_FORM); setFormError(''); setEditing(null); setIsDirty(false); setView('form')
   }
 
   const openEdit = async (item) => {
@@ -259,6 +261,7 @@ export default function SampleManager({ kind }) {
       const next = { title: data.title, level: data.level || '', examType: data.examType || '', content: data.content || '', tagInput: '', tags: cfg.showTags ? (data.tags || []) : [], thumbnailUrl: data.thumbnailUrl, thumbPreview: resolveImg(data.thumbnailUrl), thumbFile: null }
       pristineRef.current = formSig(next)
       setForm(next)
+      setFormError('')
       setEditing(data); setIsDirty(false); setView('form')
     } catch { showToast('Lỗi tải', 'error') }
     finally { setLoadingEditId(null) }
@@ -273,10 +276,21 @@ export default function SampleManager({ kind }) {
   const removeTag = (tag) => setForm(f => ({ ...f, tags: f.tags.filter(t => t !== tag) }))
 
   const handleSave = async () => {
-    if (!form.title.trim()) { showToast('Vui lòng nhập tên bài', 'error'); return }
-    // BUG-15: Validate content not empty
     const plainContent = form.content.replace(/<[^>]*>/g, '').trim()
-    if (!plainContent) { showToast('Vui lòng nhập nội dung bài mẫu', 'error'); return }
+    const missing = []
+    if (!form.title.trim()) missing.push(cfg.nameLabel)
+    if (!form.level) missing.push(cfg.taskFieldLabel)
+    if (!form.examType.trim()) missing.push('Dạng đề')
+    if (!plainContent) missing.push('Nội dung bài mẫu')
+    if (!form.thumbFile && !form.thumbnailUrl) missing.push('Ảnh bìa')
+
+    if (missing.length > 0) {
+      const msg = `Vui lòng nhập đầy đủ các mục còn thiếu: ${missing.join(', ')}`
+      setFormError(msg)
+      showToast(msg, 'error')
+      return
+    }
+    setFormError('')
     setSaving(true)
     try {
       // ── Bước 1: upload ảnh mới (nếu có) TRƯỚC — record chỉ ghi khi file đã lên xong ──
@@ -331,9 +345,15 @@ export default function SampleManager({ kind }) {
 
           {/* BUG-14: Draft banner */}
           <DraftBanner draft={draftBanner}
-            onRestore={() => { setForm(draftBanner.data); setDraftBanner(null) }}
+            onRestore={() => { setForm(draftBanner.data); setFormError(''); setDraftBanner(null) }}
             onDismiss={clearDraft} />
           {!draftBanner && <DraftSavedHint at={draftSavedAt} />}
+
+          {formError && (
+            <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+              {formError}
+            </div>
+          )}
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
             <div className="flex flex-col gap-4">
@@ -341,30 +361,30 @@ export default function SampleManager({ kind }) {
               <div className="bg-white rounded-2xl p-5 border border-zinc-200 shadow-xs">
                 <div className="mb-3.5">
                   <label className={labelBase}>{cfg.nameLabel} <span className={requiredMark}>*</span></label>
-                  <input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
+                  <input value={form.title} onChange={e => { setForm(f => ({ ...f, title: e.target.value })); setFormError('') }}
                     placeholder={cfg.namePlaceholder}
                     className={fieldBase} />
                 </div>
                 <div className="mb-3.5">
-                  <label className="block text-xs font-medium text-zinc-700 mb-1.5">{cfg.taskFieldLabel}</label>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1.5">{cfg.taskFieldLabel} <span className={requiredMark}>*</span></label>
                   <Select
                     ariaLabel={cfg.taskFieldLabel}
                     value={form.level}
-                    onChange={v => setForm(f => ({ ...f, level: v, examType: '' }))}
+                    onChange={v => { setForm(f => ({ ...f, level: v, examType: '' })); setFormError('') }}
                     options={cfg.tasks}
                   />
                 </div>
                 <div className="mb-3.5">
-                  <label className="block text-xs font-medium text-zinc-700 mb-1.5">Dạng đề</label>
+                  <label className="block text-xs font-medium text-zinc-700 mb-1.5">Dạng đề <span className={requiredMark}>*</span></label>
                   {cfg.examTypes && cfg.examTypes[form.level] ? (
                     <Select
                       ariaLabel="Dạng đề"
                       value={form.examType}
-                      onChange={v => setForm(f => ({ ...f, examType: v }))}
+                      onChange={v => { setForm(f => ({ ...f, examType: v })); setFormError('') }}
                       options={cfg.examTypes[form.level]}
                     />
                   ) : (
-                    <input value={form.examType} onChange={e => setForm(f => ({ ...f, examType: e.target.value }))}
+                    <input value={form.examType} onChange={e => { setForm(f => ({ ...f, examType: e.target.value })); setFormError('') }}
                       placeholder={cfg.examTypePlaceholder[form.level] || cfg.examTypePlaceholder['']}
                       className={fieldBase} />
                   )}
@@ -394,8 +414,8 @@ export default function SampleManager({ kind }) {
 
               {/* Rich text content */}
               <div className="bg-white rounded-2xl p-5 border border-zinc-200 shadow-xs">
-                <label className="block text-xs font-medium text-zinc-700 mb-2">Nội dung bài mẫu</label>
-                <RichTextEditor value={form.content} onChange={html => setForm(f => ({ ...f, content: html }))}
+                <label className="block text-xs font-medium text-zinc-700 mb-2">Nội dung bài mẫu <span className={requiredMark}>*</span></label>
+                <RichTextEditor value={form.content} onChange={html => { setForm(f => ({ ...f, content: html })); setFormError('') }}
                   maxHeight={520}
                   placeholder={cfg.contentPlaceholder} />
               </div>
@@ -404,8 +424,9 @@ export default function SampleManager({ kind }) {
             <div className="flex flex-col gap-3 lg:sticky lg:top-6 lg:self-start">
               <div className="bg-white rounded-2xl p-5 border border-zinc-200 shadow-xs">
                 <ThumbnailPicker
+                  required
                   preview={form.thumbPreview}
-                  onSelect={file => setForm(prev => ({ ...prev, thumbFile: file, thumbPreview: URL.createObjectURL(file) }))}
+                  onSelect={file => { setForm(prev => ({ ...prev, thumbFile: file, thumbPreview: URL.createObjectURL(file) })); setFormError('') }}
                   onClear={() => setForm(f => ({ ...f, thumbFile: null, thumbPreview: null, thumbnailUrl: null }))}
                 />
               </div>
