@@ -194,7 +194,7 @@ export function MobileFilterToggle({ open, onToggle, activeCount = 0, controlsId
 // ─── Ô upload ảnh bìa (dropzone + input hidden + hint tuỳ chọn) ──────────────
 // Component sở hữu file input + validateImageFile + alert lỗi; trang quyết định
 // làm gì với file hợp lệ (onSelect) và cách xoá (onClear).
-export function ThumbnailPicker({ preview, onSelect, onClear, hint }) {
+export function ThumbnailPicker({ preview, onSelect, onClear, hint, required = false }) {
   const { showToast } = useToast()
   const inputRef = useRef()
 
@@ -208,7 +208,9 @@ export function ThumbnailPicker({ preview, onSelect, onClear, hint }) {
 
   return (
     <>
-      <label className="block text-xs font-medium text-zinc-700 mb-1.5">Ảnh bìa</label>
+      <label className="block text-xs font-medium text-zinc-700 mb-1.5">
+        Ảnh bìa{required && <span className="text-red-500 ml-0.5">*</span>}
+      </label>
       {preview ? (
         <div className="relative mb-2">
           <img src={preview} alt="Xem trước ảnh bìa" className="w-full rounded-lg object-cover" style={{ aspectRatio: '16/9' }} />

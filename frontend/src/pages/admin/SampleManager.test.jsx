@@ -61,20 +61,28 @@ const KINDS = {
   writing: {
     listFn: 'getWritingSamples',
     createFn: 'createWritingSample',
+    uploadFn: 'uploadWritingSampleThumbnailFile',
     otherListFn: 'getSpeakingSamples',
     otherCreateFn: 'createSpeakingSample',
     titlePlaceholder: 'VD: Cambridge IELTS 19 — Task 1 Sample Answer',
     contentPlaceholder: 'Nhập nội dung bài mẫu Writing...',
     listHeading: 'Writing Samples',
+    levelLabel: 'Task',
+    levelOption: 'Task 1',
+    examTypeOption: 'Line Graph',
   },
   speaking: {
     listFn: 'getSpeakingSamples',
     createFn: 'createSpeakingSample',
+    uploadFn: 'uploadSpeakingSampleThumbnailFile',
     otherListFn: 'getWritingSamples',
     otherCreateFn: 'createWritingSample',
     titlePlaceholder: 'VD: Topic: Technology — Sample Answer Band 8',
     contentPlaceholder: 'Nhập nội dung bài mẫu Speaking (cue card, sample answer, tips...)',
     listHeading: 'Speaking Samples',
+    levelLabel: 'Part',
+    levelOption: 'Part 1',
+    examTypeOption: 'Leisure & Lifestyle',
   },
 }
 
@@ -82,10 +90,13 @@ describe('SampleManager — smoke (Giai đoạn 0)', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     localStorage.clear()
+    globalThis.URL.createObjectURL = vi.fn(() => 'blob:mock-thumb')
     sampleService.getWritingSamples.mockResolvedValue([])
     sampleService.getSpeakingSamples.mockResolvedValue([])
     sampleService.createWritingSample.mockResolvedValue({ id: 1 })
     sampleService.createSpeakingSample.mockResolvedValue({ id: 1 })
+    sampleService.uploadWritingSampleThumbnailFile.mockResolvedValue({ url: '/uploads/thumbnails/cover.jpg' })
+    sampleService.uploadSpeakingSampleThumbnailFile.mockResolvedValue({ url: '/uploads/thumbnails/cover.jpg' })
   })
 
   it.each(['writing', 'speaking'])(
@@ -101,31 +112,39 @@ describe('SampleManager — smoke (Giai đoạn 0)', () => {
   )
 
   it.each(['writing', 'speaking'])(
-    '%s: điền form tối thiểu → Lưu → gọi đúng create API với đúng body',
+    '%s: điền đủ các trường bắt buộc → Lưu → gọi đúng create API với đúng body',
     async (kind) => {
       const c = KINDS[kind]
-      render(<SampleManager kind={kind} />)
+      const { container } = render(<SampleManager kind={kind} />)
 
       // list → form
       fireEvent.click(await screen.findByRole('button', { name: '+ Thêm mới' }))
 
-      // Chỉ điền 2 trường bắt buộc: tên + nội dung.
       fireEvent.change(screen.getByPlaceholderText(c.titlePlaceholder), {
         target: { value: '  Bài mẫu test  ' },
       })
+      fireEvent.click(screen.getByLabelText(c.levelLabel))
+      fireEvent.click(screen.getByRole('option', { name: c.levelOption }))
+      fireEvent.click(screen.getByLabelText('Dạng đề'))
+      fireEvent.click(screen.getByRole('option', { name: c.examTypeOption }))
       fireEvent.change(screen.getByPlaceholderText(c.contentPlaceholder), {
-        target: { value: 'Nội dung bài mẫu tối thiểu.' },
+        target: { value: 'Nội dung bài mẫu đầy đủ.' },
+      })
+      const fileInput = container.querySelector('input[type="file"]')
+      fireEvent.change(fileInput, {
+        target: { files: [new File(['img'], 'cover.jpg', { type: 'image/jpeg' })] },
       })
 
       fireEvent.click(screen.getByRole('button', { name: 'Lưu' }))
 
       await waitFor(() => expect(sampleService[c.createFn]).toHaveBeenCalledTimes(1))
+      expect(sampleService[c.uploadFn]).toHaveBeenCalledTimes(1)
       expect(sampleService[c.createFn]).toHaveBeenCalledWith({
         title: 'Bài mẫu test',          // đã trim
-        level: null,
-        examType: null,
-        content: 'Nội dung bài mẫu tối thiểu.',
-        thumbnailUrl: null,
+        level: 'task1',
+        examType: c.examTypeOption,
+        content: 'Nội dung bài mẫu đầy đủ.',
+        thumbnailUrl: '/uploads/thumbnails/cover.jpg',
       })
       // Tags đã bỏ khỏi cả 2 kind → request không kèm field `tags`.
       expect(sampleService[c.createFn].mock.calls[0][0]).not.toHaveProperty('tags')
@@ -136,8 +155,47 @@ describe('SampleManager — smoke (Giai đoạn 0)', () => {
     },
   )
 
-  it('chặn Lưu khi thiếu nội dung (BUG-15) — không gọi create', async () => {
+  it('Speaking: chặn Lưu và báo rõ khi thiếu Part, Dạng đề, Ảnh bìa', async () => {
     render(
+      <ToastProvider>
+        <SampleManager kind="speaking" />
+      </ToastProvider>
+    )
+
+    fireEvent.click(await screen.findByRole('button', { name: '+ Thêm mới' }))
+    fireEvent.change(screen.getByPlaceholderText(KINDS.speaking.titlePlaceholder), {
+      target: { value: 'Speaking topic test' },
+    })
+    fireEvent.change(screen.getByPlaceholderText(KINDS.speaking.contentPlaceholder), {
+      target: { value: 'Sample speaking content' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('Vui lòng nhập đầy đủ các mục còn thiếu: Part, Dạng đề, Ảnh bìa')
+    expect(sampleService.createSpeakingSample).not.toHaveBeenCalled()
+  })
+
+  it('Writing: chặn Lưu và báo rõ khi thiếu Tên bài, Task, Dạng đề, Ảnh bìa', async () => {
+    render(
+      <ToastProvider>
+        <SampleManager kind="writing" />
+      </ToastProvider>
+    )
+
+    fireEvent.click(await screen.findByRole('button', { name: '+ Thêm mới' }))
+    fireEvent.change(screen.getByPlaceholderText(KINDS.writing.contentPlaceholder), {
+      target: { value: 'Nội dung bài viết nhưng thiếu các trường bắt buộc' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Lưu' }))
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('Vui lòng nhập đầy đủ các mục còn thiếu: Tên bài, Task, Dạng đề, Ảnh bìa')
+    expect(sampleService.createWritingSample).not.toHaveBeenCalled()
+  })
+
+  it('chặn Lưu khi thiếu nội dung (BUG-15) — không gọi create', async () => {
+    const { container } = render(
       <ToastProvider>
         <SampleManager kind="writing" />
       </ToastProvider>
@@ -147,26 +205,17 @@ describe('SampleManager — smoke (Giai đoạn 0)', () => {
     fireEvent.change(screen.getByPlaceholderText(KINDS.writing.titlePlaceholder), {
       target: { value: 'Chỉ có tên' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Lưu' }))
-
-    await waitFor(() => expect(screen.getByText('Vui lòng nhập nội dung bài mẫu')).toBeInTheDocument())
-    expect(sampleService.createWritingSample).not.toHaveBeenCalled()
-  })
-
-  it('chặn Lưu khi thiếu tiêu đề — không gọi create', async () => {
-    render(
-      <ToastProvider>
-        <SampleManager kind="writing" />
-      </ToastProvider>
-    )
-
-    fireEvent.click(await screen.findByRole('button', { name: '+ Thêm mới' }))
-    fireEvent.change(screen.getByPlaceholderText(KINDS.writing.contentPlaceholder), {
-      target: { value: 'Nội dung bài viết nhưng không có tên' },
+    fireEvent.click(screen.getByLabelText('Task'))
+    fireEvent.click(screen.getByRole('option', { name: 'Task 1' }))
+    fireEvent.click(screen.getByLabelText('Dạng đề'))
+    fireEvent.click(screen.getByRole('option', { name: 'Line Graph' }))
+    fireEvent.change(container.querySelector('input[type="file"]'), {
+      target: { files: [new File(['img'], 'cover.jpg', { type: 'image/jpeg' })] },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Lưu' }))
 
-    await waitFor(() => expect(screen.getByText('Vui lòng nhập tên bài')).toBeInTheDocument())
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('Vui lòng nhập đầy đủ các mục còn thiếu: Nội dung bài mẫu')
     expect(sampleService.createWritingSample).not.toHaveBeenCalled()
   })
 
