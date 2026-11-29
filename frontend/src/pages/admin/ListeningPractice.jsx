@@ -28,6 +28,7 @@ import {
 } from '../../utils/practiceConfig'
 import ImageWithFallback from '../../components/common/ImageWithFallback'
 import Select from '../../components/admin/Select'
+import Pagination from '../../components/admin/Pagination'
 import { AdminTableSkeleton } from '../../components/skeletons'
 import { showAlert } from '../../utils/alertUtils'
 import { useToast } from '../../context/ToastContext'
@@ -117,10 +118,20 @@ export default function ListeningPractice() {
   }, [list, search, filterStatus, sortBy])
 
   const hasActiveFilter = Boolean(search.trim() || filterStatus !== 'all' || sortBy !== 'newest')
+  const PAGE_SIZE = 10
+  const [page, setPage] = useState(1)
+  useEffect(() => { setPage(1) }, [search, filterStatus, sortBy])
+  const totalPages = Math.max(1, Math.ceil(filteredList.length / PAGE_SIZE))
+  const safePage = Math.min(page, totalPages)
+  const pagedList = useMemo(
+    () => filteredList.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE),
+    [filteredList, safePage]
+  )
   const resetFilters = () => {
     setSearch('')
     setFilterStatus('all')
     setSortBy('newest')
+    setPage(1)
   }
   const [generatingAI, setGeneratingAI] = useState(false)
   const [sourceGuardOpen, setSourceGuardOpen] = useState(false)
@@ -1072,6 +1083,7 @@ export default function ListeningPractice() {
                 </button>
               </div>
             ) : (
+              <>
               <div className="overflow-x-auto">
               <table className="rtable w-full">
                 <thead>
@@ -1085,7 +1097,7 @@ export default function ListeningPractice() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredList.map(item => (
+                  {pagedList.map(item => (
                     <tr key={item.id} className="border-b border-zinc-100 hover:bg-zinc-50 transition">
                       <td className="rt-thumb px-4 py-3">
                         <div style={{ width: 60, height: 40, borderRadius: 6, overflow: 'hidden', background: '#f4f4f5', border: '1px solid #e4e4e7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -1121,6 +1133,13 @@ export default function ListeningPractice() {
                 </tbody>
               </table>
               </div>
+              <Pagination
+                page={safePage}
+                pages={totalPages}
+                onChange={setPage}
+                summary={`Trang ${safePage} / ${totalPages} · ${filteredList.length} bài nghe`}
+              />
+              </>
             )}
           </div>
         )}

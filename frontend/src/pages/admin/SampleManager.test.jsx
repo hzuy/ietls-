@@ -409,4 +409,29 @@ describe('SampleManager — search, filter and sort', () => {
 
     expect(screen.getByText('Line Graph Population Growth')).toBeInTheDocument()
   })
+
+  it('paginates samples at 10 items per page and resets to page 1 on filter change', async () => {
+    const manySamples = Array.from({ length: 12 }, (_, idx) => ({
+      id: idx + 1,
+      title: `Writing Sample #${idx + 1}`,
+      level: idx % 2 === 0 ? 'task1' : 'task2',
+      examType: 'Line Graph',
+      tags: [],
+      createdAt: `2026-03-${String(20 - idx).padStart(2, '0')}`,
+    }))
+    sampleService.getWritingSamples.mockResolvedValue(manySamples)
+
+    render(<ToastProvider><SampleManager kind="writing" /></ToastProvider>)
+
+    expect(await screen.findByText('Writing Sample #1')).toBeInTheDocument()
+    expect(screen.getByText('Writing Sample #10')).toBeInTheDocument()
+    expect(screen.queryByText('Writing Sample #11')).not.toBeInTheDocument()
+    expect(screen.getByText('Trang 1 / 2 · 12 bài mẫu')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Trang 2' }))
+    expect(screen.getByText('Writing Sample #11')).toBeInTheDocument()
+    expect(screen.getByText('Writing Sample #12')).toBeInTheDocument()
+    expect(screen.queryByText('Writing Sample #1')).not.toBeInTheDocument()
+    expect(screen.getByText('Trang 2 / 2 · 12 bài mẫu')).toBeInTheDocument()
+  })
 })

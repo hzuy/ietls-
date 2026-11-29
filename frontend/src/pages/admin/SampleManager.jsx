@@ -8,6 +8,7 @@ import ImageWithFallback from '../../components/common/ImageWithFallback'
 import Select from '../../components/admin/Select'
 import { fieldBase, fieldSm, labelBase, requiredMark } from '../../components/admin/formField'
 import SearchField from '../../components/admin/SearchField'
+import Pagination from '../../components/admin/Pagination'
 import { AdminTableSkeleton } from '../../components/skeletons'
 import FetchingDim from '../../components/admin/FetchingDim'
 import { RotateCcw } from 'lucide-react'
@@ -211,10 +212,20 @@ export default function SampleManager({ kind }) {
   }, [list, search, filterLevel, sortBy])
 
   const hasActiveFilter = Boolean(search.trim() || filterLevel !== 'all' || sortBy !== 'newest')
+  const PAGE_SIZE = 10
+  const [page, setPage] = useState(1)
+  useEffect(() => { setPage(1) }, [kind, search, filterLevel, sortBy])
+  const totalPages = Math.max(1, Math.ceil(filteredList.length / PAGE_SIZE))
+  const safePage = Math.min(page, totalPages)
+  const pagedList = useMemo(
+    () => filteredList.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE),
+    [filteredList, safePage]
+  )
   const resetFilters = () => {
     setSearch('')
     setFilterLevel('all')
     setSortBy('newest')
+    setPage(1)
   }
 
   // Cảnh báo đóng tab / F5 khi form có thay đổi chưa lưu (in-app nav xử lý ở AdminLayout).
@@ -515,7 +526,7 @@ export default function SampleManager({ kind }) {
                   <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-zinc-500 ">HÀNH ĐỘNG</th>
                 </tr></thead>
                 <tbody>
-                  {filteredList.map(item => (
+                  {pagedList.map(item => (
                     <tr key={item.id} className="border-b border-zinc-100 hover:bg-zinc-50 transition">
                       <td className="rt-thumb px-4 py-3">
                         <div style={{ width: 60, height: 40, borderRadius: 8, overflow: 'hidden', background: '#f4f4f5', border: '1px solid #e4e4e7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -551,6 +562,12 @@ export default function SampleManager({ kind }) {
                 </tbody>
               </table>
               </div>
+              <Pagination
+                page={safePage}
+                pages={totalPages}
+                onChange={setPage}
+                summary={`Trang ${safePage} / ${totalPages} · ${filteredList.length} bài mẫu`}
+              />
               </FetchingDim>
             )}
           </div>
