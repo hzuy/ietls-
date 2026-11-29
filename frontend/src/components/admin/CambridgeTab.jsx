@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import api from '../../utils/axios'
-import { showAlert } from '../../utils/alertUtils'
+import { useToast } from '../../context/ToastContext'
 import { notifyTrashChanged } from '../../services/adminService'
 import { SeriesCard, SeriesDetailView } from './CambridgeBookComponents'
 import { BookOpen } from 'lucide-react'
@@ -22,15 +22,11 @@ function CambridgeTab({ initialSeriesList = [], onExamsChanged }) {
   const [newName, setNewName] = useState('')
   const [editId, setEditId] = useState(null)
   const [editName, setEditName] = useState('')
-  const [toast, setToast] = useState('')
   const [addingSeries, setAddingSeries] = useState(false)
   const [savingEdit, setSavingEdit] = useState(false)
+  const { showToast: pushToast } = useToast()
 
-  const showToast = (msg, type = 'success') => {
-    setToast(msg)
-    showAlert(msg, type)
-    setTimeout(() => setToast(''), 3500)
-  }
+  const showToast = (msg, type = 'success') => pushToast(msg, type)
 
   const fetchSeries = (silent = false) => {
     if (!silent && !cachedSeriesList && seriesList.length === 0) {
@@ -45,7 +41,7 @@ function CambridgeTab({ initialSeriesList = [], onExamsChanged }) {
       .catch(() => {
         const msg = 'Không tải được danh sách bộ đề. Tải lại trang hoặc thử lại.'
         setLoadError(msg)
-        showAlert(msg, 'error')
+        pushToast(msg, 'error')
       })
       .finally(() => setLoading(false))
   }
@@ -57,7 +53,7 @@ function CambridgeTab({ initialSeriesList = [], onExamsChanged }) {
       .catch(() => {
         const msg = 'Không tải được danh sách cuốn. Quay lại và thử lại.'
         setBooksError(msg)
-        showAlert(msg, 'error')
+        pushToast(msg, 'error')
       })
   }
 
@@ -118,109 +114,97 @@ function CambridgeTab({ initialSeriesList = [], onExamsChanged }) {
     } catch (err) { showToast(err.response?.data?.message || 'Lỗi xóa bộ đề', 'error') }
   }
 
-  const toastEl = toast && (
-    <div className="fixed bottom-4 right-4 bg-zinc-900 text-white text-sm px-4 py-2 rounded-xl shadow-lg z-[60]">
-      {toast}
-    </div>
-  )
-
   if (activeSeries) {
     return (
-      <>
-        {toastEl}
-        <SeriesDetailView
-          series={activeSeries}
-          books={activeBooks}
-          booksError={booksError}
-          onBack={() => { setActiveSeries(null); fetchSeries() }}
-          onBooksChanged={() => { fetchBooks(activeSeries.id); onExamsChanged?.() }}
-          showToast={showToast}
-        />
-      </>
+      <SeriesDetailView
+        series={activeSeries}
+        books={activeBooks}
+        booksError={booksError}
+        onBack={() => { setActiveSeries(null); fetchSeries() }}
+        onBooksChanged={() => { fetchBooks(activeSeries.id); onExamsChanged?.() }}
+        showToast={showToast}
+      />
     )
   }
 
   return (
-    <>
-      {toastEl}
-      <div className="space-y-5">
-        <div className="bg-white rounded-2xl p-5 border border-zinc-200 shadow-xs">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h3 className="text-sm font-semibold text-zinc-900">Quản lý IELTS Test</h3>
-            </div>
-            <button
-              onClick={() => setShowAdd(v => !v)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition shadow-sm"
-            >
-              + Thêm bộ đề mới
+    <div className="space-y-5">
+      <div className="bg-white rounded-2xl p-5 border border-zinc-200 shadow-xs">
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h3 className="text-sm font-semibold text-zinc-900">Quản lý IELTS Test</h3>
+          </div>
+          <button
+            onClick={() => setShowAdd(v => !v)}
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition shadow-sm"
+          >
+            + Thêm bộ đề mới
+          </button>
+        </div>
+
+        {showAdd && (
+          <div className="flex gap-2 mb-4">
+            <input
+              autoFocus
+              disabled={addingSeries}
+              className={`${fieldBase} flex-1`}
+              placeholder="Tên bộ đề (VD: IELTS Practice Test Plus)"
+              value={newName}
+              onChange={e => setNewName(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Enter') handleAddSeries(); if (e.key === 'Escape') { setShowAdd(false); setNewName('') } }}
+            />
+            <button onClick={handleAddSeries} disabled={addingSeries} className="px-3.5 py-2 rounded-lg bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition shadow-sm disabled:opacity-70 disabled:cursor-not-allowed">{addingSeries ? 'Đang tạo...' : 'Tạo'}</button>
+            <button onClick={() => { setShowAdd(false); setNewName('') }} disabled={addingSeries} className="px-3.5 py-2 rounded-lg border border-zinc-200 text-zinc-700 text-xs font-medium hover:bg-zinc-50 transition shadow-2xs disabled:opacity-50 disabled:cursor-not-allowed">Hủy</button>
+          </div>
+        )}
+
+        {loadError && (
+          <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg mb-4 text-xs">{loadError}</div>
+        )}
+
+        {loading ? (
+          <AdminGridSkeleton count={6} />
+        ) : seriesList.length === 0 && !loadError ? (
+          <div className="text-center py-12 border-2 border-dashed border-zinc-200 rounded-xl">
+            <BookOpen className="w-8 h-8 mx-auto mb-2 text-zinc-300 stroke-[1.5]" />
+            <p className="text-xs text-zinc-500 mb-4">Chưa có bộ đề nào</p>
+            <button onClick={() => setShowAdd(true)}
+              className="px-3.5 py-2 rounded-lg bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition shadow-sm">
+              + Tạo bộ đề đầu tiên
             </button>
           </div>
-
-          {showAdd && (
-            <div className="flex gap-2 mb-4">
-              <input
-                autoFocus
-                disabled={addingSeries}
-                className={`${fieldBase} flex-1`}
-                placeholder="Tên bộ đề (VD: IELTS Practice Test Plus)"
-                value={newName}
-                onChange={e => setNewName(e.target.value)}
-                onKeyDown={e => { if (e.key === 'Enter') handleAddSeries(); if (e.key === 'Escape') { setShowAdd(false); setNewName('') } }}
-              />
-              <button onClick={handleAddSeries} disabled={addingSeries} className="px-3.5 py-2 rounded-lg bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition shadow-sm disabled:opacity-70 disabled:cursor-not-allowed">{addingSeries ? 'Đang tạo...' : 'Tạo'}</button>
-              <button onClick={() => { setShowAdd(false); setNewName('') }} disabled={addingSeries} className="px-3.5 py-2 rounded-lg border border-zinc-200 text-zinc-700 text-xs font-medium hover:bg-zinc-50 transition shadow-2xs disabled:opacity-50 disabled:cursor-not-allowed">Hủy</button>
-            </div>
-          )}
-
-          {loadError && (
-            <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg mb-4 text-xs">{loadError}</div>
-          )}
-
-          {loading ? (
-            <AdminGridSkeleton count={6} />
-          ) : seriesList.length === 0 && !loadError ? (
-            <div className="text-center py-12 border-2 border-dashed border-zinc-200 rounded-xl">
-              <BookOpen className="w-8 h-8 mx-auto mb-2 text-zinc-300 stroke-[1.5]" />
-              <p className="text-xs text-zinc-500 mb-4">Chưa có bộ đề nào</p>
-              <button onClick={() => setShowAdd(true)}
-                className="px-3.5 py-2 rounded-lg bg-zinc-900 text-white text-xs font-medium hover:bg-zinc-800 transition shadow-sm">
-                + Tạo bộ đề đầu tiên
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {seriesList.map(s => (
-                editId === s.id ? (
-                  <div key={s.id} className="bg-white border border-zinc-400 rounded-2xl p-4 shadow-sm flex flex-col gap-2">
-                    <input
-                      autoFocus
-                      disabled={savingEdit}
-                      className={fieldBase}
-                      value={editName}
-                      onChange={e => setEditName(e.target.value)}
-                      onKeyDown={e => { if (e.key === 'Enter') handleEditSeries(s.id); if (e.key === 'Escape') setEditId(null) }}
-                    />
-                    <div className="flex gap-2">
-                      <button onClick={() => handleEditSeries(s.id)} disabled={savingEdit} className="flex-1 py-1.5 rounded-lg bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-800 transition shadow-sm disabled:opacity-70 disabled:cursor-not-allowed">{savingEdit ? 'Đang lưu...' : 'Lưu'}</button>
-                      <button onClick={() => setEditId(null)} disabled={savingEdit} className="py-1.5 px-3 rounded-lg border border-zinc-200 text-zinc-600 text-xs hover:bg-zinc-50 transition shadow-2xs disabled:opacity-50 disabled:cursor-not-allowed">Hủy</button>
-                    </div>
-                  </div>
-                ) : (
-                  <SeriesCard
-                    key={s.id}
-                    s={s}
-                    onManage={handleManage}
-                    onEdit={s => { setEditId(s.id); setEditName(s.name) }}
-                    onDelete={handleDeleteSeries}
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {seriesList.map(s => (
+              editId === s.id ? (
+                <div key={s.id} className="bg-white border border-zinc-400 rounded-2xl p-4 shadow-sm flex flex-col gap-2">
+                  <input
+                    autoFocus
+                    disabled={savingEdit}
+                    className={fieldBase}
+                    value={editName}
+                    onChange={e => setEditName(e.target.value)}
+                    onKeyDown={e => { if (e.key === 'Enter') handleEditSeries(s.id); if (e.key === 'Escape') setEditId(null) }}
                   />
-                )
-              ))}
-            </div>
-          )}
-        </div>
+                  <div className="flex gap-2">
+                    <button onClick={() => handleEditSeries(s.id)} disabled={savingEdit} className="flex-1 py-1.5 rounded-lg bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-800 transition shadow-sm disabled:opacity-70 disabled:cursor-not-allowed">{savingEdit ? 'Đang lưu...' : 'Lưu'}</button>
+                    <button onClick={() => setEditId(null)} disabled={savingEdit} className="py-1.5 px-3 rounded-lg border border-zinc-200 text-zinc-600 text-xs hover:bg-zinc-50 transition shadow-2xs disabled:opacity-50 disabled:cursor-not-allowed">Hủy</button>
+                  </div>
+                </div>
+              ) : (
+                <SeriesCard
+                  key={s.id}
+                  s={s}
+                  onManage={handleManage}
+                  onEdit={s => { setEditId(s.id); setEditName(s.name) }}
+                  onDelete={handleDeleteSeries}
+                />
+              )
+            ))}
+          </div>
+        )}
       </div>
-    </>
+    </div>
   )
 }
 

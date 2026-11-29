@@ -1,10 +1,11 @@
-import { createContext, useContext, useState, useCallback, useMemo } from 'react'
-import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react'
-import { showAlert } from '../utils/alertUtils'
+import { createContext, useContext, useState, useCallback, useMemo, useEffect } from 'react'
+import { CheckCircle2, AlertCircle, AlertTriangle, Info, X } from 'lucide-react'
+import { showAlert, registerAlertHandler } from '../utils/alertUtils'
 
 const defaultShowToast = (msg, type = 'info') => showAlert(msg, type)
 defaultShowToast.success = (msg) => showAlert(msg, 'success')
 defaultShowToast.error = (msg) => showAlert(msg, 'error')
+defaultShowToast.warning = (msg) => showAlert(msg, 'warning')
 defaultShowToast.info = (msg) => showAlert(msg, 'info')
 
 const defaultToastContext = {
@@ -45,7 +46,13 @@ export function ToastProvider({ children }) {
   // Convenience helper functions
   showToast.success = (msg, duration) => showToast(msg, 'success', duration)
   showToast.error = (msg, duration) => showToast(msg, 'error', duration)
+  showToast.warning = (msg, duration) => showToast(msg, 'warning', duration)
   showToast.info = (msg, duration) => showToast(msg, 'info', duration)
+
+  useEffect(() => {
+    registerAlertHandler(showToast)
+    return () => registerAlertHandler(null)
+  }, [showToast])
 
   const value = useMemo(() => ({ showToast, removeToast }), [showToast, removeToast])
 
@@ -71,12 +78,16 @@ export function ToastProvider({ children }) {
             bgStyle = 'bg-error-bg border-error-border text-error-text shadow-lg'
             IconComp = AlertCircle
             iconColor = 'text-error'
+          } else if (t.type === 'warning') {
+            bgStyle = 'bg-amber-50 border-amber-200 text-amber-900 shadow-lg'
+            IconComp = AlertTriangle
+            iconColor = 'text-amber-600'
           }
 
           return (
             <div
               key={t.id}
-              role="status"
+              role={t.type === 'error' ? 'alert' : 'status'}
               className={`pointer-events-auto w-full flex items-start gap-3 p-3.5 rounded-xl border shadow-lg ${bgStyle} transition-all duration-200`}
             >
               <IconComp className={`w-5 h-5 shrink-0 mt-0.5 ${iconColor}`} />
