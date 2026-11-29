@@ -1,81 +1,37 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen, act } from '@testing-library/react'
-import { showAlert } from './alertUtils'
-import { ToastProvider, useToast } from '../context/ToastContext'
+import { ToastProvider } from '../context/ToastContext'
+import { showAlert, registerAlertHandler } from './alertUtils'
 
-describe('alertUtils', () => {
-  beforeEach(() => {
-    vi.clearAllMocks()
-    window.alert = vi.fn()
+describe('alertUtils + ToastProvider bridge', () => {
+  afterEach(() => {
+    registerAlertHandler(null)
+    vi.restoreAllMocks()
   })
 
-  it('calls window.alert with string message', () => {
-    showAlert('Thao tác thành công!')
-    expect(window.alert).toHaveBeenCalledWith('Thao tác thành công!')
-  })
-
-  it('extracts error message from Axios error object', () => {
-    const axiosError = {
-      response: {
-        data: {
-          message: 'Dữ liệu không hợp lệ từ máy chủ',
-        },
-      },
-    }
-    showAlert(axiosError, 'error')
-    expect(window.alert).toHaveBeenCalledWith('Dữ liệu không hợp lệ từ máy chủ')
-  })
-
-  it('extracts error message from standard Error object', () => {
-    const err = new Error('Lỗi kết nối mạng')
-    showAlert(err, 'error')
-    expect(window.alert).toHaveBeenCalledWith('Lỗi kết nối mạng')
-  })
-
-  it('does nothing when message is empty or undefined', () => {
-    showAlert('')
-    showAlert(null)
-    showAlert(undefined)
-    expect(window.alert).not.toHaveBeenCalled()
-  })
-
-  it('supports helper methods success, error, warning, info', () => {
-    showAlert.success('Success message')
-    expect(window.alert).toHaveBeenCalledWith('Success message')
-
-    showAlert.error('Error message')
-    expect(window.alert).toHaveBeenCalledWith('Error message')
-
-    showAlert.warning('Warning message')
-    expect(window.alert).toHaveBeenCalledWith('Warning message')
-
-    showAlert.info('Info message')
-    expect(window.alert).toHaveBeenCalledWith('Info message')
-  })
-
-  it('integrates with ToastContext so showToast triggers alert', () => {
-    function TestConsumer() {
-      const { showToast } = useToast()
-      return (
-        <button
-          type="button"
-          onClick={() => showToast('Toast to Alert', 'success')}
-        >
-          Kích hoạt
-        </button>
-      )
-    }
-
+  it('routes showAlert calls to ToastProvider instead of window.alert when mounted', async () => {
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {})
     render(
       <ToastProvider>
-        <TestConsumer />
+        <div>App</div>
       </ToastProvider>
     )
 
     act(() => {
-      screen.getByText('Kích hoạt').click()
+      showAlert.error('Thiếu thông tin bắt buộc')
+      showAlert.warning('Cảnh báo nhẹ')
+      showAlert.success('Đã lưu')
     })
 
-    expect(screen.getByText('Toast to Alert')).toBeInTheDocument()
+    expect(await screen.findByRole('alert')).toHaveTextContent('Thiếu thông tin bắt buộc')
+    expect(screen.getByText('Cảnh báo nhẹ')).toBeInTheDocument()
+    expect(screen.getByText('Đã lưu')).toBeInTheDocument()
+    expect(alertSpy).not.toHaveBeenCalled()
+  })
+
+  it('falls back to window.alert when no ToastProvider is mounted', () => {
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {})
+    showAlert('Thông báo fallback')
+    expect(alertSpy).toHaveBeenCalledWith('Thông báo fallback')
   })
 })

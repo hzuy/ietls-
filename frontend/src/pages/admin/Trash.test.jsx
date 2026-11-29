@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render as rtlRender, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ToastProvider } from '../../context/ToastContext'
 import Trash from './Trash'
 import * as adminService from '../../services/adminService'
 import * as authContext from '../../context/AuthContext'
@@ -17,7 +18,9 @@ function render(ui) {
   const queryClient = createTestQueryClient()
   return rtlRender(
     <QueryClientProvider client={queryClient}>
-      {ui}
+      <ToastProvider>
+        {ui}
+      </ToastProvider>
     </QueryClientProvider>
   )
 }

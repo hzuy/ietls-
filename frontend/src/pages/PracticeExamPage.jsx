@@ -22,6 +22,7 @@ import ExitConfirmModal from '../components/common/ExitConfirmModal'
 import ExamActionDialog from '../components/common/ExamActionDialog'
 import { formatSavedAt, loadDraft } from '../services/draftService'
 import { useAuth } from '../context/AuthContext'
+import { useToast } from '../context/ToastContext'
 
 import { normalizeGroup, fmt } from '../utils/practiceUtils'
 import ReadingPracticeGroupBlock from '../components/practice/ReadingPracticeGroupBlock'
@@ -73,6 +74,7 @@ function PracticeBottomBar({ answered, total, items, isAnswered, flaggedSet, onT
 
 function ReadingPracticeExam({ exam, onBack }) {
   const { user } = useAuth()
+  const { showToast } = useToast()
   const userId = user ? (user.id || user._id) : null
   const [answers, setAnswers] = useState({})
   const [phase, setPhase] = useState('exam')
@@ -236,7 +238,9 @@ function ReadingPracticeExam({ exam, onBack }) {
       queryClient.invalidateQueries({ queryKey: ['practiceAttempts', 'reading'] })
     } catch {
       persistDraftNow()
-      setSubmitError('Không thể lưu bài luyện tập. Bài làm vẫn được giữ; vui lòng thử nộp lại.')
+      const msg = 'Không thể lưu bài luyện tập. Bài làm vẫn được giữ; vui lòng thử nộp lại.'
+      setSubmitError(msg)
+      showToast(msg, 'error')
     } finally {
       submittingRef.current = false
     }
@@ -271,7 +275,6 @@ function ReadingPracticeExam({ exam, onBack }) {
       onMouseMove={handleMouseMove}
       className="h-screen flex flex-col overflow-hidden bg-zinc-50/50"
     >
-      {submitError && <p role="alert" className="px-6 py-2 text-sm text-red-700 bg-red-50">{submitError}</p>}
       {/* Header */}
       <header className="h-14 bg-white/95 backdrop-blur-md border-b border-zinc-200 px-6 flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center gap-3 min-w-0">
@@ -402,6 +405,7 @@ function ReadingPracticeExam({ exam, onBack }) {
 
 function ListeningPracticeExam({ exam, onBack }) {
   const { user } = useAuth()
+  const { showToast } = useToast()
   const userId = user ? (user.id || user._id) : null
   const [answers, setAnswers] = useState({})
   const [phase, setPhase] = useState('exam')
@@ -582,7 +586,9 @@ function ListeningPracticeExam({ exam, onBack }) {
       queryClient.invalidateQueries({ queryKey: ['practiceAttempts', 'listening'] })
     } catch {
       persistDraftNow()
-      setSubmitError('Không thể lưu bài luyện tập. Bài làm vẫn được giữ; vui lòng thử nộp lại.')
+      const msg = 'Không thể lưu bài luyện tập. Bài làm vẫn được giữ; vui lòng thử nộp lại.'
+      setSubmitError(msg)
+      showToast(msg, 'error')
     } finally {
       submittingRef.current = false
     }
@@ -604,7 +610,6 @@ function ListeningPracticeExam({ exam, onBack }) {
       onMouseMove={handleMouseMove}
       className="h-screen flex flex-col overflow-hidden bg-zinc-50/50"
     >
-      {submitError && <p role="alert" className="px-6 py-2 text-sm text-red-700 bg-red-50">{submitError}</p>}
       {/* Header */}
       <header className="h-14 bg-white/95 backdrop-blur-md border-b border-zinc-200 px-6 flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center gap-3 min-w-0">

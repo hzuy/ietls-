@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import { ToastProvider } from '../context/ToastContext'
 import PracticeExamPage from './PracticeExamPage'
 
 const mocks=vi.hoisted(()=>({get:vi.fn(),save:vi.fn(),past:vi.fn(),persist:vi.fn(),clear:vi.fn(),mark:vi.fn(),check:vi.fn(()=>({hasDraft:false}))}))
@@ -16,7 +17,7 @@ vi.mock('../components/practice/ReadingPracticeGroupBlock',()=>({default:({answe
 vi.mock('../components/practice/ListeningPracticeGroupBlock',()=>({default:({answers,onAnswer})=><input aria-label="Answer" value={answers[1]||''} onChange={e=>onAnswer(1,e.target.value)}/>}))
 const exam={id:16,title:'Practice fixture',questions:{groups:[{type:'note_completion',qNumberStart:1,qNumberEnd:1,questions:[{number:1}]}]}}
 const saved={correct:1,total:1,reviewExam:{...exam,questions:{groups:[{type:'note_completion',qNumberStart:1,qNumberEnd:1,questions:[{number:1,correctAnswer:'blue'}]}]}},result:{sections:[{questions:[{number:1,status:'correct',correctAnswer:'blue'}]}]}}
-function mount(skill){render(<MemoryRouter initialEntries={['/practice/'+skill+'/16']}><Routes><Route path="/practice/:skill/:id" element={<PracticeExamPage skill={skill}/>}/></Routes></MemoryRouter>)}
+function mount(skill){render(<ToastProvider><MemoryRouter initialEntries={['/practice/'+skill+'/16']}><Routes><Route path="/practice/:skill/:id" element={<PracticeExamPage skill={skill}/>}/></Routes></MemoryRouter></ToastProvider>)}
 async function submit(){fireEvent.click(await screen.findByRole('button',{name:'Nộp bài',exact:true}));fireEvent.click(within(screen.getByRole('dialog')).getByRole('button',{name:'Nộp bài',exact:true}))}
 describe.each(['reading','listening'])('%s practice server grading',skill=>{
  beforeEach(()=>{vi.clearAllMocks();mocks.get.mockResolvedValue(exam);mocks.save.mockReset();vi.spyOn(HTMLMediaElement.prototype,'pause').mockImplementation(()=>{})})

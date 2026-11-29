@@ -8,8 +8,8 @@ import { MobileFilterToggle } from '../../components/admin/contentPageUI'
 
 import { getAdminTrash, restoreTrashItem, permanentDeleteTrashItem, purgeTrash, purgeExpiredTrash, notifyTrashChanged } from '../../services/adminService'
 import { useAuth } from '../../context/AuthContext'
+import { useToast } from '../../context/ToastContext'
 import { Trash2, RotateCcw, AlertTriangle } from 'lucide-react'
-import { showAlert } from '../../utils/alertUtils'
 
 const PURGE_DAYS = 30
 
@@ -62,6 +62,7 @@ const daysUntilPurge = (deletedAt) =>
 
 export default function Trash() {
   const queryClient = useQueryClient()
+  const { showToast } = useToast()
   // Xoá vĩnh viễn/dọn sạch thùng rác là thao tác không thể hoàn tác và xoá luôn
   // bài làm của học sinh → backend chỉ cho admin, UI cũng chỉ hiện nút cho admin.
   const { role } = useAuth() || {}
@@ -73,7 +74,7 @@ export default function Trash() {
         const data = await getAdminTrash()
         return data || []
       } catch (err) {
-        showAlert('Lỗi', 'Không thể tải danh sách thùng rác', 'error')
+        showToast('Không thể tải danh sách thùng rác', 'error')
         throw err
       }
     },
@@ -89,12 +90,6 @@ export default function Trash() {
   const [expiredPurgeConfirm, setExpiredPurgeConfirm] = useState(false)
   const [busy, setBusy] = useState(false)
   const [rowErrors, setRowErrors] = useState({})
-  const [toast, setToast] = useState(null)
-
-  const showToast = (msg, kind = 'info') => {
-    setToast({ msg, kind })
-    setTimeout(() => setToast(null), 5000)
-  }
 
   const rowKey = item => `${item.type}:${item.id}`
 
@@ -456,19 +451,6 @@ export default function Trash() {
             </div>
           </div>
         </Modal>
-      )}
-
-      {/* Toast — persistent-ish (5s), replaces alert() */}
-      {toast && (
-        <div
-          onClick={() => setToast(null)}
-          className={`fixed bottom-4 right-4 z-50 max-w-sm text-sm px-4 py-3 rounded-lg shadow-lg cursor-pointer flex items-start gap-2 ${
-            toast.kind === 'error' ? 'bg-red-600 text-white' : 'bg-zinc-900 text-white'
-          }`}
-        >
-          {toast.kind === 'error' && <AlertTriangle size={16} className="mt-px shrink-0" />}
-          <span>{toast.msg}</span>
-        </div>
       )}
     </>
   )

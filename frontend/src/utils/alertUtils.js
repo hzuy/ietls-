@@ -1,11 +1,18 @@
+let toastHandler = null
+
+export function registerAlertHandler(handler) {
+  toastHandler = typeof handler === 'function' ? handler : null
+}
+
 /**
  * Unified Alert Utility
- * Chuyển đổi thông báo phản hồi (thành công, cảnh báo, lỗi, kết quả submit...) sang popup alert() của trình duyệt.
+ * Tự động chuyển tiếp sang ToastProvider (thông báo nổi góc trên-phải) khi đã mount;
+ * chỉ fallback về window.alert() trong môi trường độc lập không có ToastProvider.
  *
  * @param {string|object} message - Nội dung thông báo hoặc đối tượng lỗi (Error, AxiosError)
  * @param {'info' | 'success' | 'error' | 'warning'} [type='info'] - Phân loại thông báo
  */
-export const showAlert = (message, _type = 'info') => {
+export const showAlert = (message, type = 'info') => {
   if (typeof window === 'undefined' || !message) return
 
   let text = ''
@@ -15,6 +22,11 @@ export const showAlert = (message, _type = 'info') => {
     text = message.response?.data?.message || message.message || JSON.stringify(message)
   } else {
     text = String(message)
+  }
+
+  if (toastHandler) {
+    toastHandler(text, type)
+    return
   }
 
   if (typeof window.alert === 'function') {
