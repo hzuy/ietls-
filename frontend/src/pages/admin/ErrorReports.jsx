@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   CheckCircle2,
   XCircle,
@@ -13,6 +14,8 @@ import {
 import api from '../../utils/axios'
 import { useToast } from '../../context/ToastContext'
 import Pagination from '../../components/admin/Pagination'
+import FetchingDim from '../../components/admin/FetchingDim'
+import { AdminTableSkeleton } from '../../components/skeletons'
 import { ADMIN_SKILL_COLORS, SKILL_LABEL } from '../../utils/adminSkillColors'
 
 const PAGE_SIZE = 15
@@ -91,42 +94,44 @@ function StatusPill({ status }) {
 
 export default function ErrorReports() {
   const { showToast } = useToast()
-  const [reports, setReports] = useState([])
-  const [total, setTotal] = useState(0)
-  const [loading, setLoading] = useState(true)
+  const queryClient = useQueryClient()
   const [statusFilter, setStatusFilter] = useState('pending')
   const [skillFilter, setSkillFilter] = useState('')
   const [page, setPage] = useState(1)
   const [selectedImage, setSelectedImage] = useState(null)
   const [updatingId, setUpdatingId] = useState(null)
 
-  const fetchReports = useCallback(async () => {
-    setLoading(true)
-    try {
+  const { data, isPending, isFetching, isError, error, refetch } = useQuery({
+    queryKey: ['admin', 'reports', { status: statusFilter, skill: skillFilter, page, limit: PAGE_SIZE }],
+    queryFn: async () => {
       const params = { page, limit: PAGE_SIZE }
       if (statusFilter) params.status = statusFilter
       if (skillFilter) params.skill = skillFilter
-
       const res = await api.get('/reports/admin', { params })
-      setReports(res.data?.reports || [])
-      setTotal(res.data?.total || 0)
-    } catch (err) {
-      showToast('Không tải được danh sách báo lỗi', 'error')
-    } finally {
-      setLoading(false)
-    }
-  }, [statusFilter, skillFilter, page, showToast])
+      return {
+        reports: res.data?.reports || [],
+        total: res.data?.total || 0,
+      }
+    },
+    placeholderData: (prev) => prev,
+  })
 
   useEffect(() => {
-    fetchReports()
-  }, [fetchReports])
+    if (isError) {
+      showToast('Không tải được danh sách báo lỗi', 'error')
+    }
+  }, [isError, error, showToast])
+
+  const reports = data?.reports || []
+  const total = data?.total || 0
+  const showInitialSkeleton = isPending && !data
 
   const handleUpdateStatus = async (id, status, adminNote = null) => {
     setUpdatingId(id)
     try {
       await api.patch(`/reports/admin/${id}`, { status, adminNote })
       showToast(status === 'resolved' ? 'Đã đánh dấu xử lý xong' : 'Đã bỏ qua báo lỗi', 'success')
-      fetchReports()
+      queryClient.invalidateQueries({ queryKey: ['admin', 'reports'] })
     } catch (err) {
       showToast('Không cập nhật được trạng thái', 'error')
     } finally {
@@ -153,11 +158,11 @@ export default function ErrorReports() {
 
         <button
           type="button"
-          onClick={fetchReports}
-          disabled={loading}
+          onClick={() => refetch()}
+          disabled={isFetching}
           className="self-start sm:self-auto h-9 px-4 whitespace-nowrap rounded-full border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-700 text-xs font-medium inline-flex items-center gap-2 shadow-2xs transition disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 cursor-pointer"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${isFetching ? 'animate-spin' : ''}`} />
           Làm mới
         </button>
       </div>
@@ -206,11 +211,8 @@ export default function ErrorReports() {
       </div>
 
       {/* List */}
-      {loading ? (
-        <div className="flex flex-col items-center justify-center p-16 bg-white rounded-2xl border border-zinc-200">
-          <Loader2 className="w-7 h-7 text-zinc-400 animate-spin mb-3" />
-          <p className="text-xs text-zinc-500">Đang tải danh sách báo lỗi...</p>
-        </div>
+      {showInitialSkeleton ? (
+        <AdminTableSkeleton firstColType="text" rows={5} cols={4} />
       ) : reports.length === 0 ? (
         <div className="min-h-[300px] flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-200 bg-white/50 p-8 text-center">
           <div className="w-12 h-12 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-400 mb-3">
@@ -220,6 +222,7 @@ export default function ErrorReports() {
           <p className="text-xs text-zinc-500 mt-1">Tất cả báo lỗi đã được xử lý hoặc không khớp bộ lọc.</p>
         </div>
       ) : (
+        <FetchingDim isFetching={isFetching && reports.length > 0}>
         <div className="space-y-3">
           {reports.map((report) => {
             const meta = ISSUE_LABELS[report.issueType] || ISSUE_LABELS.other
@@ -322,16 +325,17 @@ export default function ErrorReports() {
             )
           })}
         </div>
+        </FetchingDim>
       )}
 
       {/* Pagination — trước đây chỉ tải 15 báo lỗi đầu tiên và không có cách xem tiếp */}
-      {!loading && total > PAGE_SIZE && (
+      {!showInitialSkeleton && total > PAGE_SIZE && (
         <div className="mt-4 bg-white rounded-2xl border border-zinc-200 shadow-xs overflow-hidden">
           <Pagination
             page={page}
             pages={pages}
             onChange={setPage}
-            disabled={loading}
+            disabled={isFetching}
             summary={`${total} báo lỗi · Trang ${page} / ${pages}`}
           />
         </div>

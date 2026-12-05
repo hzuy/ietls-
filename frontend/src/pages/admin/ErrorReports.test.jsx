@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor, fireEvent, within } from '@testing-library/react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ErrorReports from './ErrorReports'
 import { ToastProvider } from '../../context/ToastContext'
 import api from '../../utils/axios'
@@ -23,10 +24,18 @@ const report = (over = {}) => ({
   ...over,
 })
 
-const renderPage = () => render(
-  <ToastProvider>
-    <ErrorReports />
-  </ToastProvider>
+const createTestQueryClient = () => new QueryClient({
+  defaultOptions: {
+    queries: { retry: false, staleTime: 60_000 },
+  },
+})
+
+const renderPage = (queryClient = createTestQueryClient()) => render(
+  <QueryClientProvider client={queryClient}>
+    <ToastProvider>
+      <ErrorReports />
+    </ToastProvider>
+  </QueryClientProvider>
 )
 
 describe('ErrorReports Admin Page', () => {
@@ -34,12 +43,13 @@ describe('ErrorReports Admin Page', () => {
     vi.clearAllMocks()
   })
 
-  it('renders loading state and then reports list', async () => {
+  it('renders skeleton initially and then reports list, and uses cache on remount without spinner', async () => {
     api.get.mockResolvedValueOnce({ data: { total: 1, reports: [report()] } })
+    const qc = createTestQueryClient()
 
-    renderPage()
+    const { unmount } = renderPage(qc)
 
-    expect(screen.getByText(/Đang tải danh sách báo lỗi/i)).toBeInTheDocument()
+    expect(screen.queryByText(/Đang tải danh sách báo lỗi/i)).not.toBeInTheDocument()
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /Báo lỗi đề thi/i })).toBeInTheDocument()
@@ -47,6 +57,12 @@ describe('ErrorReports Admin Page', () => {
       expect(screen.getByText('Đáp án sai')).toBeInTheDocument()
       expect(screen.getByText(/Nguyễn Văn A/i)).toBeInTheDocument()
     })
+
+    // Chuyển trang rồi quay lại — hiển thị ngay dữ liệu cached, không gọi lại hay xoay spinner
+    unmount()
+    renderPage(qc)
+    expect(screen.getByText('Đáp án A bị sai, bài nói B')).toBeInTheDocument()
+    expect(api.get).toHaveBeenCalledTimes(1)
   })
 
   it('lọc được đủ 4 kỹ năng (Reading/Listening/Writing/Speaking), không còn "Chung"', async () => {

@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { queryClient } from '../../lib/queryClient'
 import api from '../../utils/axios'
-import { showAlert } from '../../utils/alertUtils'
 import { useToast } from '../../context/ToastContext'
 import { notifyTrashChanged } from '../../services/adminService'
 import { isExamFormDirty, normalizeFormForDirtyCheck } from '../../utils/examExplanationUtils'
@@ -223,7 +222,6 @@ function WritingTab({ exams, onRefresh, examSeries = [], paginationData, fetchEx
   const liveExamSeries = useExamSeriesList()
   const seriesBooks = useSeriesBooks(form.seriesId)
   const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState('')
   const [editingId, setEditingId] = useState(null)
   const [loadingEdit, setLoadingEdit] = useState(false)
   const { showToast } = useToast()
@@ -238,16 +236,16 @@ function WritingTab({ exams, onRefresh, examSeries = [], paginationData, fetchEx
   const draftBaselineSigRef = useRef(null)
 
   const uploadTask1Image = async (file) => {
-    if (file.size > 5 * 1024 * 1024) { showToast('Ảnh tối đa 5MB'); return }
+    if (file.size > 5 * 1024 * 1024) { showToast('Ảnh tối đa 5MB', 'error'); return }
     const ext = file.name.split('.').pop().toLowerCase()
-    if (!['png', 'jpg', 'jpeg'].includes(ext)) { showToast('Chỉ chấp nhận PNG hoặc JPG'); return }
+    if (!['png', 'jpg', 'jpeg'].includes(ext)) { showToast('Chỉ chấp nhận PNG hoặc JPG', 'error'); return }
     setImgUploading(true)
     try {
       const fd = new FormData()
       fd.append('image', file)
       const res = await api.post('/admin/upload-image', fd, { headers: { 'Content-Type': 'multipart/form-data' } })
       setForm(f => ({ ...f, task1: { ...f.task1, imageUrl: res.data.imageUrl } }))
-    } catch { showToast('Lỗi upload ảnh — thử lại sau') }
+    } catch { showToast('Lỗi upload ảnh — thử lại sau', 'error') }
     finally { setImgUploading(false) }
   }
 
@@ -326,10 +324,7 @@ function WritingTab({ exams, onRefresh, examSeries = [], paginationData, fetchEx
       setTimeout(() => setEditHighlight(false), 2000)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch {
-      const msg = 'Lỗi tải đề để sửa. Thử lại.'
-      setError(msg)
-      showAlert(msg, 'error')
-      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      showToast('Lỗi tải đề để sửa. Thử lại.', 'error')
     }
     finally { setLoadingEdit(false) }
   }
@@ -342,17 +337,13 @@ function WritingTab({ exams, onRefresh, examSeries = [], paginationData, fetchEx
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setError('')
 
     const problems = []
     if (!form.title.trim()) problems.push('Chưa nhập tên đề')
     if (!form.task1.prompt.trim()) problems.push('Task 1: chưa nhập đề bài')
     if (!form.task2.prompt.trim()) problems.push('Task 2: chưa nhập đề bài')
     if (problems.length) {
-      const msg = 'Không thể lưu đề:\n• ' + problems.join('\n• ')
-      setError(msg)
-      showAlert(msg, 'error')
-      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      showToast('Không thể lưu đề:\n• ' + problems.join('\n• '), 'error')
       return
     }
 
@@ -371,7 +362,7 @@ function WritingTab({ exams, onRefresh, examSeries = [], paginationData, fetchEx
         await api.put(`/admin/exams/${editingId}`, payload)
         localStorage.removeItem(`draft_writing_${editingId}`)
         draftBaselineSigRef.current = normalizeFormForDirtyCheck(form)
-        showToast('Cập nhật đề thành công!')
+        showToast('Cập nhật đề thành công!', 'success')
         queryClient.invalidateQueries({ queryKey: ['admin', 'exams'] })
         queryClient.invalidateQueries({ queryKey: ['admin', 'examCounts'] })
         onRefresh()
@@ -379,16 +370,14 @@ function WritingTab({ exams, onRefresh, examSeries = [], paginationData, fetchEx
         await api.post('/admin/exams/writing', payload)
         localStorage.removeItem('draft_writing_new')
         draftBaselineSigRef.current = EMPTY_DRAFT_SIG
-        showToast('Tạo đề thành công!')
+        showToast('Tạo đề thành công!', 'success')
         setForm(emptyWritingForm())
         queryClient.invalidateQueries({ queryKey: ['admin', 'exams'] })
         queryClient.invalidateQueries({ queryKey: ['admin', 'examCounts'] })
         onRefresh()
       }
     } catch (err) {
-      const msg = err.response?.data?.message || 'Lỗi tạo đề Writing'
-      setError(msg)
-      showAlert(msg, 'error')
+      showToast(err.response?.data?.message || 'Lỗi tạo đề Writing', 'error')
     } finally {
       setSubmitting(false)
     }
@@ -402,7 +391,7 @@ function WritingTab({ exams, onRefresh, examSeries = [], paginationData, fetchEx
       queryClient.invalidateQueries({ queryKey: ['admin', 'exams'] })
       queryClient.invalidateQueries({ queryKey: ['admin', 'examCounts'] })
       onRefresh()
-    } catch { showToast('Lỗi xóa đề') }
+    } catch { showToast('Lỗi xóa đề', 'error') }
   }
 
   return (
@@ -416,8 +405,6 @@ function WritingTab({ exams, onRefresh, examSeries = [], paginationData, fetchEx
       <form ref={formRef} onSubmit={handleSubmit} aria-busy={loadingEdit}
         className={`bg-white rounded-2xl p-6 border shadow-xs transition-all duration-500 ${loadingEdit ? 'opacity-60 pointer-events-none select-none' : ''} ${editHighlight ? 'border-amber-400 shadow-amber-100' : 'border-zinc-200'}`}>
         <h3 className="text-sm font-semibold text-zinc-900 mb-5">{editingId ? (form.title ? `Sửa đề Writing: ${form.title}` : 'Sửa đề Writing') : 'Tạo đề Writing mới'}</h3>
-
-        {error && <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg mb-4 text-sm whitespace-pre-line">{error}</div>}
 
         {draftBanner && (
           <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4 flex items-center justify-between">

@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { queryClient } from '../../lib/queryClient'
 import api from '../../utils/axios'
-import { showAlert } from '../../utils/alertUtils'
 import { useToast } from '../../context/ToastContext'
 import { notifyTrashChanged } from '../../services/adminService'
 import { isExamFormDirty, normalizeFormForDirtyCheck } from '../../utils/examExplanationUtils'
@@ -29,7 +28,6 @@ function SpeakingTab({ exams, onRefresh, examSeries = [], paginationData, fetchE
   const liveExamSeries = useExamSeriesList()
   const seriesBooks = useSeriesBooks(form.seriesId)
   const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState('')
   const [editingId, setEditingId] = useState(null)
   const [loadingEdit, setLoadingEdit] = useState(false)
   const [showPreview, setShowPreview] = useState(false)
@@ -125,10 +123,7 @@ function SpeakingTab({ exams, onRefresh, examSeries = [], paginationData, fetchE
       setTimeout(() => setEditHighlight(false), 2000)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch {
-      const msg = 'Lỗi tải đề để sửa. Thử lại.'
-      setError(msg)
-      showAlert(msg, 'error')
-      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      showToast('Lỗi tải đề để sửa. Thử lại.', 'error')
     }
     finally { setLoadingEdit(false) }
   }
@@ -154,7 +149,6 @@ function SpeakingTab({ exams, onRefresh, examSeries = [], paginationData, fetchE
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setError('')
 
     const p1Count = form.part1.questions.filter(q => q.trim()).length
     const p3Count = form.part3.questions.filter(q => q.trim()).length
@@ -162,10 +156,7 @@ function SpeakingTab({ exams, onRefresh, examSeries = [], paginationData, fetchE
     if (!form.title.trim()) problems.push('Chưa nhập tên đề')
     if (p1Count === 0 && p3Count === 0) problems.push('Part 1 và Part 3 đều chưa có câu hỏi nào')
     if (problems.length) {
-      const msg = 'Không thể lưu đề:\n• ' + problems.join('\n• ')
-      setError(msg)
-      showAlert(msg, 'error')
-      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      showToast('Không thể lưu đề:\n• ' + problems.join('\n• '), 'error')
       return
     }
 
@@ -188,7 +179,7 @@ function SpeakingTab({ exams, onRefresh, examSeries = [], paginationData, fetchE
         await api.put(`/admin/exams/${editingId}`, speakingPayload)
         localStorage.removeItem(`draft_speaking_${editingId}`)
         draftBaselineSigRef.current = normalizeFormForDirtyCheck(form)
-        showToast('Cập nhật đề thành công!')
+        showToast('Cập nhật đề thành công!', 'success')
         queryClient.invalidateQueries({ queryKey: ['admin', 'exams'] })
         queryClient.invalidateQueries({ queryKey: ['admin', 'examCounts'] })
         onRefresh()
@@ -196,16 +187,14 @@ function SpeakingTab({ exams, onRefresh, examSeries = [], paginationData, fetchE
         await api.post('/admin/exams/speaking', speakingPayload)
         localStorage.removeItem('draft_speaking_new')
         draftBaselineSigRef.current = EMPTY_DRAFT_SIG
-        showToast('Tạo đề thành công!')
+        showToast('Tạo đề thành công!', 'success')
         setForm(emptySpeakingForm())
         queryClient.invalidateQueries({ queryKey: ['admin', 'exams'] })
         queryClient.invalidateQueries({ queryKey: ['admin', 'examCounts'] })
         onRefresh()
       }
     } catch (err) {
-      const msg = err.response?.data?.message || 'Lỗi tạo đề Speaking'
-      setError(msg)
-      showAlert(msg, 'error')
+      showToast(err.response?.data?.message || 'Lỗi tạo đề Speaking', 'error')
     } finally {
       setSubmitting(false)
     }
@@ -219,7 +208,7 @@ function SpeakingTab({ exams, onRefresh, examSeries = [], paginationData, fetchE
       queryClient.invalidateQueries({ queryKey: ['admin', 'exams'] })
       queryClient.invalidateQueries({ queryKey: ['admin', 'examCounts'] })
       onRefresh()
-    } catch { showToast('Lỗi xóa đề') }
+    } catch { showToast('Lỗi xóa đề', 'error') }
   }
 
   return (
@@ -233,8 +222,6 @@ function SpeakingTab({ exams, onRefresh, examSeries = [], paginationData, fetchE
       <form ref={formRef} onSubmit={handleSubmit} aria-busy={loadingEdit}
         className={`bg-white rounded-2xl p-6 border shadow-xs transition-all duration-500 ${loadingEdit ? 'opacity-60 pointer-events-none select-none' : ''} ${editHighlight ? 'border-amber-400 shadow-amber-100' : 'border-zinc-200'}`}>
         <h3 className="text-sm font-semibold text-zinc-900 mb-5">{editingId ? (form.title ? `Sửa đề Speaking: ${form.title}` : 'Sửa đề Speaking') : 'Tạo đề Speaking mới'}</h3>
-
-        {error && <div className="bg-red-50 border border-red-200 text-red-700 p-3 rounded-lg mb-4 text-sm whitespace-pre-line">{error}</div>}
 
         {draftBanner && (
           <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4 flex items-center justify-between">

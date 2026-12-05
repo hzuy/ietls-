@@ -91,7 +91,7 @@ export function ToastProvider({ children }) {
               className={`pointer-events-auto w-full flex items-start gap-3 p-3.5 rounded-xl border shadow-lg ${bgStyle} transition-all duration-200`}
             >
               <IconComp className={`w-5 h-5 shrink-0 mt-0.5 ${iconColor}`} />
-              <div className="flex-1 text-sm font-medium leading-snug break-words">
+              <div className="flex-1 text-sm font-medium leading-snug break-words whitespace-pre-line">
                 {t.message}
               </div>
               <button
