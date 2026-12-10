@@ -9,11 +9,13 @@ const { getGroqModel } = require('../lib/groqClient')
 const { roundBand, ieltsOverall } = require('../lib/scoreUtils')
 const { computeStreak } = require('../lib/streak')
 const { vnStartOfToday } = require('../lib/vnDate')
+const statsMod = require('./stats')
+const statsExports = statsMod.fetchErrorBreakdown ? statsMod : (statsMod.default || statsMod)
 const {
   fetchErrorBreakdown,
   fetchWritingCriteriaStats,
   fetchSpeakingCriteriaStats,
-} = require('./stats')
+} = statsExports
 const { isExplanationVisibleToLearner, filterLearnerExplanation } = require('../services/explanationGeneratorService')
 
 // ─────────────────────────────────────────────────────────────────────────────

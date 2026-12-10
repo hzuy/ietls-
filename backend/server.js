@@ -17,11 +17,24 @@ const samplesRoutes  = require('./routes/samples')
 const homeRoutes = require('./routes/home')
 const userRoutes = require('./routes/user')
 const statsRoutes = require('./routes/stats')
-const { router: chatbotRoutes } = require('./routes/chatbot')
+const chatbotMod = require('./routes/chatbot')
 const reportsRoutes = require('./routes/reports')
 const publicSettingsRoutes = require('./routes/publicSettings')
 
 const { uploadsDir } = require('./lib/adminUploads')
+
+// Một số bundler CJS/ESM (như Rolldown trên Vercel) bọc export mặc định vào `.default`.
+// Helper này mở gói an toàn cho cả Express router (`module.exports = router`) lẫn
+// module xuất `{ router, ... }` (như `routes/chatbot.js`).
+function unwrapRouter(mod, name) {
+  const m = mod && typeof mod === 'object' && mod.default !== undefined ? mod.default : mod
+  const fn = typeof m === 'function' ? m : (m && typeof m.router === 'function' ? m.router : null)
+  if (!fn) {
+    const keys = mod && typeof mod === 'object' ? Object.keys(mod).join(',') : 'none'
+    throw new TypeError(`Invalid Express router for ${name} (type=${typeof mod}, keys=${keys})`)
+  }
+  return fn
+}
 
 const app = express()
 app.disable('x-powered-by')
@@ -69,21 +82,21 @@ if (process.env.NODE_ENV !== 'production' || process.env.REMOTE_UPLOADS_URL || p
   })
 }
 
-app.use('/api/auth', authRoutes)
-app.use('/api/reading', readingRoutes)
-app.use('/api/listening', listeningRoutes)
-app.use('/api/writing', writingRoutes)
-app.use('/api/speaking', speakingRoutes)
-app.use('/api/admin', adminRoutes)
-app.use('/api/full-test', fulltestRoutes)
-app.use('/api/practice',  practiceRoutes)
-app.use('/api/samples',   samplesRoutes)
-app.use('/api/home',      homeRoutes)
-app.use('/api/user', userRoutes)
-app.use('/api/stats', statsRoutes)
-app.use('/api/chatbot', chatbotRoutes)
-app.use('/api/reports', reportsRoutes)
-app.use('/api/public-settings', publicSettingsRoutes)
+app.use('/api/auth', unwrapRouter(authRoutes, 'auth'))
+app.use('/api/reading', unwrapRouter(readingRoutes, 'reading'))
+app.use('/api/listening', unwrapRouter(listeningRoutes, 'listening'))
+app.use('/api/writing', unwrapRouter(writingRoutes, 'writing'))
+app.use('/api/speaking', unwrapRouter(speakingRoutes, 'speaking'))
+app.use('/api/admin', unwrapRouter(adminRoutes, 'admin'))
+app.use('/api/full-test', unwrapRouter(fulltestRoutes, 'full-test'))
+app.use('/api/practice', unwrapRouter(practiceRoutes, 'practice'))
+app.use('/api/samples', unwrapRouter(samplesRoutes, 'samples'))
+app.use('/api/home', unwrapRouter(homeRoutes, 'home'))
+app.use('/api/user', unwrapRouter(userRoutes, 'user'))
+app.use('/api/stats', unwrapRouter(statsRoutes, 'stats'))
+app.use('/api/chatbot', unwrapRouter(chatbotMod, 'chatbot'))
+app.use('/api/reports', unwrapRouter(reportsRoutes, 'reports'))
+app.use('/api/public-settings', unwrapRouter(publicSettingsRoutes, 'public-settings'))
 
 app.get('/', (req, res) => res.json({ message: 'IELTS App API đang chạy!' }))
 
