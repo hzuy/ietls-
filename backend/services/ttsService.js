@@ -1,5 +1,6 @@
 const { generateExaminerVoice } = require('./deepgramService')
 const { uploadAudio } = require('./storageService')
+const { uploadsDir } = require('../lib/adminUploads')
 const fs = require('fs')
 const path = require('path')
 
@@ -13,8 +14,7 @@ async function generateAndUploadTts(text, prefix) {
     const buffer = await generateExaminerVoice(text)
     const tempFilename = `tts_${prefix}_${Date.now()}_${Math.floor(Math.random() * 1000)}.mp3`
     
-    // We assume backend/uploads/tmp exists or create it
-    const tmpDir = path.join(__dirname, '../uploads/tmp')
+    const tmpDir = path.join(uploadsDir, 'tmp')
     if (!fs.existsSync(tmpDir)) {
       fs.mkdirSync(tmpDir, { recursive: true })
     }

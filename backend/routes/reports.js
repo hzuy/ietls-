@@ -14,7 +14,8 @@ const { sendServerError } = require('../lib/httpErrors')
 const router = express.Router()
 
 // Multer setup for report screenshot uploads
-const tempDir = path.join(__dirname, '..', 'uploads', 'temp')
+const { uploadsDir } = require('../lib/adminUploads')
+const tempDir = path.join(uploadsDir, 'temp')
 if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true })
 
 const reportStorage = multer.diskStorage({

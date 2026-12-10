@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+.git
+docs
+reports
+*.docx
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/eval
+backend/scripts/pg-migrate/dumps
+*.dump

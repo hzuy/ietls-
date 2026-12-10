@@ -33,8 +33,11 @@ const {
 const { getOrSet } = require('../utils/cache')
 const getGroqClient = () => new Groq({ apiKey: process.env.GROQ_API_KEY })
 
+const { uploadsDir } = require('../lib/adminUploads')
+const { runBackground } = require('../lib/backgroundTask')
+
 // ── Audio upload config (for Whisper transcription) ──────────────────────────
-const tmpDir = path.join(__dirname, '..', 'uploads', 'tmp')
+const tmpDir = path.join(uploadsDir, 'tmp')
 if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true })
 
 const audioUpload = multer({
@@ -390,10 +393,13 @@ router.post('/exams/:id/submit', authMiddleware, learnerOnly, aiSubmitLimiter, v
       }
     })
 
-    // Fire-and-forget background processing
-    processSpeakingAI(speakingAnswer.id, part.number, part.questions, transcript).catch(err => {
-      if (process.env.NODE_ENV !== 'production') console.error('[processSpeakingAI Unhandled]', err)
-    })
+    // Fire-and-forget background processing (dùng waitUntil trên Vercel)
+    runBackground(
+      processSpeakingAI(speakingAnswer.id, part.number, part.questions, transcript),
+      (err) => {
+        if (process.env.NODE_ENV !== 'production') console.error('[processSpeakingAI Unhandled]', err)
+      }
+    )
 
     // Return response immediately
     res.json({ answerId: speakingAnswer.id, status: 'pending' })
@@ -479,9 +485,12 @@ router.post('/answers/:id/retry', authMiddleware, learnerOnly, aiSubmitLimiter, 
       }
     })
 
-    processSpeakingAI(answerId, answer.part.number, answer.part.questions, answer.transcript).catch(err => {
-      if (process.env.NODE_ENV !== 'production') console.error('[processSpeakingAI Retry Unhandled]', err)
-    })
+    runBackground(
+      processSpeakingAI(answerId, answer.part.number, answer.part.questions, answer.transcript),
+      (err) => {
+        if (process.env.NODE_ENV !== 'production') console.error('[processSpeakingAI Retry Unhandled]', err)
+      }
+    )
 
     res.json({ answerId, status: 'pending' })
   } catch (error) {

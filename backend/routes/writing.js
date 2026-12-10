@@ -8,6 +8,7 @@ const { writingSubmitSchema } = require('../validators/submissionValidator')
 const { sanitizeCorrections } = require('../lib/inlineCorrections')
 const { sendServerError } = require('../lib/httpErrors')
 const { classifyAiError, toLearnerAiErrorMessage, logAiError } = require('../lib/aiErrors')
+const { runBackground } = require('../lib/backgroundTask')
 
 const router = express.Router()
 const prisma = require('../lib/prisma')
@@ -357,10 +358,13 @@ router.post('/exams/:id/submit', authMiddleware, learnerOnly, aiSubmitLimiter, v
       }
     })
 
-    // Fire-and-forget background processing
-    processWritingAI(writingAnswer.id, task.prompt, task.number, essay, task.imageUrl).catch(err => {
-      if (process.env.NODE_ENV !== 'production') console.error('[processWritingAI Unhandled]', err)
-    })
+    // Fire-and-forget background processing (dùng waitUntil trên Vercel)
+    runBackground(
+      processWritingAI(writingAnswer.id, task.prompt, task.number, essay, task.imageUrl),
+      (err) => {
+        if (process.env.NODE_ENV !== 'production') console.error('[processWritingAI Unhandled]', err)
+      }
+    )
 
     // Return response immediately
     res.json({ answerId: writingAnswer.id, status: 'pending', wordCount })
@@ -437,9 +441,12 @@ router.post('/answers/:id/retry', authMiddleware, learnerOnly, aiSubmitLimiter, 
     })
     if (claimed.count === 0) return res.status(409).json({ message: 'Bài viết đã được nhận chấm lại.' })
 
-    processWritingAI(answerId, answer.task.prompt, answer.task.number, answer.essayText, answer.task.imageUrl).catch(err => {
-      if (process.env.NODE_ENV !== 'production') console.error('[processWritingAI Retry Unhandled]', err)
-    })
+    runBackground(
+      processWritingAI(answerId, answer.task.prompt, answer.task.number, answer.essayText, answer.task.imageUrl),
+      (err) => {
+        if (process.env.NODE_ENV !== 'production') console.error('[processWritingAI Retry Unhandled]', err)
+      }
+    )
 
     res.json({ answerId, status: 'pending' })
   } catch (error) {

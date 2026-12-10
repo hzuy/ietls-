@@ -58,3 +58,6 @@ Thumbs.db
 # Claude Code — local overrides và worktree tạm (không commit)
 .claude/settings.local.json
 .claude/worktrees/
+
+# Vercel CLI local link metadata
+.vercel/

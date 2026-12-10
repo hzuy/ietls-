@@ -21,17 +21,29 @@ const { router: chatbotRoutes } = require('./routes/chatbot')
 const reportsRoutes = require('./routes/reports')
 const publicSettingsRoutes = require('./routes/publicSettings')
 
+const { uploadsDir } = require('./lib/adminUploads')
+
 const app = express()
 app.disable('x-powered-by')
+app.set('trust proxy', 1)
 
 // Build CORS allowlist:
 //   - Always include localhost (dev)
-//   - If FRONTEND_URL is set in .env (e.g. https://hzuy.net), add it too
+//   - Support comma-separated FRONTEND_URL plus Vercel preview/production URLs
 const CORS_ORIGINS = [
   'http://localhost:5173',
 ]
 if (process.env.FRONTEND_URL) {
-  CORS_ORIGINS.push(process.env.FRONTEND_URL)
+  for (const origin of process.env.FRONTEND_URL.split(',')) {
+    const trimmed = origin.trim()
+    if (trimmed) CORS_ORIGINS.push(trimmed)
+  }
+}
+if (process.env.VERCEL_URL) {
+  CORS_ORIGINS.push(`https://${process.env.VERCEL_URL}`)
+}
+if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  CORS_ORIGINS.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`)
 }
 
 app.use(cors({
@@ -42,11 +54,11 @@ app.use(compression())
 app.use(express.json({ limit: '10mb' }))
 
 // Serve uploaded files (audio, thumbnails, diagrams, covers)
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
+app.use('/uploads', express.static(uploadsDir))
 
-// Development fallback: nếu file không có ở local disk (vd upload từ server VPS),
+// Fallback: nếu file không có ở local disk (dev hoặc Vercel serverless),
 // tự động chuyển tiếp (302 redirect) sang remote production server (hzuy.net)
-if (process.env.NODE_ENV !== 'production' || process.env.REMOTE_UPLOADS_URL) {
+if (process.env.NODE_ENV !== 'production' || process.env.REMOTE_UPLOADS_URL || process.env.VERCEL) {
   const remoteUploadsUrl = (process.env.REMOTE_UPLOADS_URL || 'https://hzuy.net/uploads').replace(/\/$/, '')
   app.use('/uploads', (req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next()

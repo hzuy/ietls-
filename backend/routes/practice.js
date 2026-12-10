@@ -39,7 +39,8 @@ const { AnswerValidationError } = require('../lib/multiChoice')
 const router = express.Router()
 
 // ─── Multer setup ─────────────────────────────────────────────────────────────
-const thumbDir = path.join(__dirname, '..', 'uploads', 'thumbnails')
+const { uploadsDir } = require('../lib/adminUploads')
+const thumbDir = path.join(uploadsDir, 'thumbnails')
 if (!fs.existsSync(thumbDir)) fs.mkdirSync(thumbDir, { recursive: true })
 
 const thumbStorage = multer.diskStorage({
@@ -59,7 +60,7 @@ const thumbUpload = multer({
   limits: { fileSize: 5 * 1024 * 1024 }
 })
 
-const audioDir = path.join(__dirname, '..', 'uploads')
+const audioDir = uploadsDir
 const audioStorage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, audioDir),
   filename: (req, file, cb) => {

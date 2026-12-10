@@ -17,7 +17,8 @@ const { findTitleConflict } = require('../lib/titleConflict')
 
 const router = express.Router()
 
-const thumbDir = path.join(__dirname, '..', 'uploads', 'thumbnails')
+const { uploadsDir } = require('../lib/adminUploads')
+const thumbDir = path.join(uploadsDir, 'thumbnails')
 if (!fs.existsSync(thumbDir)) fs.mkdirSync(thumbDir, { recursive: true })
 
 const thumbStorage = multer.diskStorage({
