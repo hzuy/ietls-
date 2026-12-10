@@ -739,5 +739,67 @@ describe('SpeakingExam Part 2 flow', () => {
     expect(thumb.style.left).toBe('0%')
     expect(screen.getByText('0:00 / 0:10')).toBeInTheDocument()
   })
+
+  it('prefetches all AI sample answers on result page load so clicking the dropdown shows them instantly without refetching', async () => {
+    examService.getSpeakingExam.mockResolvedValue({
+      id: 42,
+      title: 'Cambridge 19 Test 3 Speaking',
+      speakingParts: [
+        {
+          id: 401,
+          number: 1,
+          topic: 'Travel',
+          questions: [
+            { id: 901, questionText: 'Unique prefetch question one?' },
+            { id: 902, questionText: 'Unique prefetch question two?' },
+          ],
+        },
+      ],
+    })
+    examService.getSpeakingMyResults.mockResolvedValue([
+      {
+        partId: 401,
+        status: 'graded',
+        overall: 6.5,
+        criteria: {
+          fluency: { score: 6.5 },
+          vocabulary: { score: 6.5 },
+          grammar: { score: 6.5 },
+          pronunciation: { score: 6.5 },
+        },
+        transcript: JSON.stringify([
+          { questionId: 901, text: 'I love travelling by train.' },
+        ]),
+      },
+    ])
+
+    render(
+      <MemoryRouter initialEntries={['/speaking/42?viewResult=true']}>
+        <Routes>
+          <Route path="/speaking/:id" element={<SpeakingExam />} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByText('Unique prefetch question one?')).toBeInTheDocument()
+      expect(screen.getByText('Unique prefetch question two?')).toBeInTheDocument()
+    })
+
+    // Both questions are prefetched automatically BEFORE clicking any dropdown
+    await waitFor(() => {
+      expect(examService.getSpeakingSampleAnswer).toHaveBeenCalledTimes(2)
+    })
+
+    // Dropdowns remain collapsed initially
+    expect(screen.queryByTestId('speaking-sample-answer-block')).not.toBeInTheDocument()
+
+    // Clicking dropdown displays the prefetched answer synchronously (no loading skeleton, no extra API call)
+    const toggleButtons = screen.getAllByRole('button', { name: /Cải thiện câu này/i })
+    fireEvent.click(toggleButtons[0])
+    expect(screen.queryByTestId('speaking-sample-loading')).not.toBeInTheDocument()
+    expect(screen.getByTestId('speaking-sample-answer-block')).toBeInTheDocument()
+    expect(examService.getSpeakingSampleAnswer).toHaveBeenCalledTimes(2)
+  })
 })
 

@@ -107,77 +107,209 @@ function renderHighlightedSampleAnswer(text, keyVocabulary) {
   })
 }
 
-function SpeakingSampleAnswerBlock({ questionText, partNumber, cueCard, originalAnswer, existingSample, staggerIndex = 0 }) {
-  const [data, setData] = useState(existingSample || null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
-  const [isPlaying, setIsPlaying] = useState(false)
-  const hasTriggeredRef = useRef(false)
+const sampleAnswerMemoryCache = new Map()
+const sampleAnswerInFlight = new Map()
 
+function getSampleAnswerCacheKey(partNumber, questionText, cueCard, originalAnswer) {
+  const textToPrompt = (questionText || cueCard || '').trim()
+  const origText = (originalAnswer || '').trim()
+  return `ielts_spk_sample_v3_${partNumber}_${textToPrompt.slice(0, 60)}_${origText.slice(0, 40)}`
+}
+
+function readCachedSampleAnswer(cacheKey) {
+  if (!cacheKey) return null
+  if (sampleAnswerMemoryCache.has(cacheKey)) {
+    return sampleAnswerMemoryCache.get(cacheKey)
+  }
+  try {
+    const cached = localStorage.getItem(cacheKey)
+    if (cached) {
+      const parsed = JSON.parse(cached)
+      if (parsed?.sampleAnswer) {
+        sampleAnswerMemoryCache.set(cacheKey, parsed)
+        return parsed
+      }
+    }
+  } catch { /* noop */ }
+  return null
+}
+
+function fetchSpeakingSampleAnswerCached({ questionText, partNumber, cueCard, originalAnswer, force = false }) {
+  const textToPrompt = (questionText || cueCard || '').trim()
+  const origText = (originalAnswer || '').trim()
+  if (!textToPrompt) return Promise.resolve(null)
+
+  const cacheKey = getSampleAnswerCacheKey(partNumber, questionText, cueCard, originalAnswer)
+  if (!force) {
+    const cached = readCachedSampleAnswer(cacheKey)
+    if (cached) return Promise.resolve(cached)
+    if (sampleAnswerInFlight.has(cacheKey)) {
+      return sampleAnswerInFlight.get(cacheKey)
+    }
+  }
+
+  const req = Promise.resolve(
+    getSpeakingSampleAnswer({ questionText: textToPrompt, partNumber, cueCard, originalAnswer: origText })
+  )
+    .then(res => {
+      if (res?.sampleAnswer) {
+        sampleAnswerMemoryCache.set(cacheKey, res)
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify(res))
+        } catch { /* noop */ }
+      }
+      return res
+    })
+    .finally(() => {
+      if (sampleAnswerInFlight.get(cacheKey) === req) {
+        sampleAnswerInFlight.delete(cacheKey)
+      }
+    })
+
+  sampleAnswerInFlight.set(cacheKey, req)
+  return req
+}
+
+function buildSpeakingResultQuestionItems(part, rawTranscript, result) {
+  let ansArray = rawTranscript
+  if (typeof ansArray === 'string') {
+    try { ansArray = JSON.parse(ansArray) } catch { /* noop */ }
+  }
+
+  let questionsList = []
+  if (part.number === 2) {
+    const cueCardQ = (part.questions || []).find(q => !q.questionText?.startsWith('##TOPIC##:')) || (part.questions && part.questions[0]) || null
+    questionsList = [cueCardQ || { id: null, questionText: 'Phần trả lời Cue Card' }]
+  } else if (Array.isArray(part.questions) && part.questions.length > 0) {
+    questionsList = [...part.questions]
+  } else {
+    const count = Array.isArray(ansArray) && ansArray.length > 0 ? ansArray.length : 1
+    questionsList = Array.from({ length: count }, (_, i) => ({ id: null, questionText: `Câu hỏi ${i + 1}` }))
+  }
+
+  if (Array.isArray(ansArray) && ansArray.length > questionsList.length) {
+    for (let i = questionsList.length; i < ansArray.length; i++) {
+      questionsList.push({ id: null, questionText: `Câu hỏi ${i + 1}` })
+    }
+  }
+
+  return questionsList.map((q, idx) => {
+    let ans = null
+    let ansIdx = -1
+    if (Array.isArray(ansArray)) {
+      if (q && q.id != null) {
+        const foundIdx = ansArray.findIndex(a => a && a.questionId === q.id)
+        if (foundIdx >= 0) {
+          ans = ansArray[foundIdx]
+          ansIdx = foundIdx
+        }
+      }
+      if (!ans && !ansArray.some(a => a && a.questionId != null)) {
+        ans = ansArray[idx] || null
+        ansIdx = ans ? idx : -1
+      }
+    } else if (typeof ansArray === 'string' && ansArray.trim()) {
+      ans = { text: ansArray, audioUrl: null }
+      ansIdx = 0
+    }
+
+    let questionTitle = q?.questionText || `Câu hỏi ${idx + 1}`
+    if (part.number === 2 && (!q?.questionText || q.questionText.startsWith('##TOPIC##:'))) {
+      questionTitle = 'Phần trả lời Cue Card'
+    }
+
+    const hasAnswer = Boolean(ans && ((ans.text && ans.text.trim()) || ans.audioUrl))
+    return {
+      q,
+      idx,
+      ans,
+      ansIdx,
+      questionTitle,
+      hasAnswer,
+      questionText: q?.questionText || questionTitle,
+      partNumber: part.number,
+      cueCard: part.number === 2 ? part.cueCard : null,
+      originalAnswer: hasAnswer ? (ans?.text || '') : null,
+      existingSample: result?.suggestedAnswers?.[q?.id] || result?.suggestedAnswers?.[idx] || null,
+    }
+  })
+}
+
+function SpeakingSampleAnswerBlock({ questionText, partNumber, cueCard, originalAnswer, existingSample }) {
   const textToPrompt = (questionText || cueCard || '').trim()
   const origText = (originalAnswer || '').trim()
   const hasOriginal = Boolean(origText)
+  const cacheKey = getSampleAnswerCacheKey(partNumber, questionText, cueCard, originalAnswer)
+
+  const [data, setData] = useState(() => {
+    if (existingSample?.sampleAnswer) return existingSample
+    return readCachedSampleAnswer(cacheKey)
+  })
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const mountedRef = useRef(true)
+
+  useEffect(() => {
+    mountedRef.current = true
+    return () => { mountedRef.current = false }
+  }, [])
 
   const loadSample = useCallback((force = false) => {
     if (existingSample?.sampleAnswer) {
       setData(existingSample)
+      setLoading(false)
+      setError(null)
       return
     }
     if (!textToPrompt) return
-    if (!force && hasTriggeredRef.current) return
-    hasTriggeredRef.current = true
 
-    const cacheKey = `ielts_spk_sample_v3_${partNumber}_${textToPrompt.slice(0, 60)}_${origText.slice(0, 40)}`
-    try {
-      const cached = localStorage.getItem(cacheKey)
+    if (!force) {
+      const cached = readCachedSampleAnswer(cacheKey)
       if (cached) {
-        const parsed = JSON.parse(cached)
-        if (parsed?.sampleAnswer) {
-          setData(parsed)
-          return
-        }
+        setData(cached)
+        setLoading(false)
+        setError(null)
+        return
       }
-    } catch {}
+    }
 
     setLoading(true)
     setError(null)
-    getSpeakingSampleAnswer({ questionText: textToPrompt, partNumber, cueCard, originalAnswer: origText })
+    fetchSpeakingSampleAnswerCached({
+      questionText: textToPrompt,
+      partNumber,
+      cueCard,
+      originalAnswer: origText,
+      force,
+    })
       .then(res => {
+        if (!mountedRef.current) return
         setData(res)
-        try {
-          localStorage.setItem(cacheKey, JSON.stringify(res))
-        } catch {}
       })
       .catch(err => {
+        if (!mountedRef.current) return
         setError(err?.response?.data?.message || err?.message || 'Không thể tải câu trả lời gợi ý.')
       })
-      .finally(() => setLoading(false))
-  }, [textToPrompt, origText, partNumber, cueCard, existingSample])
+      .finally(() => {
+        if (mountedRef.current) setLoading(false)
+      })
+  }, [textToPrompt, origText, partNumber, cueCard, existingSample, cacheKey])
 
   useEffect(() => {
-    if (existingSample?.sampleAnswer) return
-
-    const cacheKey = `ielts_spk_sample_v3_${partNumber}_${textToPrompt.slice(0, 60)}_${origText.slice(0, 40)}`
-    const isCached = (() => {
-      try {
-        const cached = localStorage.getItem(cacheKey)
-        return Boolean(cached && JSON.parse(cached)?.sampleAnswer)
-      } catch {
-        return false
-      }
-    })()
-
-    if (isCached) {
-      loadSample()
+    if (existingSample?.sampleAnswer) {
+      setData(existingSample)
+      setLoading(false)
       return
     }
-
-    const timer = setTimeout(() => {
-      loadSample()
-    }, Math.min(staggerIndex * 250, 2500))
-
-    return () => clearTimeout(timer)
-  }, [loadSample, staggerIndex, partNumber, textToPrompt, origText, existingSample])
+    const cached = readCachedSampleAnswer(cacheKey)
+    if (cached) {
+      setData(cached)
+      setLoading(false)
+      return
+    }
+    loadSample(false)
+  }, [loadSample, existingSample, cacheKey])
 
   const toggleAudio = () => {
     if (!data?.sampleAnswer) return
@@ -1314,6 +1446,55 @@ export default function SpeakingExam() {
     }
   }, [results, exam, id])
 
+  // Tải sẵn (prefetch) toàn bộ gợi ý câu trả lời AI ngay khi có kết quả từng Part / mở trang kết quả
+  // để khi người dùng bấm mở dropdown "Cải thiện câu này" là hiển thị tức thì (0ms chờ).
+  useEffect(() => {
+    if (!exam?.speakingParts || Object.keys(results || {}).length === 0) return
+
+    const queue = []
+    for (const part of exam.speakingParts) {
+      const r = results[part.id]
+      if (!r) continue
+      const items = buildSpeakingResultQuestionItems(part, transcripts[part.id], r)
+      for (const item of items) {
+        if (item.existingSample?.sampleAnswer) continue
+        const key = getSampleAnswerCacheKey(item.partNumber, item.questionText, item.cueCard, item.originalAnswer)
+        if (readCachedSampleAnswer(key) || sampleAnswerInFlight.has(key)) continue
+        queue.push(item)
+      }
+    }
+
+    if (queue.length === 0) return
+
+    let cancelled = false
+    let cursor = 0
+    const concurrency = Math.min(4, queue.length)
+    const runWorker = async () => {
+      while (!cancelled && cursor < queue.length) {
+        const current = queue[cursor++]
+        if (!current) break
+        try {
+          await fetchSpeakingSampleAnswerCached({
+            questionText: current.questionText,
+            partNumber: current.partNumber,
+            cueCard: current.cueCard,
+            originalAnswer: current.originalAnswer,
+          })
+        } catch {
+          // Lỗi tải nền sẽ được bỏ qua để người dùng có thể bấm Thử lại khi mở câu đó
+        }
+      }
+    }
+
+    for (let i = 0; i < concurrency; i++) {
+      runWorker()
+    }
+
+    return () => {
+      cancelled = true
+    }
+  }, [exam, results, transcripts])
+
   // ── Stop recording + full cleanup when switching parts ───────────────────────
   useEffect(() => {
     forceCleanupAll()
@@ -1846,92 +2027,39 @@ export default function SpeakingExam() {
 
                     {/* Transcript block */}
                     <div className="flex flex-col gap-4 mb-4">
-                      {(() => {
-                        let ansArray = transcripts[part.id];
-                        if (typeof ansArray === 'string') {
-                          try { ansArray = JSON.parse(ansArray); } catch(e) {}
-                        }
+                      {buildSpeakingResultQuestionItems(part, transcripts[part.id], r).map(({ q, idx, ans, ansIdx, questionTitle, hasAnswer }) => {
+                        const isGraded = hasAnswer && !r.insufficient;
 
-                        // Danh sách câu hỏi cần hiển thị:
-                        // - Part 2: thường là 1 bài nói theo Cue Card (lấy câu hỏi nếu có hoặc 'Phần trả lời Cue Card')
-                        // - Part 1 & Part 3: lấy toàn bộ danh sách câu hỏi trong part.questions
-                        let questionsList = [];
-                        if (part.number === 2) {
-                          const cueCardQ = (part.questions || []).find(q => !q.questionText?.startsWith('##TOPIC##:')) || (part.questions && part.questions[0]) || null;
-                          questionsList = [cueCardQ || { id: null, questionText: 'Phần trả lời Cue Card' }];
-                        } else if (Array.isArray(part.questions) && part.questions.length > 0) {
-                          questionsList = [...part.questions];
-                        } else {
-                          const count = Array.isArray(ansArray) && ansArray.length > 0 ? ansArray.length : 1;
-                          questionsList = Array.from({ length: count }, (_, i) => ({ id: null, questionText: `Câu hỏi ${i + 1}` }));
-                        }
+                        const partAvgScore = r.score
+                          ? roundIeltsScore(r.score)
+                          : roundIeltsScore((parseFloat(fluencyScore) + parseFloat(vocabScore) + parseFloat(grammarScore) + parseFloat(pronScore)) / 4);
 
-                        // Nếu số câu trả lời trong ansArray nhiều hơn questionsList thì đưa thêm vào để không sót
-                        if (Array.isArray(ansArray) && ansArray.length > questionsList.length) {
-                          for (let i = questionsList.length; i < ansArray.length; i++) {
-                            questionsList.push({ id: null, questionText: `Câu hỏi ${i + 1}` });
-                          }
-                        }
+                        const questionScore = isGraded ? (partAvgScore === 'NaN' ? '–' : partAvgScore) : '0';
+                        const qFluency = isGraded ? fluencyScore : '0';
+                        const qVocab = isGraded ? vocabScore : '0';
+                        const qGrammar = isGraded ? grammarScore : '0';
+                        const qPron = isGraded ? pronScore : '0';
 
-                        return questionsList.map((q, idx) => {
-                          let ans = null;
-                          let ansIdx = -1;
-                          if (Array.isArray(ansArray)) {
-                            if (q && q.id != null) {
-                              const foundIdx = ansArray.findIndex(a => a && a.questionId === q.id);
-                              if (foundIdx >= 0) {
-                                ans = ansArray[foundIdx];
-                                ansIdx = foundIdx;
-                              }
-                            }
-                            if (!ans && !ansArray.some(a => a && a.questionId != null)) {
-                              ans = ansArray[idx] || null;
-                              ansIdx = ans ? idx : -1;
-                            }
-                          } else if (typeof ansArray === 'string' && ansArray.trim()) {
-                            ans = { text: ansArray, audioUrl: null };
-                            ansIdx = 0;
-                          }
-
-                          let questionTitle = q?.questionText || `Câu hỏi ${idx + 1}`;
-                          if (part.number === 2 && (!q?.questionText || q.questionText.startsWith('##TOPIC##:'))) {
-                            questionTitle = 'Phần trả lời Cue Card';
-                          }
-
-                          const hasAnswer = Boolean(ans && ((ans.text && ans.text.trim()) || ans.audioUrl));
-                          const isGraded = hasAnswer && !r.insufficient;
-
-                          const partAvgScore = r.score
-                            ? roundIeltsScore(r.score)
-                            : roundIeltsScore((parseFloat(fluencyScore) + parseFloat(vocabScore) + parseFloat(grammarScore) + parseFloat(pronScore)) / 4);
-
-                          const questionScore = isGraded ? (partAvgScore === 'NaN' ? '–' : partAvgScore) : '0';
-                          const qFluency = isGraded ? fluencyScore : '0';
-                          const qVocab = isGraded ? vocabScore : '0';
-                          const qGrammar = isGraded ? grammarScore : '0';
-                          const qPron = isGraded ? pronScore : '0';
-
-                          return (
-                            <SpeakingResultQuestionCard
-                              key={q?.id ?? idx}
-                              q={q}
-                              idx={idx}
-                              ans={ans}
-                              ansIdx={ansIdx}
-                              r={r}
-                              part={part}
-                              questionTitle={questionTitle}
-                              hasAnswer={hasAnswer}
-                              isGraded={isGraded}
-                              questionScore={questionScore}
-                              qFluency={qFluency}
-                              qVocab={qVocab}
-                              qGrammar={qGrammar}
-                              qPron={qPron}
-                            />
-                          );
-                        });
-                      })()}
+                        return (
+                          <SpeakingResultQuestionCard
+                            key={q?.id ?? idx}
+                            q={q}
+                            idx={idx}
+                            ans={ans}
+                            ansIdx={ansIdx}
+                            r={r}
+                            part={part}
+                            questionTitle={questionTitle}
+                            hasAnswer={hasAnswer}
+                            isGraded={isGraded}
+                            questionScore={questionScore}
+                            qFluency={qFluency}
+                            qVocab={qVocab}
+                            qGrammar={qGrammar}
+                            qPron={qPron}
+                          />
+                        );
+                      })}
                     </div>
 
                   </div>
