@@ -57,10 +57,17 @@ describe('media utility functions', () => {
       expect(toImgSrc('')).toBe('')
     })
 
-    it('automatically optimizes Cloudinary URLs in resolveImg and toImgSrc', () => {
+    it('automatically optimizes Cloudinary image URLs in resolveImg and toImgSrc', () => {
       const cld = 'https://res.cloudinary.com/demo/image/upload/v123/cover.jpg'
       expect(resolveImg(cld)).toContain('f_auto,q_auto:best,dpr_2.0,w_600')
       expect(toImgSrc(cld)).toContain('f_auto,q_auto:best,dpr_2.0,w_600')
+    })
+
+    it('does NOT inject image transforms into Cloudinary audio/video URLs', () => {
+      const cldAudio = 'https://res.cloudinary.com/demo/video/upload/v123/ielts-app/audio/test.mp3'
+      expect(optimizeCloudinaryUrl(cldAudio)).toBe(cldAudio)
+      expect(toImgSrc(cldAudio)).toBe(cldAudio)
+      expect(resolveImg(cldAudio)).toBe(cldAudio)
     })
   })
 

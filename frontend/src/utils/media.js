@@ -17,11 +17,19 @@ export const isCloudinaryUrl = (url) =>
   Boolean(url && typeof url === 'string' && url.includes('res.cloudinary.com') && url.includes('/upload/'))
 
 /**
+ * Chỉ khớp ảnh Cloudinary (`/image/upload/`). KHÔNG áp transformation ảnh lên
+ * audio/video (`/video/upload/`) hoặc tệp thô (`/raw/upload/`), vì chèn `w_600,dpr_2.0`
+ * vào file MP3/M4A buộc Cloudinary transcode lại (~20s+) và dễ gây lỗi phát audio.
+ */
+export const isCloudinaryImageUrl = (url) =>
+  Boolean(url && typeof url === 'string' && url.includes('res.cloudinary.com') && url.includes('/image/upload/'))
+
+/**
  * Tự động chèn parameters tối ưu Cloudinary (format auto, quality best, dpr 2.0, width)
- * để đảm bảo ảnh trên màn hình Retina / High-DPI luôn sắc nét nhất, không bị vỡ hạt.
+ * cho ảnh để đảm bảo sắc nét trên màn hình Retina / High-DPI. Bỏ qua audio/video.
  */
 export const optimizeCloudinaryUrl = (url, { width = 600, quality = 'auto:best', dpr = '2.0' } = {}) => {
-  if (!isCloudinaryUrl(url)) return url
+  if (!isCloudinaryImageUrl(url)) return url
   // Đã có transformation rồi thì giữ nguyên
   if (url.includes('/upload/f_auto') || url.includes('/upload/w_') || url.includes('/upload/c_')) {
     return url

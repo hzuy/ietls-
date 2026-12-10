@@ -379,20 +379,22 @@ export default function ListeningExam() {
   }, [])
 
   const handleAudioPlayFailure = useCallback((err) => {
-    if (err?.name === 'NotAllowedError') return
+    if (err?.name === 'NotAllowedError' || err?.name === 'AbortError') return
     showAudioError('Không thể phát audio. Vui lòng kiểm tra kết nối và thử lại.')
   }, [showAudioError])
+
+  const currentAudioUrl = toImgSrc(exam?.listeningSections?.[playingSectionIndex]?.audioUrl)
 
   const retryAudio = useCallback(() => {
     setAudioError(null)
     const el = audioRef.current
-    if (!el) return
+    if (!el || !currentAudioUrl) return
     try { el.load() } catch { /* noop */ }
     el.play().catch(handleAudioPlayFailure)
-  }, [handleAudioPlayFailure])
+  }, [currentAudioUrl, handleAudioPlayFailure])
 
   useEffect(() => {
-    if (phase !== 'exam' || previewMode || !exam?.listeningSections) return
+    if (phase !== 'exam' || previewMode || !currentAudioUrl) return
     const audioEl = audioRef.current
     if (!audioEl) return
 
@@ -418,7 +420,7 @@ export default function ListeningExam() {
       window.removeEventListener('pointerdown', onUserGesture)
       window.removeEventListener('keydown', onUserGesture)
     }
-  }, [phase, previewMode, playingSectionIndex, exam?.listeningSections, applyPendingSeek, handleAudioPlayFailure])
+  }, [phase, previewMode, playingSectionIndex, currentAudioUrl, applyPendingSeek, handleAudioPlayFailure])
 
   const section = exam?.listeningSections?.[activeSection] || null
   const startIdx = useMemo(() => {
@@ -548,11 +550,12 @@ export default function ListeningExam() {
       )}
 
       {/* Audio chạy ngầm tuần tự theo từng section cho thí sinh khi làm bài — không hiển thị thanh tua */}
-      {!previewMode && (
+      {!previewMode && currentAudioUrl && (
         <audio
           ref={audioRef}
           className="hidden"
-          src={toImgSrc(exam?.listeningSections?.[playingSectionIndex]?.audioUrl)}
+          preload="auto"
+          src={currentAudioUrl}
           onLoadedMetadata={applyPendingSeek}
           onCanPlay={() => { applyPendingSeek(); setAudioError(null) }}
           onError={() => showAudioError('Không thể tải file audio của phần này. Vui lòng thử lại.')}
