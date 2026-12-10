@@ -15,7 +15,14 @@
 // Shared by: routes/samples.js (on write) and scripts/sanitize-samples.js
 // (one-off cleanup of rows created before this guard existed).
 
-const sanitizeHtml = require('sanitize-html')
+let _sanitizeHtml = null
+function getSanitizeHtml() {
+  if (!_sanitizeHtml) {
+    const mod = require('sanitize-html')
+    _sanitizeHtml = typeof mod === 'function' ? mod : mod.default
+  }
+  return _sanitizeHtml
+}
 
 // Colour values accepted in `color` / `background-color` and the <font color> attr.
 const COLOR = [
@@ -102,7 +109,7 @@ const RICH_TEXT_CONFIG = {
  */
 function sanitizeRichText(html) {
   if (html == null) return null
-  return sanitizeHtml(String(html), RICH_TEXT_CONFIG)
+  return getSanitizeHtml()(String(html), RICH_TEXT_CONFIG)
 }
 
 module.exports = { sanitizeRichText, RICH_TEXT_CONFIG }

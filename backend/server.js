@@ -30,8 +30,8 @@ function unwrapRouter(mod, name) {
   const m = mod && typeof mod === 'object' && mod.default !== undefined ? mod.default : mod
   const fn = typeof m === 'function' ? m : (m && typeof m.router === 'function' ? m.router : null)
   if (!fn) {
-    const keys = mod && typeof mod === 'object' ? Object.keys(mod).join(',') : 'none'
-    throw new TypeError(`Invalid Express router for ${name} (type=${typeof mod}, keys=${keys})`)
+    const keys = mod && typeof mod === 'object' ? Object.getOwnPropertyNames(mod).join(',') : 'none'
+    throw new TypeError(`Invalid Express router for ${name} (type=${typeof mod}, ownKeys=${keys})`)
   }
   return fn
 }

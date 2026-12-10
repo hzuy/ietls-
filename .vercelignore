@@ -1,11 +1,16 @@
 node_modules
 **/node_modules
 .git
+.claude
 docs
 reports
 *.docx
+**/*.test.js
+**/*.test.jsx
+**/__tests__
 backend/uploads/*
 !backend/uploads/.gitkeep
 backend/eval
+backend/sample_essays
 backend/scripts/pg-migrate/dumps
 *.dump
