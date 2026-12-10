@@ -4,6 +4,7 @@ const { learnerOnly } = require('../lib/roles')
 const prisma = require('../lib/prisma')
 const { requestGradingJson } = require('../lib/groqClient')
 const { sendServerError } = require('../lib/httpErrors')
+const { formatExamDisplayTitle } = require('../lib/examDisplayTitle')
 
 const router = express.Router()
 
@@ -148,6 +149,7 @@ async function fetchTrendData(targetUserId, skill, limitCount = 10) {
           skill: true,
           bookNumber: true,
           testNumber: true,
+          series: { select: { name: true } },
         },
       },
     },
@@ -183,7 +185,7 @@ async function fetchTrendData(targetUserId, skill, limitCount = 10) {
     return {
       attemptId: a.id,
       examId: a.examId,
-      examTitle: a.exam?.title || `Exam #${a.examId}`,
+      examTitle: formatExamDisplayTitle(a.exam) || `Exam #${a.examId}`,
       skillType: a.exam?.skill || 'unknown',
       score: a.score ?? null,
       finishedAt: a.finishedAt,

@@ -28,6 +28,7 @@ import MapDiagramGroup from '../components/exam/listening/MapDiagramGroup'
 import { GroupBlock, QuestionBlock, groupByType } from '../components/exam/listening/OtherGroups'
 import { fmt } from '../utils/practiceUtils'
 import { toImgSrc } from '../utils/practiceConfig'
+import { formatExamDisplayTitle } from '../utils/examTitle'
 import { SkeletonExamPage } from '../components/skeletons'
 import ExamErrorState from '../components/exam/ExamErrorState'
 import ExitConfirmModal from '../components/common/ExitConfirmModal'
@@ -124,7 +125,7 @@ export default function ListeningExam() {
         return
       }
     }
-    const examTitle = exam?.title || (exam?.seriesName ? `${exam.seriesName} · Test ${exam.testNumber} Listening` : 'IELTS Listening')
+    const examTitle = formatExamDisplayTitle(exam, 'listening') || 'IELTS Listening'
     const curTime = audioRef.current ? Math.floor(audioRef.current.currentTime) : 0
     saveDraft({
       userId,
@@ -211,7 +212,7 @@ export default function ListeningExam() {
               pendingSeekTimeRef.current = time
             }
           } else if (!previewMode && !viewResultMode) {
-            const examTitle = data?.title || (data?.seriesName ? `${data.seriesName} · Test ${data.testNumber} Listening` : 'IELTS Listening')
+            const examTitle = formatExamDisplayTitle(data, 'listening') || 'IELTS Listening'
             saveDraft({
               userId,
               examId: id,
@@ -476,7 +477,7 @@ export default function ListeningExam() {
       <header className="h-14 bg-white/95 backdrop-blur-md border-b border-zinc-200 px-6 flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-xs sm:text-sm font-semibold text-zinc-900 truncate">
-            {exam.title}
+            {formatExamDisplayTitle(exam, 'listening')}
           </span>
           {previewMode && (
             <span className="text-[11px] bg-zinc-100 text-zinc-800 border border-zinc-200 px-2.5 py-0.5 rounded-full font-medium shrink-0">
@@ -518,7 +519,7 @@ export default function ListeningExam() {
                 examId={exam?.id || id}
                 skill="listening"
                 sourceType="exam"
-                location={`${exam?.title || 'Listening Exam'} · Section ${activeSection + 1}`}
+                location={`${formatExamDisplayTitle(exam, 'listening') || 'Listening Exam'} · Section ${activeSection + 1}`}
               />
             </>
           )}

@@ -10,6 +10,7 @@ const { getReadingBand } = require('../lib/scoreUtils')
 const { sameSubmissionAnswers } = require('../lib/submissionIdentity')
 const { getOrSet, TTL_EXAM_DETAIL } = require('../utils/cache')
 const { sendServerError } = require('../lib/httpErrors')
+const { formatExamDisplayTitle, withExamDisplayTitle } = require('../lib/examDisplayTitle')
 
 const router = express.Router()
 const prisma = require('../lib/prisma')
@@ -83,6 +84,7 @@ router.get('/exams/:id', authMiddleware, async (req, res) => {
       return prisma.exam.findFirst({
         where: { id: parseInt(req.params.id), deletedAt: null },
         include: {
+          series: { select: { name: true } },
           passages: {
             orderBy: { number: 'asc' },
             include: {
@@ -112,7 +114,7 @@ router.get('/exams/:id', authMiddleware, async (req, res) => {
     }, TTL_EXAM_DETAIL)
 
     if (!exam) return res.status(404).json({ message: 'Không tìm thấy đề' })
-    res.json(exam)
+    res.json(withExamDisplayTitle(exam, 'reading'))
   } catch (error) {
     sendServerError(res, error, 'Lỗi server')
   }
@@ -597,7 +599,9 @@ router.get('/exams/:id/result-detail', authMiddleware, learnerOnly, validate(res
 
     res.json({
       bookName: exam.series?.name ?? exam.title,
+      bookNumber: exam.bookNumber,
       testNumber: exam.testNumber,
+      displayTitle: formatExamDisplayTitle(exam, 'reading'),
       skillType: 'reading',
       bandScore: attempt.score ?? 0,
       correct, wrong, missed, totalQuestions,

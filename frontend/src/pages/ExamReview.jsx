@@ -23,6 +23,7 @@ import { buildLocateSpec, resolveTargets } from '../utils/locateTargets'
 import { parseTranscript } from '../utils/transcriptParser'
 import { examExitPath } from '../utils/submittedExam'
 import { toImgSrc } from '../utils/media'
+import { formatExamDisplayTitle } from '../utils/examTitle'
 import AttemptPicker from '../components/exam/AttemptPicker'
 import ReportIssueButton from '../components/common/ReportIssueButton'
 
@@ -573,7 +574,7 @@ export default function ExamReview({ skill = 'reading', practice = null }) {
             <X className="w-4 h-4" />
           </button>
           <div className="min-w-0 flex-1">
-            <p className="m-0 text-sm sm:text-base font-semibold text-zinc-900 truncate">{exam.title}</p>
+            <p className="m-0 text-sm sm:text-base font-semibold text-zinc-900 truncate">{formatExamDisplayTitle(exam, skill) || result?.displayTitle || exam.title}</p>
             <button
               type="button"
               onClick={() => setShowAnswerSheet(true)}
@@ -589,7 +590,7 @@ export default function ExamReview({ skill = 'reading', practice = null }) {
             practiceExamId={practice ? (exam?.id || id) : null}
             skill={skill}
             sourceType="review"
-            location={`${exam?.title || 'Exam Review'} · ${partLabel} ${activePassage + 1} · Câu ${activeNumber || ''}`}
+            location={`${formatExamDisplayTitle(exam, skill) || result?.displayTitle || exam?.title || 'Exam Review'} · ${partLabel} ${activePassage + 1} · Câu ${activeNumber || ''}`}
             questionNumber={activeNumber}
           />
         </div>

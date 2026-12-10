@@ -4,6 +4,7 @@ const { randomInt } = require('node:crypto')
 const { changePassword } = require('../../lib/changePassword')
 const { passwordChangeLimiters } = require('../../middleware/rateLimiter')
 const { sendServerError } = require('../../lib/httpErrors')
+const { formatExamDisplayTitle } = require('../../lib/examDisplayTitle')
 const router = express.Router()
 const prisma = require('../../lib/prisma')
 const authMiddleware = require('../../middleware/auth')
@@ -137,16 +138,21 @@ router.get('/users/:id', authMiddleware, teacherOrAdmin, async (req, res) => {
     })
     if (!user) return res.status(404).json({ message: 'Không tìm thấy user' })
 
-    const [attempts, submissionsByUser, totalAttemptsCount] = await Promise.all([
+    const [rawAttempts, submissionsByUser, totalAttemptsCount] = await Promise.all([
       prisma.attempt.findMany({
         where: { userId: id },
         orderBy: { createdAt: 'desc' },
         take: 50,
-        include: { exam: { select: { title: true, skill: true } } }
+        include: { exam: { select: { title: true, skill: true, bookNumber: true, testNumber: true, series: { select: { name: true } } } } }
       }),
       loadSubmissionsByUser(prisma, [id]),
       prisma.attempt.count({ where: { userId: id } }),
     ])
+    const attempts = rawAttempts.map(a => (
+      a.exam
+        ? { ...a, exam: { ...a.exam, seriesName: a.exam.series?.name ?? null, displayTitle: formatExamDisplayTitle(a.exam) } }
+        : a
+    ))
     const summary = bandSummary(submissionsByUser[id] || [])
     const skillStats = summary.bandBySkill
 

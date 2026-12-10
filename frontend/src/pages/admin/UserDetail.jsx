@@ -5,6 +5,7 @@ import { useToast } from '../../context/ToastContext'
 import { KeyRound } from 'lucide-react'
 import { ADMIN_SKILL_COLORS, SKILL_LABEL, SKILL_ORDER } from '../../utils/adminSkillColors'
 import { formatBand } from '../../utils/ielts'
+import { formatExamDisplayTitle } from '../../utils/examTitle'
 import Modal from '../../components/common/Modal'
 import { AdminDetailSkeleton } from '../../components/skeletons'
 
@@ -161,7 +162,7 @@ export default function UserDetail() {
                 <tbody>
                   {attempts.map((a, idx) => (
                     <tr key={a.id} className={`border-b border-zinc-100 hover:bg-zinc-50 transition ${idx % 2 === 1 ? 'bg-zinc-50/40' : ''}`}>
-                      <td className="rt-main px-5 py-3 text-zinc-800 font-medium">{a.exam?.title}</td>
+                      <td className="rt-main px-5 py-3 text-zinc-800 font-medium">{formatExamDisplayTitle(a.exam)}</td>
                       <td data-label="Kỹ năng" className="px-4 py-3">
                         <span
                           className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-zinc-100 text-zinc-800 border border-zinc-200">

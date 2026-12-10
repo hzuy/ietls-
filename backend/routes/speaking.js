@@ -11,6 +11,7 @@ const { speakingSubmitSchema, transcribeSchema } = require('../validators/submis
 const { sanitizeCorrections } = require('../lib/inlineCorrections')
 const { uploadAudio } = require('../services/storageService')
 const { sendServerError } = require('../lib/httpErrors')
+const { withExamDisplayTitle } = require('../lib/examDisplayTitle')
 const { classifyAiError, toLearnerAiErrorMessage, logAiError } = require('../lib/aiErrors')
 
 const router = express.Router()
@@ -79,6 +80,7 @@ router.get('/exams/:id', authMiddleware, async (req, res) => {
     const exam = await prisma.exam.findUnique({
       where: { id: parseInt(req.params.id) },
       include: {
+        series: { select: { name: true } },
         speakingParts: {
           orderBy: { number: 'asc' },
           include: { questions: { orderBy: { orderNum: 'asc' } } }
@@ -86,7 +88,7 @@ router.get('/exams/:id', authMiddleware, async (req, res) => {
       }
     })
     if (!exam) return res.status(404).json({ message: 'Không tìm thấy đề' })
-    res.json(exam)
+    res.json(withExamDisplayTitle(exam, 'speaking'))
   } catch (error) {
     sendServerError(res, error, 'Lỗi server')
   }

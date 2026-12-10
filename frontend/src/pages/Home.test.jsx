@@ -137,12 +137,12 @@ describe('Home Page Standardization', () => {
     expect(screen.queryByTestId('resume-hero-card')).not.toBeInTheDocument()
   })
 
-  it('enriches draft title from fullTestsData when draft has generic or missing title', async () => {
+  it('enriches draft title from fullTestsData using structured series/book/test/skill attributes', async () => {
     vi.mocked(getLatestDraft).mockReturnValue({
       userId: 'user-1',
       examId: 101,
       skillType: 'reading',
-      examTitle: 'IELTS Reading · Đề #101',
+      examTitle: 'cam19',
       totalQuestions: 40,
       timeRemaining: 1200,
       savedAt: '2026-10-13T09:00:00.000Z',
@@ -156,9 +156,9 @@ describe('Home Page Standardization', () => {
     )
 
     await waitFor(() => {
-      expect(screen.getByText('Cam 19 Test 1 Reading')).toBeInTheDocument()
+      expect(screen.getByText('IELTS Cambridge Academic 19 · Test 1 · Reading')).toBeInTheDocument()
     })
-    expect(screen.queryByText('IELTS Reading · Đề #101')).not.toBeInTheDocument()
+    expect(screen.queryByText('cam19')).not.toBeInTheDocument()
   })
 
   it('renders dynamic tabs when series is renamed to IELTS Mock Test', async () => {

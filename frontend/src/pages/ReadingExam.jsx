@@ -1,4 +1,5 @@
 import { readingParagraphs } from '../utils/readingParagraphs'
+import { formatExamDisplayTitle } from '../utils/examTitle'
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useNavigate, useNavigationType, useParams, useSearchParams } from 'react-router-dom'
 
@@ -149,7 +150,7 @@ export default function ReadingExam() {
         return
       }
     }
-    const examTitle = exam?.title || (exam?.seriesName ? `${exam.seriesName} · Test ${exam.testNumber} Reading` : 'IELTS Reading')
+    const examTitle = formatExamDisplayTitle(exam, 'reading') || 'IELTS Reading'
     saveDraft({ userId, examId: id, skillType: 'reading', data: answers, timeRemaining: timeLeft, examTitle, totalQuestions: draftTotalSlots || 40, highlights, flaggedQuestions })
     savedDraftRef.current = JSON.stringify(answers)
     setLastSavedAt(new Date())
@@ -215,7 +216,7 @@ export default function ReadingExam() {
             if (Array.isArray(draft.highlights)) setHighlights(draft.highlights)
             if (Array.isArray(draft.flaggedQuestions)) setFlaggedQuestions(draft.flaggedQuestions)
           } else if (!previewMode && !viewResultMode) {
-            const examTitle = data?.title || (data?.seriesName ? `${data.seriesName} · Test ${data.testNumber} Reading` : 'IELTS Reading')
+            const examTitle = formatExamDisplayTitle(data, 'reading') || 'IELTS Reading'
             saveDraft({
               userId,
               examId: id,
@@ -503,7 +504,7 @@ export default function ReadingExam() {
       <header className="h-14 bg-white/95 backdrop-blur-md border-b border-zinc-200 px-6 flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-xs sm:text-sm font-semibold text-zinc-900 truncate">
-            {exam.title}
+            {formatExamDisplayTitle(exam, 'reading')}
           </span>
           {previewMode && (
             <span className="text-[11px] bg-zinc-100 text-zinc-800 border border-zinc-200 px-2.5 py-0.5 rounded-full font-medium shrink-0">
@@ -545,7 +546,7 @@ export default function ReadingExam() {
                 examId={exam?.id || id}
                 skill="reading"
                 sourceType="exam"
-                location={`${exam?.title || 'Reading Exam'} · Passage ${activePassage + 1}`}
+                location={`${formatExamDisplayTitle(exam, 'reading') || 'Reading Exam'} · Passage ${activePassage + 1}`}
               />
             </>
           )}

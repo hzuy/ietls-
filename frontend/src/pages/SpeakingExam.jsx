@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { BACKEND_URL } from '../utils/media'
+import { formatExamDisplayTitle } from '../utils/examTitle'
 
 import { getSpeakingExam, submitSpeakingExam, getSpeakingStatus, getFullTestStatus, getSpeakingMyResults, retrySpeakingGrading, getSpeakingSampleAnswer, getSpeakingSampleAnswersBatch } from '../services/examService'
 import { saveDraft, loadDraft, clearDraft, isDataEmpty, formatSavedAt } from '../services/draftService'
@@ -1243,7 +1244,7 @@ export default function SpeakingExam() {
         return
       }
     }
-    const examTitle = curExam?.title || (curExam?.seriesName ? `${curExam.seriesName} · Test ${curExam.testNumber} Speaking` : 'IELTS Speaking')
+    const examTitle = formatExamDisplayTitle(curExam, 'speaking') || 'IELTS Speaking'
     saveDraft({
       userId,
       examId: id,
@@ -1454,7 +1455,7 @@ export default function SpeakingExam() {
             setSubmittedPartIds(prev => Array.from(new Set([...prev, ...draftIds])))
             if (draft.savedAt) setLastSavedAt(new Date(draft.savedAt))
           } else if (!viewResultMode && !previewMode) {
-            const examTitle = data?.title || (data?.seriesName ? `${data.seriesName} · Test ${data.testNumber} Speaking` : 'IELTS Speaking')
+            const examTitle = formatExamDisplayTitle(data, 'speaking') || 'IELTS Speaking'
             saveDraft({
               userId,
               examId: id,
@@ -1918,7 +1919,7 @@ export default function SpeakingExam() {
               Kết quả Speaking — AI chấm bài
             </p>
             <p className="text-xs text-zinc-500 m-0">
-              {exam.title}
+              {formatExamDisplayTitle(exam, 'speaking')}
             </p>
           </div>
           <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end' }}>
@@ -1961,7 +1962,7 @@ export default function SpeakingExam() {
                   onClick={() => {
                     if (user) {
                       clearDraft(user.id || user._id, id, 'speaking')
-                      const examTitle = exam?.title || (exam?.seriesName ? `${exam.seriesName} · Test ${exam.testNumber} Speaking` : 'IELTS Speaking')
+                      const examTitle = formatExamDisplayTitle(exam, 'speaking') || 'IELTS Speaking'
                       saveDraft({
                         userId: user.id || user._id,
                         examId: id,
@@ -2184,7 +2185,7 @@ export default function SpeakingExam() {
       <header className="h-14 bg-white/95 backdrop-blur-md border-b border-zinc-200 px-6 flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-xs sm:text-sm font-semibold text-zinc-900 truncate">
-            {exam.title}
+            {formatExamDisplayTitle(exam, 'speaking')}
           </span>
           {previewMode && (
             <span className="text-[11px] bg-zinc-100 text-zinc-800 border border-zinc-200 px-2.5 py-0.5 rounded-full font-medium shrink-0">
@@ -2201,7 +2202,7 @@ export default function SpeakingExam() {
               examId={exam?.id}
               skill="speaking"
               sourceType="exam"
-              location={`${exam?.title || 'Speaking Exam'} · Part ${activePart?.number || 1}`}
+              location={`${formatExamDisplayTitle(exam, 'speaking') || 'Speaking Exam'} · Part ${part?.number || 1}`}
             />
           </div>
         )}

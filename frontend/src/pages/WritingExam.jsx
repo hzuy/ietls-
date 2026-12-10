@@ -14,6 +14,7 @@ import ExamErrorState from '../components/exam/ExamErrorState'
 import InlineCorrections from '../components/exam/InlineCorrections'
 import { isTaskComplete, countUnsubmitted } from '../utils/writingTasks'
 import { toImgSrc, handleImgError } from '../utils/media'
+import { formatExamDisplayTitle } from '../utils/examTitle'
 import ExitConfirmModal from '../components/common/ExitConfirmModal'
 
 const DEFAULT_WRITING_TIME = 60 * 60
@@ -725,7 +726,7 @@ export default function WritingExam() {
         return
       }
     }
-    const examTitle = curExam?.title || (curExam?.seriesName ? `${curExam.seriesName} · Test ${curExam.testNumber} Writing` : 'IELTS Writing')
+    const examTitle = formatExamDisplayTitle(curExam, 'writing') || 'IELTS Writing'
     saveDraft({
       userId,
       examId: id,
@@ -806,7 +807,7 @@ export default function WritingExam() {
             if (draft.timeRemaining != null) setTimeLeft(draft.timeRemaining)
             if (draft.savedAt) setLastSavedAt(new Date(draft.savedAt))
           } else if (!viewResultMode) {
-            const examTitle = data?.title || (data?.seriesName ? `${data.seriesName} · Test ${data.testNumber} Writing` : 'IELTS Writing')
+            const examTitle = formatExamDisplayTitle(data, 'writing') || 'IELTS Writing'
             saveDraft({
               userId,
               examId: id,
@@ -1101,7 +1102,7 @@ export default function WritingExam() {
               Kết quả Writing — AI chấm bài
             </p>
             <p className="text-xs text-zinc-500 m-0">
-              {exam.title}
+              {formatExamDisplayTitle(exam, 'writing')}
             </p>
           </div>
           <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end' }}>
@@ -1142,7 +1143,7 @@ export default function WritingExam() {
                   onClick={() => {
                     if (user) {
                       clearDraft(user.id || user._id, id, 'writing')
-                      const examTitle = exam?.title || (exam?.seriesName ? `${exam.seriesName} · Test ${exam.testNumber} Writing` : 'IELTS Writing')
+                      const examTitle = formatExamDisplayTitle(exam, 'writing') || 'IELTS Writing'
                       saveDraft({
                         userId: user.id || user._id,
                         examId: id,
@@ -1247,7 +1248,7 @@ export default function WritingExam() {
               const handleRetake = () => {
                 if (user) {
                   clearDraft(user.id || user._id, id, 'writing')
-                  const examTitle = exam?.title || (exam?.seriesName ? `${exam.seriesName} · Test ${exam.testNumber} Writing` : 'IELTS Writing')
+                  const examTitle = formatExamDisplayTitle(exam, 'writing') || 'IELTS Writing'
                   saveDraft({
                     userId: user.id || user._id,
                     examId: id,
@@ -1292,7 +1293,7 @@ export default function WritingExam() {
       <header className="h-14 bg-white/95 backdrop-blur-md border-b border-zinc-200 px-6 flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-xs sm:text-sm font-semibold text-zinc-900 truncate">
-            {exam.title}
+            {formatExamDisplayTitle(exam, 'writing')}
           </span>
         </div>
         <div className="flex items-center gap-3 shrink-0">
@@ -1312,7 +1313,7 @@ export default function WritingExam() {
             examId={exam?.id}
             skill="writing"
             sourceType="exam"
-            location={`${exam?.title || 'Writing Exam'} · Task ${task?.number || 1}`}
+            location={`${formatExamDisplayTitle(exam, 'writing') || 'Writing Exam'} · Task ${task?.number || 1}`}
           />
         </div>
       </header>

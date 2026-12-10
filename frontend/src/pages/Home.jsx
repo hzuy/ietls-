@@ -23,6 +23,7 @@ import { useAuth } from '../context/AuthContext'
 import { useAuthGate } from '../hooks/useAuthGate'
 import { getUserStats } from '../services/userService'
 import { API_BASE, resolveImg } from '../utils/media'
+import { formatExamDisplayTitle } from '../utils/examTitle'
 import { toSeriesSlug } from '../utils/slug'
 import { useHomeData } from '../hooks/useCatalog'
 
@@ -342,29 +343,37 @@ export default function Home() {
     if (!latestDraft) return null
 
     let title = latestDraft.examTitle
-    const isGeneric = !title || /·\s*Đề\s*#\d+/i.test(title)
+    const eId = String(latestDraft.examId)
+    let matchedStructuredTitle = null
 
-    if (isGeneric) {
-      const eId = String(latestDraft.examId)
-
-      if (Array.isArray(fullTestsData)) {
-        for (const f of fullTestsData) {
-          if (f.exams) {
-            for (const [skillKey, skillExam] of Object.entries(f.exams)) {
-              if (String(skillExam?.id) === eId) {
-                const sName = f.seriesName || 'IELTS'
-                const bNum = f.bookNumber ? ` ${f.bookNumber}` : ''
-                const tNum = f.testNumber ? ` · Test ${f.testNumber}` : ''
-                const skillLabel = skillKey === 'reading' ? 'Reading' : skillKey === 'listening' ? 'Listening' : skillKey === 'writing' ? 'Writing' : skillKey === 'speaking' ? 'Speaking' : ''
-                title = skillExam.title || `${sName}${bNum}${tNum} ${skillLabel}`.trim()
-                break
-              }
+    if (Array.isArray(fullTestsData)) {
+      for (const f of fullTestsData) {
+        if (f.exams) {
+          for (const [skillKey, skillExam] of Object.entries(f.exams)) {
+            if (String(skillExam?.id) === eId) {
+              matchedStructuredTitle = formatExamDisplayTitle(
+                {
+                  ...skillExam,
+                  seriesName: f.seriesName || skillExam.seriesName,
+                  bookNumber: f.bookNumber ?? skillExam.bookNumber,
+                  testNumber: f.testNumber ?? skillExam.testNumber,
+                  skill: skillKey,
+                },
+                skillKey
+              )
+              break
             }
           }
-          if (title && !/·\s*Đề\s*#\d+/i.test(title)) break
         }
+        if (matchedStructuredTitle) break
       }
-      if ((!title || isGeneric) && Array.isArray(reading)) {
+    }
+
+    if (matchedStructuredTitle) {
+      title = matchedStructuredTitle
+    } else {
+      const isGeneric = !title || /·\s*Đề\s*#\d+/i.test(title)
+      if (isGeneric && Array.isArray(reading)) {
         const match = reading.find(r => String(r.id) === eId)
         if (match?.title) title = match.title
       }

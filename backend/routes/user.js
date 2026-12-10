@@ -9,6 +9,7 @@ const { computeStreak, vnDateKey } = require('../lib/streak')
 const { averageBand } = require('../lib/speakingAttempt')
 const { speakingAttempts, writingAttempts } = require('../lib/attemptGroups')
 const { collectSubmissions, currentBands, RECENT_COUNT } = require('../lib/currentBand')
+const { formatExamDisplayTitle } = require('../lib/examDisplayTitle')
 
 function summarizeAttempts(groups, skill, examId, total) {
   return groups.map(g => ({
@@ -137,7 +138,7 @@ router.get('/history', authMiddleware, learnerOnly, validate(historyQuerySchema,
     const history = attempts.map(a => ({
       attemptId: a.id,
       examId: a.exam.id,
-      examTitle: a.exam.title,
+      examTitle: formatExamDisplayTitle(a.exam),
       seriesName: a.exam.series?.name ?? null,
       bookNumber: a.exam.bookNumber,
       testNumber: a.exam.testNumber,

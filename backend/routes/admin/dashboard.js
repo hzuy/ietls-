@@ -2,6 +2,7 @@ const express = require('express')
 const os = require('os')
 const ExcelJS = require('exceljs')
 const { sendServerError } = require('../../lib/httpErrors')
+const { formatExamDisplayTitle } = require('../../lib/examDisplayTitle')
 const router = express.Router()
 const prisma = require('../../lib/prisma')
 const authMiddleware = require('../../middleware/auth')
@@ -202,7 +203,7 @@ async function fetchDashboardOverviewData() {
       where: { finishedAt: { not: null } },
       include: {
         user: { select: { id: true, name: true, email: true, deletedAt: true } },
-        exam: { select: { id: true, title: true, skill: true } },
+        exam: { select: { id: true, title: true, skill: true, bookNumber: true, testNumber: true, series: { select: { name: true } } } },
       },
     }),
   ])
@@ -318,18 +319,24 @@ router.get('/attempts', authMiddleware, teacherOnly, validate(attemptsQuerySchem
       ? { score: { sort: sortOrder === 'asc' ? 'asc' : 'desc', nulls: 'last' } }
       : { createdAt: 'desc' }
 
-    const [attempts, total] = await Promise.all([
+    const [rawAttempts, total] = await Promise.all([
       prisma.attempt.findMany({
         where,
         skip, take: limit,
         orderBy,
         include: {
           user: { select: { id: true, name: true, email: true, deletedAt: true } },
-          exam: { select: { id: true, title: true, skill: true } }
+          exam: { select: { id: true, title: true, skill: true, bookNumber: true, testNumber: true, series: { select: { name: true } } } }
         }
       }),
       prisma.attempt.count({ where })
     ])
+
+    const attempts = rawAttempts.map(a => (
+      a.exam
+        ? { ...a, exam: { ...a.exam, seriesName: a.exam.series?.name ?? null, displayTitle: formatExamDisplayTitle(a.exam) } }
+        : a
+    ))
 
     res.json({ attempts, total, page, pages: Math.ceil(total / limit) })
   } catch (error) {
@@ -397,7 +404,7 @@ router.post('/attempts/export', authMiddleware, teacherOnly, async (req, res) =>
         orderBy: { createdAt: 'desc' },
         include: {
           user: { select: { id: true, name: true, email: true, deletedAt: true } },
-          exam: { select: { id: true, title: true, skill: true } }
+          exam: { select: { id: true, title: true, skill: true, bookNumber: true, testNumber: true, series: { select: { name: true } } } }
         }
       })
 
@@ -406,7 +413,7 @@ router.post('/attempts/export', authMiddleware, teacherOnly, async (req, res) =>
           a.user ? `${a.user.name}${a.user.deletedAt ? ' (đã xóa)' : ''}` : '',
           a.user?.email || '',
           SKILL_LABEL[a.exam?.skill] || a.exam?.skill || '',
-          a.exam?.title || '',
+          formatExamDisplayTitle(a.exam) || '',
           a.score != null ? Number(a.score.toFixed(1)) : '',
           a.createdAt ? new Date(a.createdAt).toLocaleDateString('vi-VN') : ''
         ])

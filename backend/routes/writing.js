@@ -7,6 +7,7 @@ const { aiSubmitLimiter } = require('../middleware/rateLimiter')
 const { writingSubmitSchema } = require('../validators/submissionValidator')
 const { sanitizeCorrections } = require('../lib/inlineCorrections')
 const { sendServerError } = require('../lib/httpErrors')
+const { withExamDisplayTitle } = require('../lib/examDisplayTitle')
 const { classifyAiError, toLearnerAiErrorMessage, logAiError } = require('../lib/aiErrors')
 const { runBackground } = require('../lib/backgroundTask')
 
@@ -42,10 +43,13 @@ router.get('/exams/:id', authMiddleware, async (req, res) => {
   try {
     const exam = await prisma.exam.findUnique({
       where: { id: parseInt(req.params.id) },
-      include: { writingTasks: { orderBy: { number: 'asc' } } }
+      include: {
+        series: { select: { name: true } },
+        writingTasks: { orderBy: { number: 'asc' } }
+      }
     })
     if (!exam) return res.status(404).json({ message: 'Không tìm thấy đề' })
-    res.json(exam)
+    res.json(withExamDisplayTitle(exam, 'writing'))
   } catch (error) {
     sendServerError(res, error, 'Lỗi server')
   }

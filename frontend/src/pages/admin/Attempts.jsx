@@ -6,6 +6,7 @@ import { useToast } from '../../context/ToastContext'
 import { AdminTableSkeleton } from '../../components/skeletons'
 import FetchingDim from '../../components/admin/FetchingDim'
 import { ADMIN_SKILL_COLORS, SKILL_LABEL } from '../../utils/adminSkillColors'
+import { formatExamDisplayTitle } from '../../utils/examTitle'
 import Modal from '../../components/common/Modal'
 import Select from '../../components/admin/Select'
 import SearchField from '../../components/admin/SearchField'
@@ -70,7 +71,7 @@ function AttemptDetailModal({ attempt: a, onClose }) {
 
         <dl className="space-y-2.5 pt-3 border-t border-zinc-100 ">
           <DetailRow label="Kỹ năng">{SKILL_LABEL[a.exam?.skill] || a.exam?.skill || '—'}</DetailRow>
-          <DetailRow label="Đề thi">{a.exam?.title || '—'}</DetailRow>
+          <DetailRow label="Đề thi">{formatExamDisplayTitle(a.exam) || '—'}</DetailRow>
           <DetailRow label="Band">{getBandPill(a.score)}</DetailRow>
           <DetailRow label="Ngày làm bài">{fmtDateTime(a.createdAt)}</DetailRow>
           {showFinished && (
@@ -520,7 +521,7 @@ export default function Attempts() {
                           {SKILL_LABEL[a.exam?.skill]}
                         </span>
                       </td>
-                      <td data-label="Đề thi" className="rt-wide px-4 py-3 text-zinc-700 font-medium truncate text-xs" title={a.exam?.title}>{a.exam?.title}</td>
+                      <td data-label="Đề thi" className="rt-wide px-4 py-3 text-zinc-700 font-medium truncate text-xs" title={formatExamDisplayTitle(a.exam)}>{formatExamDisplayTitle(a.exam)}</td>
                       <td data-label="Band" className="px-4 py-3">
                         {getBandPill(a.score)}
                       </td>
