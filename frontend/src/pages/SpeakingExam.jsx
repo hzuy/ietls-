@@ -332,13 +332,160 @@ function bandNum(value) {
   return Number.isFinite(n) ? n : 0
 }
 
+// Cache thời lượng chuẩn cho các file WebM do MediaRecorder tạo (thường báo duration = Infinity)
+const decodedAudioDurationCache = new Map()
+let activeSpeakingAudioEl = null
+
+async function resolveWebmDuration(src) {
+  if (!src || typeof fetch !== 'function' || typeof window === 'undefined') return 0
+  if (decodedAudioDurationCache.has(src)) {
+    return decodedAudioDurationCache.get(src)
+  }
+  const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext
+  const AudioCtx = window.AudioContext || window.webkitAudioContext
+  if (!OfflineCtx && !AudioCtx) return 0
+
+  try {
+    const res = await fetch(src)
+    if (!res.ok) return 0
+    const arrayBuffer = await res.arrayBuffer()
+    let dur = 0
+    if (OfflineCtx) {
+      const ctx = new OfflineCtx(1, 1, 44100)
+      const decoded = await ctx.decodeAudioData(arrayBuffer.slice(0))
+      dur = Number.isFinite(decoded?.duration) && decoded.duration > 0 ? decoded.duration : 0
+    } else if (AudioCtx) {
+      const ctx = new AudioCtx()
+      try {
+        const decoded = await ctx.decodeAudioData(arrayBuffer.slice(0))
+        dur = Number.isFinite(decoded?.duration) && decoded.duration > 0 ? decoded.duration : 0
+      } finally {
+        ctx.close().catch(() => {})
+      }
+    }
+    if (dur > 0) {
+      decodedAudioDurationCache.set(src, dur)
+    }
+    return dur
+  } catch {
+    return 0
+  }
+}
+
 function CustomAudioPlayer({ src }) {
   const audioRef = useRef(null)
+  const trackRef = useRef(null)
+  const fillRef = useRef(null)
+  const thumbRef = useRef(null)
+  const durationRef = useRef(0)
+  const progressPctRef = useRef(0)
+  const lastDisplaySecRef = useRef(-1)
+  const isSeekingRef = useRef(false)
+  const isMountedRef = useRef(true)
+  const currentSrcRef = useRef(src)
+  currentSrcRef.current = src
+
   const [isPlaying, setIsPlaying] = useState(false)
-  const [progress, setProgress] = useState(0)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [playbackError, setPlaybackError] = useState('')
+
+  const applyVisualProgress = useCallback((pct) => {
+    const clamped = Math.min(100, Math.max(0, Number.isFinite(pct) ? pct : 0))
+    progressPctRef.current = clamped
+    if (fillRef.current) {
+      fillRef.current.style.width = `${clamped}%`
+    }
+    if (thumbRef.current) {
+      thumbRef.current.style.left = `${clamped}%`
+    }
+  }, [])
+
+  const getEffectiveDuration = useCallback((audio) => {
+    if (!audio) return durationRef.current || 0
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      return audio.duration
+    }
+    if (durationRef.current > 0) {
+      return durationRef.current
+    }
+    try {
+      if (audio.seekable && audio.seekable.length > 0) {
+        const end = audio.seekable.end(audio.seekable.length - 1)
+        if (Number.isFinite(end) && end > 0) return end
+      }
+      if (audio.buffered && audio.buffered.length > 0) {
+        const end = audio.buffered.end(audio.buffered.length - 1)
+        if (Number.isFinite(end) && end > 0) return end
+      }
+    } catch { /* noop */ }
+    return 0
+  }, [])
+
+  const syncFromAudio = useCallback(() => {
+    const audio = audioRef.current
+    if (!audio || isSeekingRef.current) return
+    const time = Number.isFinite(audio.currentTime) ? audio.currentTime : 0
+    const dur = getEffectiveDuration(audio)
+    if (dur > 0 && Math.abs(dur - durationRef.current) > 0.05) {
+      durationRef.current = dur
+      setDuration(dur)
+    }
+    if (dur > 0) {
+      applyVisualProgress((time / dur) * 100)
+    }
+    const floored = Math.floor(time)
+    if (floored !== lastDisplaySecRef.current) {
+      lastDisplaySecRef.current = floored
+      setCurrentTime(time)
+    }
+  }, [applyVisualProgress, getEffectiveDuration])
+
+  // Reset khi đổi src
+  useEffect(() => {
+    durationRef.current = 0
+    lastDisplaySecRef.current = -1
+    isSeekingRef.current = false
+    setIsPlaying(false)
+    setCurrentTime(0)
+    setDuration(0)
+    setPlaybackError('')
+    applyVisualProgress(0)
+
+    const cachedDur = decodedAudioDurationCache.get(src)
+    if (cachedDur > 0) {
+      durationRef.current = cachedDur
+      setDuration(cachedDur)
+    }
+  }, [src, applyVisualProgress])
+
+  // Cleanup active audio reference khi unmount
+  useEffect(() => {
+    isMountedRef.current = true
+    return () => {
+      isMountedRef.current = false
+      if (audioRef.current && activeSpeakingAudioEl === audioRef.current) {
+        activeSpeakingAudioEl = null
+      }
+    }
+  }, [])
+
+  // Vòng lặp 60fps giúp thanh chạy mượt theo đúng currentTime thay vì nhảy giật mỗi 250ms của timeupdate
+  useEffect(() => {
+    if (!isPlaying) return
+    let rafId = null
+    const tick = () => {
+      syncFromAudio()
+      const audio = audioRef.current
+      if (audio && !audio.paused && !audio.ended) {
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+    rafId = requestAnimationFrame(tick)
+    return () => {
+      if (rafId != null) cancelAnimationFrame(rafId)
+    }
+  }, [isPlaying, syncFromAudio])
 
   const togglePlay = async () => {
     const audio = audioRef.current
@@ -347,6 +494,10 @@ function CustomAudioPlayer({ src }) {
       audio.pause()
     } else {
       setPlaybackError('')
+      if (activeSpeakingAudioEl && activeSpeakingAudioEl !== audio) {
+        try { activeSpeakingAudioEl.pause() } catch { /* noop */ }
+      }
+      activeSpeakingAudioEl = audio
       try {
         await audio.play()
       } catch {
@@ -356,39 +507,112 @@ function CustomAudioPlayer({ src }) {
     }
   }
 
-  const handleTimeUpdate = () => {
-    if (!audioRef.current) return
-    const time = audioRef.current.currentTime
-    const dur = audioRef.current.duration
-    setCurrentTime(time)
+  const resolveDurationIfMissing = useCallback(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    const dur = audio.duration
     if (Number.isFinite(dur) && dur > 0) {
+      durationRef.current = dur
       setDuration(dur)
-      setProgress((time / dur) * 100)
+      return
     }
-  }
+    if (durationRef.current > 0) return
+    // WebM ghi âm từ MediaRecorder thường trả duration = Infinity -> giải mã thời lượng chuẩn không cần seek
+    const targetSrc = src
+    resolveWebmDuration(targetSrc).then((resolvedDur) => {
+      if (!isMountedRef.current || currentSrcRef.current !== targetSrc || !(resolvedDur > 0)) return
+      if (!audioRef.current || (Number.isFinite(audioRef.current.duration) && audioRef.current.duration > 0)) return
+      durationRef.current = resolvedDur
+      setDuration(resolvedDur)
+      const time = Number.isFinite(audioRef.current.currentTime) ? audioRef.current.currentTime : 0
+      applyVisualProgress((time / resolvedDur) * 100)
+    })
+  }, [src, applyVisualProgress])
 
   const handleLoadedMetadata = () => {
-    if (!audioRef.current) return;
-    const dur = audioRef.current.duration;
-    if (Number.isFinite(dur) && dur > 0) {
-      setDuration(dur);
+    resolveDurationIfMissing()
+  }
+
+  const seekToClientX = (clientX, commitToAudio = true) => {
+    const audio = audioRef.current
+    const track = trackRef.current
+    const dur = getEffectiveDuration(audio)
+    if (!audio || !track || !(dur > 0)) return
+    const bounds = track.getBoundingClientRect()
+    if (!bounds.width) return
+    const percent = Math.max(0, Math.min(1, (clientX - bounds.left) / bounds.width))
+    const newTime = percent * dur
+    applyVisualProgress(percent * 100)
+    lastDisplaySecRef.current = Math.floor(newTime)
+    setCurrentTime(newTime)
+    if (commitToAudio) {
+      try {
+        audio.currentTime = newTime
+      } catch { /* noop */ }
     }
   }
 
-  const handleSeek = (e) => {
-    if (!audioRef.current || !Number.isFinite(duration) || duration <= 0) return
-    const bounds = e.currentTarget.getBoundingClientRect()
-    if (!bounds.width) return
-    const percent = Math.max(0, Math.min(1, (e.clientX - bounds.left) / bounds.width))
-    const newTime = percent * duration
-    audioRef.current.currentTime = newTime
-    setCurrentTime(newTime)
-    setProgress(percent * 100)
+  const handlePointerDown = (e) => {
+    const dur = getEffectiveDuration(audioRef.current)
+    if (!(dur > 0)) return
+    isSeekingRef.current = true
+    if (typeof e.currentTarget.setPointerCapture === 'function' && e.pointerId != null) {
+      try { e.currentTarget.setPointerCapture(e.pointerId) } catch { /* noop */ }
+    }
+    seekToClientX(e.clientX, true)
+  }
+
+  const handlePointerMove = (e) => {
+    if (!isSeekingRef.current) return
+    seekToClientX(e.clientX, false)
+  }
+
+  const handlePointerUp = (e) => {
+    if (!isSeekingRef.current) return
+    seekToClientX(e.clientX, true)
+    isSeekingRef.current = false
+  }
+
+  const handleSeekClick = (e) => {
+    if (isSeekingRef.current) return
+    seekToClientX(e.clientX, true)
+  }
+
+  const handlePlay = () => {
+    const audio = audioRef.current
+    if (audio) {
+      if (activeSpeakingAudioEl && activeSpeakingAudioEl !== audio) {
+        try { activeSpeakingAudioEl.pause() } catch { /* noop */ }
+      }
+      activeSpeakingAudioEl = audio
+      const dur = getEffectiveDuration(audio)
+      const time = Number.isFinite(audio.currentTime) ? audio.currentTime : 0
+      if (dur > 0) {
+        applyVisualProgress((time / dur) * 100)
+      } else {
+        if (time === 0) applyVisualProgress(0)
+        resolveDurationIfMissing()
+      }
+      lastDisplaySecRef.current = Math.floor(time)
+      setCurrentTime(time)
+    }
+    setIsPlaying(true)
+    setPlaybackError('')
   }
 
   const handleEnded = () => {
-     setIsPlaying(false)
-     setProgress(100)
+    const audio = audioRef.current
+    setIsPlaying(false)
+    const finalDur = audio && Number.isFinite(audio.duration) && audio.duration > 0
+      ? audio.duration
+      : Math.max(durationRef.current, audio && Number.isFinite(audio.currentTime) ? audio.currentTime : 0)
+    if (finalDur > 0) {
+      durationRef.current = finalDur
+      setDuration(finalDur)
+      lastDisplaySecRef.current = Math.floor(finalDur)
+      setCurrentTime(finalDur)
+    }
+    applyVisualProgress(100)
   }
 
   const handleAudioError = () => {
@@ -397,10 +621,11 @@ function CustomAudioPlayer({ src }) {
   }
 
   const formatTime = (time) => {
-    if (isNaN(time) || !isFinite(time)) return '0:00'
-    const m = Math.floor(time / 60)
-    const s = Math.floor(time % 60)
-    return m + ":" + s.toString().padStart(2, '0')
+    if (isNaN(time) || !isFinite(time) || time < 0) return '0:00'
+    const total = Math.floor(time)
+    const m = Math.floor(total / 60)
+    const s = total % 60
+    return m + ':' + s.toString().padStart(2, '0')
   }
 
   return (
@@ -409,21 +634,31 @@ function CustomAudioPlayer({ src }) {
         ref={audioRef}
         src={src}
         preload="metadata"
-        onTimeUpdate={handleTimeUpdate}
+        onTimeUpdate={syncFromAudio}
         onEnded={handleEnded}
         onLoadedMetadata={handleLoadedMetadata}
-        onPlay={() => { setIsPlaying(true); setPlaybackError('') }}
-        onPause={() => setIsPlaying(false)}
+        onDurationChange={handleLoadedMetadata}
+        onCanPlay={syncFromAudio}
+        onPlay={handlePlay}
+        onPause={() => { setIsPlaying(false); syncFromAudio() }}
         onError={handleAudioError}
       />
-      <button onClick={togglePlay} aria-label={isPlaying ? 'Tạm dừng bản ghi âm' : 'Phát bản ghi âm'} className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full border-2 border-teal-400 text-teal-500 bg-white shadow-sm hover:bg-teal-50 transition-colors">
+      <button onClick={togglePlay} aria-label={isPlaying ? 'Tạm dừng bản ghi âm' : 'Phát bản ghi âm'} className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full border-2 border-teal-400 text-teal-500 bg-white shadow-sm hover:bg-teal-50 transition-colors cursor-pointer">
         {isPlaying ? <Pause className="w-5 h-5" fill="currentColor" /> : <Play className="w-5 h-5 ml-1" fill="currentColor" />}
       </button>
-      <div className={`flex-1 h-2 bg-teal-100 rounded-full relative ${duration > 0 ? 'cursor-pointer' : 'cursor-default'}`} onClick={handleSeek}>
-        <div className="absolute left-0 top-0 bottom-0 bg-teal-400 rounded-full transition-all duration-100" style={{ width: progress + '%' }} />
-        <div className="absolute w-3 h-3 bg-white border-2 border-teal-400 rounded-full top-1/2 -translate-y-1/2 -ml-1.5 transition-all duration-100" style={{ left: progress + '%' }} />
+      <div
+        ref={trackRef}
+        className={`flex-1 h-2 bg-teal-100 rounded-full relative touch-none select-none ${duration > 0 ? 'cursor-pointer' : 'cursor-default'}`}
+        onClick={handleSeekClick}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+      >
+        <div ref={fillRef} data-testid="audio-progress-fill" className="absolute left-0 top-0 bottom-0 bg-teal-400 rounded-full will-change-[width]" style={{ width: `${progressPctRef.current}%` }} />
+        <div ref={thumbRef} data-testid="audio-progress-thumb" className="absolute w-3 h-3 bg-white border-2 border-teal-400 rounded-full top-1/2 -translate-y-1/2 -ml-1.5 will-change-[left]" style={{ left: `${progressPctRef.current}%` }} />
       </div>
-      <div className="text-xs font-mono text-zinc-500 font-medium whitespace-nowrap">
+      <div className="text-xs font-mono tabular-nums text-zinc-500 font-medium whitespace-nowrap">
         {formatTime(currentTime)} / {formatTime(duration)}
       </div>
       {playbackError && <span role="alert" className="text-[11px] text-red-600 leading-tight">{playbackError}</span>}

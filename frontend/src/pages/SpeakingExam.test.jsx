@@ -656,5 +656,88 @@ describe('SpeakingExam Part 2 flow', () => {
       expect(examService.submitSpeakingExam).toHaveBeenCalledWith('40', 203, expect.anything())
     })
   })
+
+  it('syncs result audio progress bar smoothly with currentTime and updates timestamp cleanly on ended', async () => {
+    examService.getSpeakingExam.mockResolvedValue({
+      id: 40,
+      title: 'Cambridge 19 Test 1 Speaking',
+      speakingParts: [
+        {
+          id: 201,
+          number: 1,
+          topic: 'Hometown',
+          questions: [{ id: 1, questionText: 'Where are you from?' }],
+        },
+      ],
+    })
+    examService.getSpeakingMyResults.mockResolvedValue([
+      {
+        partId: 201,
+        status: 'graded',
+        overall: 6.5,
+        criteria: {
+          fluency: { score: 6.5 },
+          vocabulary: { score: 6.5 },
+          grammar: { score: 6.5 },
+          pronunciation: { score: 6.5 },
+        },
+        transcript: JSON.stringify([
+          { questionId: 1, text: 'I am from Hanoi.', audioUrl: 'https://res.cloudinary.com/demo/video/upload/v1/user_audio/a.webm' },
+        ]),
+      },
+    ])
+
+    render(
+      <MemoryRouter initialEntries={['/speaking/40?viewResult=true']}>
+        <Routes>
+          <Route path="/speaking/:id" element={<SpeakingExam />} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByText('Where are you from?')).toBeInTheDocument()
+    })
+
+    const audio = document.querySelector('audio')
+    const fill = screen.getByTestId('audio-progress-fill')
+    const thumb = screen.getByTestId('audio-progress-thumb')
+
+    // No sluggish transition-all duration-100 that causes 250ms stop-and-go stutter
+    expect(fill.className).not.toContain('duration-100')
+    expect(thumb.className).not.toContain('duration-100')
+
+    let currentTimeVal = 0
+    Object.defineProperty(audio, 'duration', { configurable: true, value: 10 })
+    Object.defineProperty(audio, 'currentTime', {
+      configurable: true,
+      get: () => currentTimeVal,
+      set: (v) => { currentTimeVal = v },
+    })
+
+    fireEvent.loadedMetadata(audio)
+    expect(screen.getByText('0:00 / 0:10')).toBeInTheDocument()
+
+    // Progress at 3.5s -> 35%
+    currentTimeVal = 3.5
+    fireEvent.timeUpdate(audio)
+    expect(fill.style.width).toBe('35%')
+    expect(thumb.style.left).toBe('35%')
+    expect(screen.getByText('0:03 / 0:10')).toBeInTheDocument()
+
+    // On ended -> 100% AND exact end timestamp 0:10 / 0:10 (not stuck at 0:09)
+    currentTimeVal = 9.9
+    fireEvent.ended(audio)
+    expect(fill.style.width).toBe('100%')
+    expect(thumb.style.left).toBe('100%')
+    expect(screen.getByText('0:10 / 0:10')).toBeInTheDocument()
+
+    // Replaying from 0 snaps cleanly to 0%
+    currentTimeVal = 0
+    fireEvent.play(audio)
+    expect(fill.style.width).toBe('0%')
+    expect(thumb.style.left).toBe('0%')
+    expect(screen.getByText('0:00 / 0:10')).toBeInTheDocument()
+  })
 })
 
