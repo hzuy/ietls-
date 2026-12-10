@@ -594,34 +594,72 @@ export default function SpeakingExam() {
   const [showQuestion, setShowQuestion] = useState(false)
   const [playingAudioId, setPlayingAudioId] = useState(null)
   const ttsAudioRef = useRef(null)
-  const playTTS = useCallback((url, id, onEnded = null) => {
-    if (!url) {
-      if (onEnded) onEnded()
-      return
-    }
+  const playTTS = useCallback((url, id, onEnded = null, fallbackText = '') => {
     if (ttsAudioRef.current) {
       ttsAudioRef.current.pause()
+      ttsAudioRef.current = null
     }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel()
+    }
+
+    let settled = false
+    const finish = () => {
+      if (settled) return
+      settled = true
+      setPlayingAudioId(null)
+      if (onEnded) onEnded()
+    }
+
+    const speakFallback = () => {
+      const text = String(fallbackText || '').trim()
+      if (!text || typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        finish()
+        return
+      }
+      try {
+        const utter = new SpeechSynthesisUtterance(text)
+        utter.lang = 'en-GB'
+        utter.rate = 0.96
+        setPlayingAudioId(id)
+        utter.onend = finish
+        utter.onerror = finish
+        window.speechSynthesis.speak(utter)
+      } catch {
+        finish()
+      }
+    }
+
+    if (!url) {
+      speakFallback()
+      return
+    }
+
     const resolvedUrl = url.startsWith('/') ? `${BACKEND_URL}${url}` : url
     const audio = new Audio(resolvedUrl)
     ttsAudioRef.current = audio
     setPlayingAudioId(id)
+    audio.onended = finish
+    audio.onerror = () => {
+      ttsAudioRef.current = null
+      speakFallback()
+    }
     audio.play().catch(e => {
       console.error('Audio play error:', e)
-      setPlayingAudioId(null)
-      if (onEnded) onEnded()
+      ttsAudioRef.current = null
+      speakFallback()
     })
-    audio.onended = () => {
-      setPlayingAudioId(null)
-      if (onEnded) onEnded()
-    }
   }, [])
 
   // Cleanup TTS on unmount or part change
   useEffect(() => {
     if (ttsAudioRef.current) {
       ttsAudioRef.current.pause()
+      ttsAudioRef.current = null
       setPlayingAudioId(null)
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel()
     }
     setActiveQuestionIndex(0)
     setTurnState('idle')
@@ -802,14 +840,14 @@ export default function SpeakingExam() {
     if (p.number === 2) {
       setTurnState('user_preparing')
       setPrepSecondsLeft(PART2_PREP_SECONDS)
-      if (p.introAudioUrl) {
-        playTTS(p.introAudioUrl, `intro-${p.id}`)
+      if (p.introAudioUrl || p.introTtsScript) {
+        playTTS(p.introAudioUrl, `intro-${p.id}`, null, p.introTtsScript)
       }
     } else {
       setTurnState('ai_speaking')
       const currentQ = p.questions[0]
-      if (currentQ?.audioUrl) {
-        playTTS(currentQ.audioUrl, `q-${currentQ.id}`, onAiAudioEnded)
+      if (currentQ?.audioUrl || currentQ?.ttsScript || currentQ?.questionText) {
+        playTTS(currentQ.audioUrl, `q-${currentQ.id}`, onAiAudioEnded, currentQ.ttsScript || currentQ.questionText)
       } else {
         onAiAudioEnded()
       }
@@ -825,8 +863,8 @@ export default function SpeakingExam() {
       setActiveQuestionIndex(nextIndex)
       setTurnState('ai_speaking')
       const nextQ = p.questions[nextIndex]
-      if (nextQ?.audioUrl) {
-        playTTS(nextQ.audioUrl, `q-${nextQ.id}`, onAiAudioEnded)
+      if (nextQ?.audioUrl || nextQ?.ttsScript || nextQ?.questionText) {
+        playTTS(nextQ.audioUrl, `q-${nextQ.id}`, onAiAudioEnded, nextQ.ttsScript || nextQ.questionText)
       } else {
         onAiAudioEnded()
       }
