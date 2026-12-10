@@ -505,6 +505,57 @@ describe('Speaking Routes & AI Criterion Logging', () => {
         ])
       )
     })
+
+    it('generates multiple speaking sample answers in a single AI call via /api/speaking/sample-answers/batch and caches them', async () => {
+      mockChatCompletion.mockResolvedValueOnce({
+        choices: [
+          {
+            finish_reason: 'stop',
+            message: {
+              content: JSON.stringify({
+                items: {
+                  k1: {
+                    sampleAnswer: 'Rewarding students can cultivate intrinsic motivation over time.',
+                    keyVocabulary: [{ phrase: 'intrinsic motivation', meaning: 'động lực nội tại' }],
+                  },
+                  k2: {
+                    sampleAnswer: 'From my perspective, parental encouragement plays a pivotal role.',
+                    keyVocabulary: [{ phrase: 'pivotal role', meaning: 'vai trò then chốt' }],
+                  },
+                },
+              }),
+            },
+          },
+        ],
+      })
+
+      const payload = {
+        items: [
+          { key: 'k1', questionText: 'Batch Q1: What are the advantages of rewarding schoolchildren?', partNumber: 3 },
+          { key: 'k2', questionText: 'Batch Q2: Is encouragement from parents more important?', partNumber: 3 },
+        ],
+      }
+
+      const res1 = await request(app)
+        .post('/api/speaking/sample-answers/batch')
+        .set('Authorization', `Bearer ${getTestToken()}`)
+        .send(payload)
+
+      expect(res1.status).toBe(200)
+      expect(res1.body.items.k1.sampleAnswer).toContain('intrinsic motivation')
+      expect(res1.body.items.k2.sampleAnswer).toContain('pivotal role')
+      expect(mockChatCompletion).toHaveBeenCalledTimes(1)
+
+      // Second call with same questions hits server cache -> 0 additional AI calls
+      const res2 = await request(app)
+        .post('/api/speaking/sample-answers/batch')
+        .set('Authorization', `Bearer ${getTestToken()}`)
+        .send(payload)
+
+      expect(res2.status).toBe(200)
+      expect(res2.body.items.k1.sampleAnswer).toContain('intrinsic motivation')
+      expect(mockChatCompletion).toHaveBeenCalledTimes(1)
+    })
   })
 })
 

@@ -21,6 +21,20 @@ vi.mock('../services/examService', () => ({
       { phrase: 'in nature', meaning: 'hòa mình vào thiên nhiên' },
     ],
   }),
+  getSpeakingSampleAnswersBatch: vi.fn().mockImplementation(async (items = []) => ({
+    items: Object.fromEntries(
+      items.map(item => [
+        item.key,
+        {
+          sampleAnswer: 'Definitely, I love spending time outdoors in nature to recharge my batteries.',
+          keyVocabulary: [
+            { phrase: 'recharge my batteries', meaning: 'nạp lại năng lượng' },
+            { phrase: 'in nature', meaning: 'hòa mình vào thiên nhiên' },
+          ],
+        },
+      ])
+    ),
+  })),
 }))
 
 vi.mock('../services/draftService', () => ({
@@ -786,10 +800,10 @@ describe('SpeakingExam Part 2 flow', () => {
       expect(screen.getByText('Unique prefetch question two?')).toBeInTheDocument()
     })
 
-    // Both questions are prefetched automatically BEFORE clicking any dropdown
-    await waitFor(() => {
-      expect(examService.getSpeakingSampleAnswer).toHaveBeenCalledTimes(2)
-    })
+    // Both questions were loaded in ONE single batch call BEFORE the result page rendered
+    expect(examService.getSpeakingSampleAnswersBatch).toHaveBeenCalledTimes(1)
+    expect(examService.getSpeakingSampleAnswersBatch.mock.calls[0][0]).toHaveLength(2)
+    expect(examService.getSpeakingSampleAnswer).not.toHaveBeenCalled()
 
     // Dropdowns remain collapsed initially
     expect(screen.queryByTestId('speaking-sample-answer-block')).not.toBeInTheDocument()
@@ -799,7 +813,8 @@ describe('SpeakingExam Part 2 flow', () => {
     fireEvent.click(toggleButtons[0])
     expect(screen.queryByTestId('speaking-sample-loading')).not.toBeInTheDocument()
     expect(screen.getByTestId('speaking-sample-answer-block')).toBeInTheDocument()
-    expect(examService.getSpeakingSampleAnswer).toHaveBeenCalledTimes(2)
+    expect(examService.getSpeakingSampleAnswer).not.toHaveBeenCalled()
+    expect(examService.getSpeakingSampleAnswersBatch).toHaveBeenCalledTimes(1)
   })
 })
 

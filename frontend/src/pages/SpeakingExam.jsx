@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { BACKEND_URL } from '../utils/media'
 
-import { getSpeakingExam, submitSpeakingExam, getSpeakingStatus, getFullTestStatus, getSpeakingMyResults, retrySpeakingGrading, getSpeakingSampleAnswer } from '../services/examService'
+import { getSpeakingExam, submitSpeakingExam, getSpeakingStatus, getFullTestStatus, getSpeakingMyResults, retrySpeakingGrading, getSpeakingSampleAnswer, getSpeakingSampleAnswersBatch } from '../services/examService'
 import { saveDraft, loadDraft, clearDraft, isDataEmpty, formatSavedAt } from '../services/draftService'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
@@ -168,6 +168,99 @@ function fetchSpeakingSampleAnswerCached({ questionText, partNumber, cueCard, or
 
   sampleAnswerInFlight.set(cacheKey, req)
   return req
+}
+
+function collectUnloadedSampleItems(speakingParts, results, transcripts, attemptedKeys = null) {
+  const items = []
+  const seenKeys = new Set()
+  if (!Array.isArray(speakingParts) || !results) return items
+  for (const part of speakingParts) {
+    const r = results[part.id]
+    if (!r) continue
+    const partItems = buildSpeakingResultQuestionItems(part, transcripts?.[part.id], r)
+    for (const item of partItems) {
+      if (item.existingSample?.sampleAnswer) continue
+      const textToPrompt = (item.questionText || item.cueCard || '').trim()
+      if (!textToPrompt) continue
+      const key = getSampleAnswerCacheKey(item.partNumber, item.questionText, item.cueCard, item.originalAnswer)
+      if (seenKeys.has(key)) continue
+      seenKeys.add(key)
+      if (readCachedSampleAnswer(key)) continue
+      if (attemptedKeys && attemptedKeys.has(key)) continue
+      items.push({ ...item, cacheKey: key })
+    }
+  }
+  return items
+}
+
+async function prefetchSpeakingSampleAnswersBatch(items) {
+  if (!Array.isArray(items) || items.length === 0) return
+
+  const toWait = []
+  const toFetch = []
+  for (const item of items) {
+    const key = item.cacheKey || getSampleAnswerCacheKey(item.partNumber, item.questionText, item.cueCard, item.originalAnswer)
+    if (readCachedSampleAnswer(key)) continue
+    if (sampleAnswerInFlight.has(key)) {
+      toWait.push(sampleAnswerInFlight.get(key))
+    } else {
+      toFetch.push({ ...item, cacheKey: key })
+    }
+  }
+
+  if (toFetch.length > 0) {
+    if (typeof getSpeakingSampleAnswersBatch === 'function') {
+      const payload = toFetch.map(item => ({
+        key: item.cacheKey,
+        questionText: (item.questionText || item.cueCard || '').trim(),
+        partNumber: item.partNumber,
+        cueCard: item.cueCard,
+        originalAnswer: (item.originalAnswer || '').trim(),
+      }))
+
+      const batchPromise = Promise.resolve(getSpeakingSampleAnswersBatch(payload))
+        .then(res => {
+          const map = res?.items && typeof res.items === 'object' ? res.items : {}
+          for (const item of toFetch) {
+            const entry = map[item.cacheKey]
+            if (entry?.sampleAnswer) {
+              sampleAnswerMemoryCache.set(item.cacheKey, entry)
+              try {
+                localStorage.setItem(item.cacheKey, JSON.stringify(entry))
+              } catch { /* noop */ }
+            }
+          }
+          return map
+        })
+
+      for (const item of toFetch) {
+        const perKeyPromise = batchPromise
+          .then(map => map[item.cacheKey] || null)
+          .finally(() => {
+            if (sampleAnswerInFlight.get(item.cacheKey) === perKeyPromise) {
+              sampleAnswerInFlight.delete(item.cacheKey)
+            }
+          })
+        sampleAnswerInFlight.set(item.cacheKey, perKeyPromise)
+        toWait.push(perKeyPromise)
+      }
+    } else {
+      for (const item of toFetch) {
+        toWait.push(
+          fetchSpeakingSampleAnswerCached({
+            questionText: item.questionText,
+            partNumber: item.partNumber,
+            cueCard: item.cueCard,
+            originalAnswer: item.originalAnswer,
+          })
+        )
+      }
+    }
+  }
+
+  if (toWait.length > 0) {
+    await Promise.allSettled(toWait)
+  }
 }
 
 function buildSpeakingResultQuestionItems(part, rawTranscript, result) {
@@ -929,6 +1022,8 @@ export default function SpeakingExam() {
 
   const [transcripts, setTranscripts] = useState({}) // { partId: text }
   const [results, setResults] = useState({})         // { partId: result }
+  const [, setSamplesReadyTick] = useState(0)
+  const attemptedSampleKeysRef = useRef(new Set())
 
   const hasAutoAdvancedRef = useRef(false)
   // Auto-advance to first unfinished part on load
@@ -1446,49 +1541,25 @@ export default function SpeakingExam() {
     }
   }, [results, exam, id])
 
-  // Tải sẵn (prefetch) toàn bộ gợi ý câu trả lời AI ngay khi có kết quả từng Part / mở trang kết quả
-  // để khi người dùng bấm mở dropdown "Cải thiện câu này" là hiển thị tức thì (0ms chờ).
+  // Tải trọn gói (1 batch call duy nhất) toàn bộ gợi ý câu trả lời AI ngay khi có kết quả
+  // từng Part (lúc đang thi) và trước khi hiển thị trang kết quả — đảm bảo 100% câu hỏi đã
+  // có sẵn gợi ý ngay khi mở trang kết quả (0ms chờ khi bấm xem).
   useEffect(() => {
     if (!exam?.speakingParts || Object.keys(results || {}).length === 0) return
 
-    const queue = []
-    for (const part of exam.speakingParts) {
-      const r = results[part.id]
-      if (!r) continue
-      const items = buildSpeakingResultQuestionItems(part, transcripts[part.id], r)
-      for (const item of items) {
-        if (item.existingSample?.sampleAnswer) continue
-        const key = getSampleAnswerCacheKey(item.partNumber, item.questionText, item.cueCard, item.originalAnswer)
-        if (readCachedSampleAnswer(key) || sampleAnswerInFlight.has(key)) continue
-        queue.push(item)
-      }
-    }
-
-    if (queue.length === 0) return
+    const unloaded = collectUnloadedSampleItems(exam.speakingParts, results, transcripts, attemptedSampleKeysRef.current)
+    if (unloaded.length === 0) return
 
     let cancelled = false
-    let cursor = 0
-    const concurrency = Math.min(4, queue.length)
-    const runWorker = async () => {
-      while (!cancelled && cursor < queue.length) {
-        const current = queue[cursor++]
-        if (!current) break
-        try {
-          await fetchSpeakingSampleAnswerCached({
-            questionText: current.questionText,
-            partNumber: current.partNumber,
-            cueCard: current.cueCard,
-            originalAnswer: current.originalAnswer,
-          })
-        } catch {
-          // Lỗi tải nền sẽ được bỏ qua để người dùng có thể bấm Thử lại khi mở câu đó
+    prefetchSpeakingSampleAnswersBatch(unloaded)
+      .finally(() => {
+        for (const item of unloaded) {
+          attemptedSampleKeysRef.current.add(item.cacheKey)
         }
-      }
-    }
-
-    for (let i = 0; i < concurrency; i++) {
-      runWorker()
-    }
+        if (!cancelled) {
+          setSamplesReadyTick(t => t + 1)
+        }
+      })
 
     return () => {
       cancelled = true
@@ -1817,6 +1888,22 @@ export default function SpeakingExam() {
 
   // ── Result ────────────────────────────────────────────────────────────────
   if (allDone || (viewAttemptId && exam.speakingParts.some(p => results[p.id]))) {
+    const pendingResultSamples = collectUnloadedSampleItems(
+      exam.speakingParts,
+      results,
+      transcripts,
+      attemptedSampleKeysRef.current
+    )
+    if (pendingResultSamples.length > 0) {
+      return (
+        <div className="min-h-screen bg-zinc-50/50 flex flex-col items-center justify-center gap-3 px-6">
+          <div className="w-10 h-10 border-3 border-zinc-200 border-t-indigo-600 rounded-full animate-spin" />
+          <p className="text-sm font-semibold text-zinc-800 m-0">Đang tổng hợp kết quả và câu trả lời gợi ý...</p>
+          <p className="text-xs text-zinc-500 m-0">Toàn bộ gợi ý nâng band đang được tải sẵn để bạn xem tức thì.</p>
+        </div>
+      )
+    }
+
     const partScores = exam.speakingParts.filter(p => results[p.id]).map(p => bandNum(results[p.id].overall))
     const avg = partScores.length ? partScores.reduce((a, b) => a + b, 0) / partScores.length : 0
     const overallBand = Math.round(Math.min(9, Math.max(0, avg)) * 2) / 2

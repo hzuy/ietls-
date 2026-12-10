@@ -29,8 +29,10 @@ const {
   applySpeakingGradingRules,
   buildSpeakingSampleAnswerPrompt,
   validateSpeakingSampleAnswer,
+  buildSpeakingSampleAnswersBatchPrompt,
+  validateSpeakingSampleAnswersBatch,
 } = require('../lib/speakingAttempt')
-const { getOrSet } = require('../utils/cache')
+const { get: getCache, set: setCache, getOrSet } = require('../utils/cache')
 const getGroqClient = () => new Groq({ apiKey: process.env.GROQ_API_KEY })
 
 const { uploadsDir } = require('../lib/adminUploads')
@@ -167,6 +169,13 @@ router.get('/exams/:id/my-results', authMiddleware, learnerOnly, async (req, res
   }
 })
 
+function getSpeakingSampleServerCacheKey(partNumber, qText, origText) {
+  const crypto = require('crypto')
+  const pNum = Number(partNumber) || 1
+  const hash = crypto.createHash('md5').update(`${qText}__${origText}`).digest('hex')
+  return `speaking_sample_v3_${pNum}_${hash}`
+}
+
 // ── POST /speaking/sample-answer — Gợi ý câu trả lời mẫu Band 7.5 - 8.0 ────────
 router.post('/sample-answer', authMiddleware, async (req, res) => {
   try {
@@ -178,17 +187,15 @@ router.post('/sample-answer', authMiddleware, async (req, res) => {
 
     const pNum = Number(partNumber) || 1
     const origText = String(originalAnswer || '').trim()
-    const crypto = require('crypto')
-    const hash = crypto.createHash('md5').update(`${qText}__${origText}`).digest('hex')
-    const cacheKey = `speaking_sample_v3_${pNum}_${hash}`
+    const cacheKey = getSpeakingSampleServerCacheKey(pNum, qText, origText)
 
     const result = await getOrSet(cacheKey, async () => {
       const prompt = buildSpeakingSampleAnswerPrompt({ questionText: qText, partNumber: pNum, cueCard, originalAnswer: origText })
       let raw
       try {
-        raw = await requestGradingJson(prompt, { model: 'qwen/qwen3.8-27b', attempts: 2, temperature: 0.3 })
+        raw = await requestGradingJson(prompt, { attempts: 2, temperature: 0.3 })
       } catch (primaryErr) {
-        console.warn('[Speaking sample-answer] Qwen failed, falling back to gpt-oss-20b:', primaryErr.message)
+        console.warn('[Speaking sample-answer] Primary failed, falling back to gpt-oss-20b:', primaryErr.message)
         raw = await requestGradingJson(prompt, { model: 'openai/gpt-oss-20b', attempts: 2, temperature: 0.3 })
       }
       const validated = validateSpeakingSampleAnswer(raw)
@@ -205,6 +212,77 @@ router.post('/sample-answer', authMiddleware, async (req, res) => {
   } catch (error) {
     console.error('[Speaking sample-answer error]', error.message)
     sendServerError(res, error, 'Lỗi sinh câu trả lời gợi ý')
+  }
+})
+
+// ── POST /speaking/sample-answers/batch — Sinh toàn bộ gợi ý trong 1 lần gọi AI ─
+// Gom nhiều câu hỏi Speaking vào 1 prompt duy nhất (~2-4s cho cả bài thi thay vì
+// 11 lần gọi nối tiếp ~55s do giới hạn RPM của Gemini), vẫn cache từng câu 7 ngày.
+router.post('/sample-answers/batch', authMiddleware, async (req, res) => {
+  try {
+    const rawItems = Array.isArray(req.body?.items) ? req.body.items : []
+    if (rawItems.length === 0) {
+      return res.status(400).json({ message: 'Danh sách câu hỏi không hợp lệ' })
+    }
+
+    const normalized = []
+    const seenKeys = new Set()
+    for (const rawItem of rawItems.slice(0, 25)) {
+      if (!rawItem || typeof rawItem !== 'object') continue
+      const key = String(rawItem.key || '').trim()
+      const qText = String(rawItem.questionText || rawItem.cueCard || '').trim()
+      if (!key || !qText || seenKeys.has(key)) continue
+      seenKeys.add(key)
+      const pNum = Number(rawItem.partNumber) || 1
+      const origText = String(rawItem.originalAnswer || '').trim()
+      normalized.push({
+        key,
+        questionText: qText,
+        partNumber: pNum,
+        cueCard: rawItem.cueCard ? String(rawItem.cueCard) : null,
+        originalAnswer: origText,
+        cacheKey: getSpeakingSampleServerCacheKey(pNum, qText, origText),
+      })
+    }
+
+    if (normalized.length === 0) {
+      return res.json({ items: {} })
+    }
+
+    const output = {}
+    const uncached = []
+    for (const item of normalized) {
+      const cached = getCache(item.cacheKey)
+      if (cached?.sampleAnswer) {
+        output[item.key] = cached
+      } else {
+        uncached.push(item)
+      }
+    }
+
+    if (uncached.length > 0) {
+      const prompt = buildSpeakingSampleAnswersBatchPrompt(uncached)
+      let raw
+      try {
+        raw = await requestGradingJson(prompt, { attempts: 2, temperature: 0.3, max_tokens: 6144 })
+      } catch (primaryErr) {
+        console.warn('[Speaking sample-answers/batch] Primary failed, falling back to gpt-oss-20b:', primaryErr.message)
+        raw = await requestGradingJson(prompt, { model: 'openai/gpt-oss-20b', attempts: 2, temperature: 0.3, max_tokens: 6144 })
+      }
+      const validated = validateSpeakingSampleAnswersBatch(raw, uncached.map(i => i.key))
+      for (const item of uncached) {
+        const entry = validated[item.key]
+        if (entry?.sampleAnswer) {
+          setCache(item.cacheKey, entry, 86400 * 7)
+          output[item.key] = entry
+        }
+      }
+    }
+
+    res.json({ items: output })
+  } catch (error) {
+    console.error('[Speaking sample-answers/batch error]', error.message)
+    sendServerError(res, error, 'Lỗi sinh danh sách câu trả lời gợi ý')
   }
 })
 
