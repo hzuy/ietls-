@@ -763,7 +763,7 @@ export default function WritingExam() {
     return () => window.removeEventListener('beforeunload', handleBeforeUnload)
   }, [phase, allSubmitted, isResultView, persistDraftNow])
 
-  const { showModal: showExitModal, stay: stayInExam, leave: leaveExam } = useBrowserHistoryGuard(
+  const { showModal: showExitModal, setShowExitModal, stay: stayInExam, leave: leaveExam } = useBrowserHistoryGuard(
     phase === 'exam' && !allSubmitted && !isResultView,
     persistDraftNow,
     exitPath
@@ -1315,6 +1315,13 @@ export default function WritingExam() {
             sourceType="exam"
             location={`${formatExamDisplayTitle(exam, 'writing') || 'Writing Exam'} · Task ${task?.number || 1}`}
           />
+          <button
+            type="button"
+            onClick={() => (setShowExitModal ? setShowExitModal(true) : leaveExam(exitPath))}
+            className="px-3.5 py-1.5 rounded-full border border-zinc-200 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 bg-white transition-colors cursor-pointer"
+          >
+            Thoát
+          </button>
         </div>
       </header>
 

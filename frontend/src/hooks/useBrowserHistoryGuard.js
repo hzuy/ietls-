@@ -29,9 +29,9 @@ function isPageReloaded() {
 /**
  * Kiểm tra xem đây có phải entry đầu tiên trong session (link trực tiếp, tab mới)
  */
-function isDirectOrFirstEntry() {
+function isDirectOrFirstEntry(capturedIdx) {
   if (window.history.length <= 2) return true
-  const routerIdx = window.history.state?.idx
+  const routerIdx = capturedIdx !== undefined ? capturedIdx : window.history.state?.idx
   if (routerIdx == null || routerIdx <= 0) return true
   return false
 }
@@ -41,6 +41,7 @@ export function useBrowserHistoryGuard(enabled, onBeforeExit, defaultFallbackPat
   const [showModal, setShowModal] = useState(false)
   const isExitingRef = useRef(false)
   const handlePopStateRef = useRef(null)
+  const initialRouterIdxRef = useRef(undefined)
   const onBeforeExitRef = useRef(onBeforeExit)
   // Sync ref mỗi render để không cần đưa vào deps effect
   useEffect(() => {
@@ -51,16 +52,46 @@ export function useBrowserHistoryGuard(enabled, onBeforeExit, defaultFallbackPat
     if (!enabled) return
 
     isExitingRef.current = false
+    const currentState = window.history.state && typeof window.history.state === 'object' ? window.history.state : null
+    if (initialRouterIdxRef.current === undefined) {
+      initialRouterIdxRef.current = currentState?.idx
+    }
+
+    const pushSentinel = () => {
+      const baseState = window.history.state && typeof window.history.state === 'object' ? window.history.state : {}
+      window.history.pushState({ ...baseState, __examGuardSentinel: true }, '', window.location.href)
+    }
 
     // Đẩy một entry sentinel vào history để bắt sự kiện popstate
-    window.history.pushState(null, '', window.location.href)
+    pushSentinel()
+
+    // Chromium (Chrome/Brave) có cơ chế "History Manipulation Intervention":
+    // entry pushState trước khi user tương tác có thể bị bỏ qua khi bấm Back (<).
+    // Khi trang mở chưa có userActivation, làm mới sentinel ngay ở tương tác đầu tiên.
+    const needsActivationRefresh = Boolean(
+      typeof navigator !== 'undefined' &&
+      navigator.userActivation &&
+      !navigator.userActivation.hasBeenActive
+    )
+    let activated = false
+    const handleFirstInteraction = () => {
+      if (activated || isExitingRef.current) return
+      activated = true
+      pushSentinel()
+      window.removeEventListener('pointerdown', handleFirstInteraction, true)
+      window.removeEventListener('keydown', handleFirstInteraction, true)
+    }
+    if (needsActivationRefresh) {
+      window.addEventListener('pointerdown', handleFirstInteraction, true)
+      window.addEventListener('keydown', handleFirstInteraction, true)
+    }
 
     const handlePopState = () => {
       // Nếu đang trong quá trình chủ động thoát (kích hoạt bởi leave), bỏ qua hoàn toàn popstate
       if (isExitingRef.current) return
 
       // Chèn lại sentinel ngay lập tức để giữ URL hiện tại trong lúc modal hiện
-      window.history.pushState(null, '', window.location.href)
+      pushSentinel()
       // Lưu nháp ngay khi phát hiện ý định thoát (trước khi user xác nhận)
       try { onBeforeExitRef.current?.() } catch { /* lỗi lưu không chặn modal */ }
       setShowModal(true)
@@ -70,6 +101,10 @@ export function useBrowserHistoryGuard(enabled, onBeforeExit, defaultFallbackPat
     window.addEventListener('popstate', handlePopState)
     return () => {
       window.removeEventListener('popstate', handlePopState)
+      if (needsActivationRefresh) {
+        window.removeEventListener('pointerdown', handleFirstInteraction, true)
+        window.removeEventListener('keydown', handleFirstInteraction, true)
+      }
     }
   }, [enabled])
 
@@ -96,7 +131,7 @@ export function useBrowserHistoryGuard(enabled, onBeforeExit, defaultFallbackPat
 
     // Nếu vừa F5 reload, stack không đủ sâu/direct link, hoặc có targetPath:
     // history.go(-2) sẽ làm kẹt thí sinh trong phòng thi -> navigate replace dứt điểm
-    if (isPageReloaded() || isDirectOrFirstEntry() || Boolean(targetPath)) {
+    if (isPageReloaded() || isDirectOrFirstEntry(initialRouterIdxRef.current) || Boolean(targetPath)) {
       navigate(destination, { replace: true })
     } else {
       // Stack đủ sâu (> 2) và không phải reload: lùi 2 bước để vượt qua sentinel về đúng trang trước khi vào thi
