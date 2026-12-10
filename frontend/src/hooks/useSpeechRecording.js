@@ -14,6 +14,7 @@ export function useSpeechRecording(transcripts, setTranscripts) {
   const { showToast } = useToast();
   const [isRecording, setIsRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
+  const [pendingTranscribingParts, setPendingTranscribingParts] = useState({});
   const [interimText, setInterimText] = useState(''); // kept for API compat, always ''
   const [transcribeError, setTranscribeError] = useState(null);
   const [audioLevels, setAudioLevels] = useState([0.2, 0.4, 0.3, 0.2]);
@@ -24,6 +25,8 @@ export function useSpeechRecording(transcripts, setTranscripts) {
   const mediaRecorderRef = useRef(null);
   const streamRef = useRef(null);
   const audioChunksRef = useRef([]);
+  const pendingByPartRef = useRef(new Map());
+  const isMountedRef = useRef(true);
 
   // Control refs
   const isRecordingRef = useRef(false);
@@ -39,6 +42,20 @@ export function useSpeechRecording(transcripts, setTranscripts) {
   useEffect(() => {
     transcriptsRef.current = transcripts;
   }, [transcripts]);
+
+  const adjustPendingCount = useCallback((pId, delta) => {
+    if (pId == null) return;
+    const current = pendingByPartRef.current.get(pId) || 0;
+    const next = Math.max(0, current + delta);
+    if (next === 0) {
+      pendingByPartRef.current.delete(pId);
+    } else {
+      pendingByPartRef.current.set(pId, next);
+    }
+    if (!isMountedRef.current) return;
+    setPendingTranscribingParts(Object.fromEntries(pendingByPartRef.current.entries()));
+    setIsTranscribing(pendingByPartRef.current.size > 0);
+  }, []);
 
   // ── Waveform Analysis ────────────────────────────────────────────────────────
 
@@ -117,15 +134,24 @@ export function useSpeechRecording(transcripts, setTranscripts) {
 
   // ── Cleanup ──────────────────────────────────────────────────────────────────
 
-  const cleanupRecording = useCallback(() => {
-    if (mediaRecorderRef.current?.state === 'recording') {
-      mediaRecorderRef.current.stop();
+  const stopActiveRecorderForTranscription = useCallback(() => {
+    const mr = mediaRecorderRef.current;
+    if (mr?.state === 'recording') {
+      if (!mr._cancelled && !mr._stopCounted) {
+        mr._stopCounted = true;
+        adjustPendingCount(mr._partId, 1);
+      }
+      mr.stop();
     }
+  }, [adjustPendingCount]);
+
+  const cleanupRecording = useCallback(() => {
+    stopActiveRecorderForTranscription();
     if (streamRef.current) {
       streamRef.current.getTracks().forEach(t => t.stop());
       streamRef.current = null;
     }
-  }, []);
+  }, [stopActiveRecorderForTranscription]);
 
   const forceCleanupAll = useCallback(() => {
     userStoppedRef.current = true;
@@ -136,24 +162,15 @@ export function useSpeechRecording(transcripts, setTranscripts) {
     setInterimText('');
   }, [cleanupRecording, stopWaveformAnalysis]);
 
-  useEffect(() => {
-    return () => {
-      forceCleanupAll();
-      revokeAudioUrl();
-    };
-  }, [forceCleanupAll, revokeAudioUrl]);
-
   // ── Stop / Cancel ────────────────────────────────────────────────────────────
 
   const stopRecording = useCallback(() => {
     userStoppedRef.current = true;
     isRecordingRef.current = false;
     stopWaveformAnalysis();
-    if (mediaRecorderRef.current?.state === 'recording') {
-      mediaRecorderRef.current.stop();
-      // onstop handler tiếp tục: isTranscribing=true, gửi Whisper
-    }
-  }, [stopWaveformAnalysis]);
+    stopActiveRecorderForTranscription();
+    setIsRecording(false);
+  }, [stopWaveformAnalysis, stopActiveRecorderForTranscription]);
 
   const cancelRecording = useCallback(() => {
     userStoppedRef.current = true;
@@ -170,12 +187,22 @@ export function useSpeechRecording(transcripts, setTranscripts) {
     setIsRecording(false);
   }, [stopWaveformAnalysis]);
 
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      cancelRecording();
+      revokeAudioUrl();
+    };
+  }, [cancelRecording, revokeAudioUrl]);
+
   // ── Core recording function (Whisper-only, tất cả trình duyệt) ──────────────
 
   const startRecording = useCallback(async (partId, questionId) => {
     // Reset state trước khi bắt đầu ghi âm mới
     forceCleanupAll();
-    mediaRecorderRef.current_questionId = questionId;
+    const capturedPartId = partId;
+    const capturedQuestionId = questionId;
     revokeAudioUrl();
     userStoppedRef.current = false;
     setTranscribeError(null);
@@ -197,54 +224,76 @@ export function useSpeechRecording(transcripts, setTranscripts) {
 
       const mr = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
       mr._cancelled = false;
-      audioChunksRef.current = [];
+      mr._partId = capturedPartId;
+      mr._stopCounted = false;
+      const chunks = [];
+      audioChunksRef.current = chunks;
       isRecordingRef.current = true;
 
       mr.ondataavailable = e => {
         if (e.data && e.data.size > 0) {
-          audioChunksRef.current.push(e.data);
+          chunks.push(e.data);
         }
       };
 
       mr.onstop = async () => {
-        stopWaveformAnalysis();
-        if (streamRef.current) {
-          streamRef.current.getTracks().forEach(t => t.stop());
-          streamRef.current = null;
+        const isCurrentRecorder = mediaRecorderRef.current === mr;
+        if (isCurrentRecorder) {
+          stopWaveformAnalysis();
+          if (streamRef.current) {
+            streamRef.current.getTracks().forEach(t => t.stop());
+            streamRef.current = null;
+          }
+          isRecordingRef.current = false;
+          setIsRecording(false);
+        } else {
+          // Luôn đóng tracks của stream cũ nếu recorder mới đã thay thế
+          stream.getTracks().forEach(t => t.stop());
         }
-        isRecordingRef.current = false;
-        setIsRecording(false);
 
-        if (mr._cancelled) return;
-
-        const chunks = audioChunksRef.current;
-        if (!chunks || chunks.length === 0) {
-          setTranscribeError('Chưa ghi nhận được giọng nói, vui lòng thử lại.');
-          setIsTranscribing(false);
+        if (mr._cancelled) {
+          if (mr._stopCounted) {
+            mr._stopCounted = false;
+            adjustPendingCount(capturedPartId, -1);
+          }
           return;
         }
 
-        const finalMime = mr.mimeType || 'audio/webm';
-        const fullAudioBlob = new Blob(chunks, { type: finalMime });
-
-        if (fullAudioBlob.size < 1000) {
-          setTranscribeError('Đoạn ghi âm quá ngắn, vui lòng thử lại.');
-          setIsTranscribing(false);
-          return;
+        if (!mr._stopCounted) {
+          mr._stopCounted = true;
+          adjustPendingCount(capturedPartId, 1);
         }
-
-        // Tạo Object URL cho nút Play trước khi upload
-        const objectUrl = URL.createObjectURL(fullAudioBlob);
-        setRecordingAudioUrl(objectUrl);
-        setIsTranscribing(true);
-        setTranscribeError(null);
 
         try {
+          if (!chunks || chunks.length === 0) {
+            if (isMountedRef.current) {
+              setTranscribeError('Chưa ghi nhận được giọng nói, vui lòng thử lại.');
+            }
+            return;
+          }
+
+          const finalMime = mr.mimeType || 'audio/webm';
+          const fullAudioBlob = new Blob(chunks, { type: finalMime });
+
+          if (fullAudioBlob.size < 1000) {
+            if (isMountedRef.current) {
+              setTranscribeError('Đoạn ghi âm quá ngắn, vui lòng thử lại.');
+            }
+            return;
+          }
+
+          // Tạo Object URL cho nút Play trước khi upload
+          if (isMountedRef.current) {
+            const objectUrl = URL.createObjectURL(fullAudioBlob);
+            setRecordingAudioUrl(objectUrl);
+            setTranscribeError(null);
+          }
+
           const formData = new FormData();
           const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
           formData.append('audio', fullAudioBlob, `speech_recording.${ext}`);
           let promptStr = '';
-          const existing = transcriptsRef.current[partId];
+          const existing = transcriptsRef.current[capturedPartId];
           if (Array.isArray(existing)) {
             promptStr = existing.map(a => a.text).join(' ');
           } else if (typeof existing === 'string') {
@@ -256,30 +305,36 @@ export function useSpeechRecording(transcripts, setTranscripts) {
             headers: { 'Content-Type': 'multipart/form-data' },
           });
 
+          if (!isMountedRef.current) return;
+
           const text = (res.data.transcript || '').trim();
           const audioUrl = res.data.audioUrl;
           if (text) {
             setTranscribeError(null);
             setTranscripts(t => {
-              const partAnswers = t[partId] || [];
-              const qId = mediaRecorderRef.current_questionId;
-              const existingIndex = partAnswers.findIndex(a => a.questionId === qId);
-              let newAnswers = [...partAnswers];
+              const partAnswers = Array.isArray(t[capturedPartId]) ? t[capturedPartId] : [];
+              const existingIndex = partAnswers.findIndex(a => a.questionId === capturedQuestionId);
+              const newAnswers = [...partAnswers];
               if (existingIndex >= 0) {
-                newAnswers[existingIndex] = { questionId: qId, text, audioUrl };
+                newAnswers[existingIndex] = { questionId: capturedQuestionId, text, audioUrl };
               } else {
-                newAnswers.push({ questionId: qId, text, audioUrl });
+                newAnswers.push({ questionId: capturedQuestionId, text, audioUrl });
               }
-              return { ...t, [partId]: newAnswers };
+              return { ...t, [capturedPartId]: newAnswers };
             });
           } else {
             setTranscribeError('AI không nghe thấy rõ nội dung nói, vui lòng thử lại.');
           }
         } catch (e) {
           console.error('Transcription upload error:', e);
-          setTranscribeError(e.response?.data?.message || e.response?.data?.error || e.message || 'Không thể kết nối dịch giọng nói AI. Vui lòng thử lại.');
+          if (isMountedRef.current) {
+            setTranscribeError(e.response?.data?.message || e.response?.data?.error || e.message || 'Không thể kết nối dịch giọng nói AI. Vui lòng thử lại.');
+          }
         } finally {
-          setIsTranscribing(false);
+          if (mr._stopCounted) {
+            mr._stopCounted = false;
+            adjustPendingCount(capturedPartId, -1);
+          }
         }
       };
 
@@ -296,14 +351,12 @@ export function useSpeechRecording(transcripts, setTranscripts) {
         showToast('Không thể bắt đầu ghi âm. Vui lòng kiểm tra microphone.', 'error');
       }
     }
-  }, [forceCleanupAll, revokeAudioUrl, startWaveformAnalysis, stopWaveformAnalysis, setTranscripts, showToast]);
+  }, [forceCleanupAll, revokeAudioUrl, startWaveformAnalysis, stopWaveformAnalysis, setTranscripts, showToast, adjustPendingCount]);
 
   const pauseRecording = useCallback(() => {
     if (mediaRecorderRef.current?.state === 'recording') {
       mediaRecorderRef.current.pause();
       stopWaveformAnalysis();
-      // Optional: keep isRecording true, but maybe we want a separate isPaused?
-      // Since SpeakingExam controls turnState, we can just leave it.
     }
   }, [stopWaveformAnalysis]);
 
@@ -319,6 +372,7 @@ export function useSpeechRecording(transcripts, setTranscripts) {
   return {
     isRecording,
     isTranscribing,
+    pendingTranscribingParts,
     // useFallback luôn là true — kept for API compat với SpeakingExam.jsx
     useFallback: true,
     interimText,

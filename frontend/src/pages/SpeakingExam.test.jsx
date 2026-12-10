@@ -158,7 +158,8 @@ describe('SpeakingExam Part 2 flow', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: /Part 2/i })).toBeInTheDocument()
-    })
+      expect(screen.getByText(/1\s*\/\s*3\s*parts/i)).toBeInTheDocument()
+    }, { timeout: 3000 })
 
     // Click "Bắt đầu Part 2"
     const startPart2Btn = screen.getByRole('button', { name: 'Bắt đầu Part 2' })
@@ -168,7 +169,7 @@ describe('SpeakingExam Part 2 flow', () => {
     await waitFor(() => {
       expect(screen.getByText(/You should say:/i)).toBeInTheDocument()
       expect(screen.getByPlaceholderText(/Ghi chú ở đây.../i)).toBeInTheDocument()
-    })
+    }, { timeout: 3000 })
 
     // Preparation status and skip button are present
     expect(screen.getByText(/Đang có một phút để ghi chú.../i)).toBeInTheDocument()
@@ -526,6 +527,133 @@ describe('SpeakingExam Part 2 flow', () => {
     await waitFor(() => {
       expect(screen.getByText('Describe a memorable journey that you made.')).toBeInTheDocument()
       expect(screen.queryByTitle(/You should say:/i)).not.toBeInTheDocument()
+    })
+  })
+
+  it('submits Part 1 with a single click even while Whisper is still transcribing, advancing immediately to Part 2', async () => {
+    draftService.loadDraft.mockReturnValue(null)
+    examService.getSpeakingMyResults.mockResolvedValue([])
+    examService.submitSpeakingExam.mockResolvedValue({ answerId: 501, status: 'pending' })
+    examService.getSpeakingStatus.mockResolvedValue({ answerId: 501, status: 'pending' })
+
+    const { rerender } = render(
+      <MemoryRouter initialEntries={['/speaking/40']}>
+        <Routes>
+          <Route path="/speaking/:id" element={<SpeakingExam />} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Bắt đầu Part 1' })).toBeInTheDocument()
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu Part 1' }))
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Ghi nhận câu trả lời' })).toBeInTheDocument()
+    })
+
+    // Simulates Whisper still transcribing right after clicking "Ghi nhận câu trả lời"
+    mockRecordingState.isTranscribing = true
+    fireEvent.click(screen.getByRole('button', { name: 'Ghi nhận câu trả lời' }))
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Nộp Part 1' })).toBeInTheDocument()
+    })
+
+    // Click "Nộp Part 1" ONLY ONCE while isTranscribing is true
+    fireEvent.click(screen.getByRole('button', { name: 'Nộp Part 1' }))
+
+    // Immediately transitions to Part 2 without rejecting the click
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: /Part 2/i })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Bắt đầu Part 2' })).toBeInTheDocument()
+    })
+    expect(examService.submitSpeakingExam).not.toHaveBeenCalled()
+
+    // Whisper completes transcription -> Part 1 auto-submits in background
+    mockRecordingState.isTranscribing = false
+    rerender(
+      <MemoryRouter initialEntries={['/speaking/40']}>
+        <Routes>
+          <Route path="/speaking/:id" element={<SpeakingExam />} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(examService.submitSpeakingExam).toHaveBeenCalledWith('40', 201, expect.anything())
+    })
+
+    // While Part 1 is still grading in background, Part 2 must remain usable and submittable in 1 click
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu Part 2' }))
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Đã chuẩn bị xong' })).toBeInTheDocument()
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Đã chuẩn bị xong' }))
+
+    await waitFor(() => {
+      const submitPart2Btn = screen.getByRole('button', { name: /Nộp Part 2/i })
+      expect(submitPart2Btn).not.toBeDisabled()
+    })
+  })
+
+  it('submits Part 3 (final part) with a single click while transcribing and immediately shows grading overlay', async () => {
+    draftService.loadDraft.mockReturnValue({
+      data: { submittedPartIds: [201, 202] },
+      savedAt: new Date().toISOString(),
+    })
+    examService.getSpeakingMyResults.mockResolvedValue([
+      { partId: 201, status: 'graded', criteria: { fluency: { score: 7 } } },
+      { partId: 202, status: 'graded', criteria: { fluency: { score: 7 } } },
+    ])
+    examService.submitSpeakingExam.mockResolvedValue({ answerId: 503, status: 'pending' })
+    examService.getSpeakingStatus.mockResolvedValue({ answerId: 503, status: 'pending' })
+
+    const { rerender } = render(
+      <MemoryRouter initialEntries={['/speaking/40']}>
+        <Routes>
+          <Route path="/speaking/:id" element={<SpeakingExam />} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Bắt đầu Part 3' })).toBeInTheDocument()
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu Part 3' }))
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Ghi nhận câu trả lời' })).toBeInTheDocument()
+    })
+
+    mockRecordingState.isTranscribing = true
+    fireEvent.click(screen.getByRole('button', { name: 'Ghi nhận câu trả lời' }))
+
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Nộp Part 3' })).toBeInTheDocument()
+    })
+
+    // Single click on Nộp Part 3 while Whisper is still running
+    fireEvent.click(screen.getByRole('button', { name: 'Nộp Part 3' }))
+
+    // Immediately shows grading overlay — no second click needed
+    await waitFor(() => {
+      expect(screen.getByText('Đang chấm điểm và tổng hợp kết quả...')).toBeInTheDocument()
+    })
+
+    // Whisper completes -> Part 3 automatically submits
+    mockRecordingState.isTranscribing = false
+    rerender(
+      <MemoryRouter initialEntries={['/speaking/40']}>
+        <Routes>
+          <Route path="/speaking/:id" element={<SpeakingExam />} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(examService.submitSpeakingExam).toHaveBeenCalledWith('40', 203, expect.anything())
     })
   })
 })

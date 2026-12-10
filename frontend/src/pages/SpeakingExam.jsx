@@ -575,8 +575,10 @@ export default function SpeakingExam() {
     }
   }, [exam, results, activePart])
   const [submittedPartIds, setSubmittedPartIds] = useState([]) // part đã nộp (kể cả phiên trước)
-  const [submitting, setSubmitting] = useState(false)
-  const [gradingPart, setGradingPart] = useState(null)
+  const [submittingPartIds, setSubmittingPartIds] = useState({}) // { [partId]: true } đang nộp / đang chờ AI chấm
+  const submittingPartIdsRef = useRef({})
+  const [pendingSubmits, setPendingSubmits] = useState({}) // { [partId]: { part, wasRecording } } đã bấm nộp 1 lần, đang chờ ghi âm/Whisper xong để gửi
+  const pendingSubmitsRef = useRef({})
   // Map theo partId — { [partId]: { error, answerId } }. Khác biệt object đơn cũ:
   // hỗ trợ NHIỀU part lỗi cùng lúc (vd. cả 3 part cùng lỗi model Groq).
   const [gradingErrors, setGradingErrors] = useState({})
@@ -585,12 +587,12 @@ export default function SpeakingExam() {
   const [confirmResubmitId, setConfirmResubmitId] = useState(null) // partId đang chờ xác nhận "Nộp lại"
   const [fullTestStatus, setFullTestStatus] = useState(null)
   const [playingPartId, setPlayingPartId] = useState(null)
-  const pollTimerRef = useRef(null)
+  const pollTimersRef = useRef(new Map())
+  const transcriptsRef = useRef(transcripts)
+  transcriptsRef.current = transcripts
 
   const [activeQuestionIndex, setActiveQuestionIndex] = useState(0)
   const [turnState, setTurnState] = useState('idle') // 'idle' | 'ai_speaking' | 'user_preparing' | 'user_speaking'
-  const [part2PendingSubmit, setPart2PendingSubmit] = useState(null) // { part, wasRecording } đang chờ kết thúc ghi âm/transcribe để tự động nộp Part 2
-  const waitingForPart2Submit = Boolean(part2PendingSubmit)
   const [showQuestion, setShowQuestion] = useState(false)
   const [playingAudioId, setPlayingAudioId] = useState(null)
   const ttsAudioRef = useRef(null)
@@ -737,12 +739,15 @@ export default function SpeakingExam() {
   const speakingParts = exam?.speakingParts || []
   const allSubmitted = speakingParts.length > 0 && speakingParts.every(p => results[p.id])
   const isPartDone = (pid) => !!results[pid]
+  const isPartBusy = (pid) => Boolean(pendingSubmits[pid] || submittingPartIds[pid])
 
   const [lastSavedAt, setLastSavedAt] = useState(null) // mốc lưu nháp gần nhất — cho indicator header
 
   useEffect(() => {
+    const timers = pollTimersRef.current
     return () => {
-      if (pollTimerRef.current) clearTimeout(pollTimerRef.current)
+      for (const timer of timers.values()) clearTimeout(timer)
+      timers.clear()
     }
   }, [])
 
@@ -829,6 +834,7 @@ export default function SpeakingExam() {
   const {
     isRecording,
     isTranscribing,
+    pendingTranscribingParts,
     useFallback,
     interimText,
     transcribeError,
@@ -930,25 +936,10 @@ export default function SpeakingExam() {
     }
   }, [exam, activePart, activeQuestionIndex, stopRecording, playTTS, onAiAudioEnded])
 
+  const handlePart2SubmitRef = useRef(null)
   const handlePart2Submit = useCallback(() => {
-    const p = exam?.speakingParts?.[activePart] || exam?.speakingParts?.find(sp => sp.number === 2)
-    if (!p) return
-    const wasRec = isRecording
-    if (isRecording) {
-      stopRecording()
-    }
-    setPart2PendingSubmit({ part: p, wasRecording: wasRec })
-
-    // Chuyển ngay lập tức sang giao diện chuẩn bị Part 3 (hoặc part kế tiếp)
-    const currentIndex = exam?.speakingParts?.findIndex(sp => sp.id === p.id) ?? activePart
-    if (currentIndex < (exam?.speakingParts?.length ?? 0) - 1) {
-      setActivePart(currentIndex + 1)
-      setTurnState('idle')
-      setActiveQuestionIndex(0)
-    } else {
-      setTurnState('completed')
-    }
-  }, [exam, activePart, isRecording, stopRecording])
+    handlePart2SubmitRef.current?.()
+  }, [])
 
   const skipPrep = useCallback(() => {
     setTurnState('user_speaking')
@@ -1105,8 +1096,8 @@ export default function SpeakingExam() {
     const p = exam.speakingParts[activePart]
     if (!p) return
     const done = !!results[p.id]
-    if (done || gradingPart === p.id || isRecording || isTranscribing || turnState === 'user_preparing' || turnState === 'ai_speaking' || turnState === 'user_speaking') setMobileView('recording')
-  }, [exam, activePart, results, submittedPartIds, gradingPart, isRecording, isTranscribing, turnState])
+    if (done || pendingSubmits[p.id] || submittingPartIds[p.id] || isRecording || isTranscribing || turnState === 'user_preparing' || turnState === 'ai_speaking' || turnState === 'user_speaking') setMobileView('recording')
+  }, [exam, activePart, results, submittedPartIds, pendingSubmits, submittingPartIds, isRecording, isTranscribing, turnState])
 
   // Đếm ngược user_preparing (60s)
   useEffect(() => {
@@ -1162,39 +1153,74 @@ export default function SpeakingExam() {
     return next
   }), [])
 
+  const markPartSubmitting = useCallback((partId, isBusy) => {
+    if (isBusy) {
+      submittingPartIdsRef.current = { ...submittingPartIdsRef.current, [partId]: true }
+      setSubmittingPartIds(prev => (prev[partId] ? prev : { ...prev, [partId]: true }))
+    } else {
+      if (submittingPartIdsRef.current[partId]) {
+        const nextRef = { ...submittingPartIdsRef.current }
+        delete nextRef[partId]
+        submittingPartIdsRef.current = nextRef
+      }
+      setSubmittingPartIds(prev => {
+        if (!prev[partId]) return prev
+        const next = { ...prev }
+        delete next[partId]
+        return next
+      })
+    }
+  }, [])
+
+  const clearPollTimer = useCallback((partId) => {
+    const existing = pollTimersRef.current.get(partId)
+    if (existing) {
+      clearTimeout(existing)
+      pollTimersRef.current.delete(partId)
+    }
+  }, [])
+
   const pollStatus = useCallback(async (answerId, part, pollCount = 0) => {
     if (pollCount >= 60) {
-      setGradingErrors(prev => ({ ...prev, [part.id]: { error: 'Hết thời gian chờ nhận xét (90 giây). Vui lòng thử lại.', answerId } }))
-      setSubmitting(false)
-      setGradingPart(null)
-      setRetryingPart(null)
+      clearPollTimer(part.id)
+      const timeoutMsg = 'Hết thời gian chờ nhận xét (90 giây). Vui lòng thử lại.'
+      setGradingErrors(prev => ({ ...prev, [part.id]: { error: timeoutMsg, answerId } }))
+      markPartSubmitting(part.id, false)
+      setRetryingPart(prev => (prev === part.id ? null : prev))
+      showToast(`Part ${part.number}: ${timeoutMsg}`, 'error')
       return
     }
 
     try {
       const res = await getSpeakingStatus(answerId)
       if (res.status === 'graded') {
+        clearPollTimer(part.id)
         setResults(prev => ({ ...prev, [part.id]: res }))
-        setGradingPart(null)
-        setRetryingPart(null)
+        markPartSubmitting(part.id, false)
+        setRetryingPart(prev => (prev === part.id ? null : prev))
         clearPartError(part.id)
-        setSubmitting(false)
       } else if (res.status === 'failed') {
-        setGradingErrors(prev => ({ ...prev, [part.id]: { error: res.error || 'Lỗi nhận xét AI', answerId: res.answerId ?? answerId } }))
-        setSubmitting(false)
-        setGradingPart(null)
-        setRetryingPart(null)
+        clearPollTimer(part.id)
+        const failMsg = res.error || 'Lỗi nhận xét AI'
+        setGradingErrors(prev => ({ ...prev, [part.id]: { error: failMsg, answerId: res.answerId ?? answerId } }))
+        markPartSubmitting(part.id, false)
+        setRetryingPart(prev => (prev === part.id ? null : prev))
+        showToast(`Part ${part.number}: ${failMsg}`, 'error')
       } else {
         // Pending or grading
-        pollTimerRef.current = setTimeout(() => pollStatus(answerId, part, pollCount + 1), 1500)
+        clearPollTimer(part.id)
+        const timer = setTimeout(() => pollStatus(answerId, part, pollCount + 1), 1500)
+        pollTimersRef.current.set(part.id, timer)
       }
     } catch (err) {
-      setGradingErrors(prev => ({ ...prev, [part.id]: { error: err.response?.data?.message || 'Lỗi kiểm tra kết quả nhận xét', answerId } }))
-      setSubmitting(false)
-      setGradingPart(null)
-      setRetryingPart(null)
+      clearPollTimer(part.id)
+      const errMsg = err.response?.data?.message || 'Lỗi kiểm tra kết quả nhận xét'
+      setGradingErrors(prev => ({ ...prev, [part.id]: { error: errMsg, answerId } }))
+      markPartSubmitting(part.id, false)
+      setRetryingPart(prev => (prev === part.id ? null : prev))
+      showToast(`Part ${part.number}: ${errMsg}`, 'error')
     }
-  }, [clearPartError])
+  }, [clearPartError, clearPollTimer, markPartSubmitting, showToast])
 
   // Chấm lại bài ĐÃ nộp (status='failed') từ transcript đã lưu — không cần ghi âm
   // lại. Khác handleResubmit (Task 3): dùng khi lỗi hạ tầng AI, không phải muốn
@@ -1203,19 +1229,17 @@ export default function SpeakingExam() {
     const entry = gradingErrors[part.id]
     if (!entry?.answerId || retryingPart) return
     setRetryingPart(part.id)
-    setSubmitting(true)
+    markPartSubmitting(part.id, true)
     clearPartError(part.id)
-    setGradingPart(part.id)
     try {
       const r = await retrySpeakingGrading(entry.answerId)
       pollStatus(r.answerId, part)
     } catch (e) {
       setGradingErrors(prev => ({ ...prev, [part.id]: { error: e.response?.data?.message || 'Lỗi chấm lại, thử lại nhé!', answerId: entry.answerId } }))
-      setSubmitting(false)
-      setGradingPart(null)
+      markPartSubmitting(part.id, false)
       setRetryingPart(null)
     }
-  }, [gradingErrors, retryingPart, clearPartError, pollStatus])
+  }, [gradingErrors, retryingPart, clearPartError, pollStatus, markPartSubmitting])
 
   // "Nộp lại" (Task 3) — cho part ĐÃ chấm xong nói lại từ đầu. Chỉ xoá state cục
   // bộ (results/submittedPartIds/gradingErrors); bản ghi SpeakingAnswer cũ trong
@@ -1238,39 +1262,23 @@ export default function SpeakingExam() {
   }, [clearPartError])
 
 
-    const submitPart = useCallback(async (part) => {
+  const submitPart = useCallback(async (part) => {
+    if (!part || submittingPartIdsRef.current[part.id]) return
     const isCurrentActivePart = exam?.speakingParts?.[activePart]?.id === part.id
-    if (isCurrentActivePart && isRecording) stopRecording()
-    if (isCurrentActivePart && isTranscribing) {
-      showToast('Hệ thống đang xử lý giọng nói, vui lòng chờ trong giây lát...', 'info');
-      return;
-    }
-    const transcriptArray = transcripts[part.id] || [];
-    const transcript = Array.isArray(transcriptArray) ? JSON.stringify(transcriptArray) : transcriptArray;
-    
-    setSubmitting(true)
+    const transcriptArray = transcriptsRef.current[part.id] || []
+    const transcript = Array.isArray(transcriptArray) ? JSON.stringify(transcriptArray) : transcriptArray
+
+    markPartSubmitting(part.id, true)
     clearPartError(part.id)
-    setGradingPart(part.id)
     try {
       const r = await submitSpeakingExam(id, part.id, transcript)
       setSubmittedPartIds(ids => ids.includes(part.id) ? ids : [...ids, part.id])
-      
-      const currentIndex = exam.speakingParts.findIndex(p => p.id === part.id)
-      setActivePart(prevPart => {
-        if (prevPart <= currentIndex && currentIndex < exam.speakingParts.length - 1) {
-          setTurnState('idle');
-          setActiveQuestionIndex(0);
-          return currentIndex + 1;
-        }
-        return prevPart;
-      });
 
       if (r.answerId && r.status === 'pending') {
         pollStatus(r.answerId, part)
       } else {
         setResults(prev => ({ ...prev, [part.id]: r }))
-        setSubmitting(false)
-        setGradingPart(null)
+        markPartSubmitting(part.id, false)
       }
     } catch (e) {
       if (e.response?.data?.code === 'DUPLICATE_ANSWER') {
@@ -1280,27 +1288,100 @@ export default function SpeakingExam() {
           setActiveQuestionIndex(0)
         }
       }
-      setGradingErrors(prev => ({ ...prev, [part.id]: { error: e.response?.data?.message || 'Lỗi nộp bài, thử lại nhé!' } }))
-      setSubmitting(false)
-      setGradingPart(null)
+      const errMsg = e.response?.data?.message || 'Lỗi nộp bài, thử lại nhé!'
+      setGradingErrors(prev => ({ ...prev, [part.id]: { error: errMsg } }))
+      markPartSubmitting(part.id, false)
+      showToast(`Part ${part.number}: ${errMsg}`, 'error')
     }
-  }, [transcripts, isRecording, isTranscribing, id, exam, activePart, stopRecording, pollStatus, clearPartError, showToast])
+  }, [id, exam, activePart, pollStatus, clearPartError, markPartSubmitting, showToast])
 
-  // ── Auto-submit Part 2 sau khi hoàn tất ghi âm & nhận dạng giọng nói ─────────
+  // Nộp bài 1 lần duy nhất cho mọi Part (Part 1, Part 2, Part 3):
+  // - Nếu audio của part đang dừng ghi âm hoặc Whisper đang nhận dạng -> tự xếp hàng
+  //   gửi ngầm ngay khi hoàn tất (KHÔNG từ chối click hay bắt bấm lần 2).
+  // - Nếu còn part kế tiếp -> chuyển ngay sang part kế tiếp chỉ với 1 lần bấm.
+  // - Nếu là part cuối -> hiển thị ngay trạng thái đang xử lý/chấm điểm.
+  const requestSubmitPart = useCallback((partToSubmit) => {
+    const p = partToSubmit || exam?.speakingParts?.[activePart]
+    if (!p) return
+    if (pendingSubmitsRef.current[p.id] || submittingPartIdsRef.current[p.id]) return
+
+    const isCurrentActivePart = exam?.speakingParts?.[activePart]?.id === p.id
+    const wasRec = Boolean(isCurrentActivePart && isRecording)
+    if (wasRec) {
+      stopRecording()
+    }
+
+    const partPendingCount = pendingTranscribingParts?.[p.id] || 0
+    const needsWaitForAudio = wasRec || partPendingCount > 0 || (isCurrentActivePart && isTranscribing)
+
+    const currentIndex = exam?.speakingParts?.findIndex(sp => sp.id === p.id) ?? activePart
+    const hasNextPart = currentIndex >= 0 && currentIndex < (exam?.speakingParts?.length ?? 0) - 1
+    if (isCurrentActivePart && hasNextPart) {
+      setActivePart(currentIndex + 1)
+      setTurnState('idle')
+      setActiveQuestionIndex(0)
+    } else if (isCurrentActivePart && p.number === 2) {
+      setTurnState('completed')
+    }
+
+    if (needsWaitForAudio) {
+      const entry = { part: p, wasRecording: wasRec }
+      pendingSubmitsRef.current = { ...pendingSubmitsRef.current, [p.id]: entry }
+      setPendingSubmits(prev => ({ ...prev, [p.id]: entry }))
+    } else {
+      submitPart(p)
+    }
+  }, [exam, activePart, isRecording, isTranscribing, pendingTranscribingParts, stopRecording, submitPart])
+
+  handlePart2SubmitRef.current = () => {
+    const p = exam?.speakingParts?.[activePart] || exam?.speakingParts?.find(sp => sp.number === 2)
+    requestSubmitPart(p)
+  }
+
+  // ── Tự động gửi bài cho các Part đã bấm nộp 1 lần sau khi ghi âm & Whisper xong ─
   useEffect(() => {
-    if (!part2PendingSubmit) return
-    // Nếu Part 2 đang ghi âm lúc nộp, đợi MediaRecorder dừng và Whisper hoàn tất
-    if (part2PendingSubmit.wasRecording) {
-      if (isTranscribing) return
-      if (isRecording && turnState !== 'user_speaking') return
-    } else if (isTranscribing) {
-      return
+    const entries = Object.values(pendingSubmits)
+    if (entries.length === 0) return
+
+    const hasPerPartTracker = pendingTranscribingParts !== undefined
+    const readyEntries = []
+
+    for (const entry of entries) {
+      const pid = entry.part.id
+      const isCurrentActivePart = exam?.speakingParts?.[activePart]?.id === pid
+      const partPendingCount = pendingTranscribingParts?.[pid] || 0
+      const stillWaiting = hasPerPartTracker
+        ? partPendingCount > 0 || (entry.wasRecording && isRecording && isCurrentActivePart)
+        : (isTranscribing || (entry.wasRecording && isRecording))
+
+      if (!stillWaiting) {
+        readyEntries.push(entry)
+      }
     }
 
-    const { part: p } = part2PendingSubmit
-    setPart2PendingSubmit(null)
-    submitPart(p)
-  }, [part2PendingSubmit, isRecording, isTranscribing, turnState, submitPart])
+    if (readyEntries.length === 0) return
+
+    const readyIds = new Set(readyEntries.map(e => e.part.id))
+    const nextPendingRef = { ...pendingSubmitsRef.current }
+    for (const rid of readyIds) delete nextPendingRef[rid]
+    pendingSubmitsRef.current = nextPendingRef
+
+    setPendingSubmits(prev => {
+      let changed = false
+      const next = { ...prev }
+      for (const rid of readyIds) {
+        if (rid in next) {
+          delete next[rid]
+          changed = true
+        }
+      }
+      return changed ? next : prev
+    })
+
+    for (const entry of readyEntries) {
+      submitPart(entry.part)
+    }
+  }, [pendingSubmits, pendingTranscribingParts, isRecording, isTranscribing, exam, activePart, submitPart])
 
   if (loading) return <SkeletonExamPage variant="speaking" />
   if (error || !exam) {
@@ -1637,7 +1718,14 @@ export default function SpeakingExam() {
     ? partTranscripts.reduce((acc, curr) => acc + (curr.text || '').split(/\s+/).filter(Boolean).length, 0)
     : partTranscripts.trim().split(/\s+/).filter(Boolean).length;
   const partDone = isPartDone(part.id)
+  const partBusy = isPartBusy(part.id)
   const partGradingError = gradingErrors[part.id] || null
+  const allPartsAccountedFor =
+    exam.speakingParts.length > 0 &&
+    exam.speakingParts.every(p => isPartDone(p.id) || pendingSubmits[p.id] || submittingPartIds[p.id])
+  const hasInFlightSubmitOrGrade =
+    Object.keys(pendingSubmits).length > 0 || Object.keys(submittingPartIds).length > 0
+  const showFinalGradingOverlay = allPartsAccountedFor && hasInFlightSubmitOrGrade
 
   return (
     <>
@@ -1707,10 +1795,10 @@ export default function SpeakingExam() {
 
               <button
                 onClick={startInterview}
-                disabled={partDone || gradingPart === part.id}
+                disabled={partDone || partBusy}
                 className="px-8 py-3 rounded-full font-bold text-base bg-indigo-600 text-white hover:bg-indigo-700 shadow-lg cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {(partDone || gradingPart === part.id) ? 'Đã hoàn thành' : `Bắt đầu Part ${part.number}`}
+                {(partDone || partBusy) ? 'Đã hoàn thành' : `Bắt đầu Part ${part.number}`}
               </button>
             </div>
           </div>
@@ -1766,10 +1854,10 @@ export default function SpeakingExam() {
                       {turnState === 'user_preparing' && <p className="text-indigo-500 font-medium text-sm">Đang có một phút để ghi chú...</p>}
                       {turnState === 'user_speaking' && <p className="text-red-500 font-medium text-sm animate-pulse">Đang thu âm câu trả lời...</p>}
                       {turnState === 'completed' && (
-                        (waitingForPart2Submit || submitting || isTranscribing) ? (
+                        partBusy ? (
                           <p className="text-indigo-600 font-medium text-sm animate-pulse flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-indigo-600 animate-ping" />
-                            {isTranscribing ? 'Đang xử lý giọng nói...' : 'Đang nộp Part 2...'}
+                            {pendingSubmits[part.id] ? 'Đang xử lý giọng nói...' : 'Đang nộp Part 2...'}
                           </p>
                         ) : (
                           <p className="text-emerald-600 font-medium text-sm">Đã hoàn thành Part 2!</p>
@@ -1795,7 +1883,7 @@ export default function SpeakingExam() {
                           ))}
                         </div>
                       )}
-                      {turnState === 'completed' && (waitingForPart2Submit || submitting || isTranscribing) && (
+                      {turnState === 'completed' && partBusy && (
                         <div className="flex items-center gap-1.5 h-6">
                           {[1,2,3].map(n => <span key={n} className="w-1.5 bg-indigo-500 animate-pulse rounded-full h-full" style={{animationDelay: `${n*100}ms`}}/>)}
                         </div>
@@ -1816,7 +1904,7 @@ export default function SpeakingExam() {
                       {turnState === 'user_speaking' && (
                         <button 
                           onClick={handlePart2Submit} 
-                          disabled={waitingForPart2Submit || submitting}
+                          disabled={partBusy}
                           className="px-6 py-2.5 rounded-full font-bold text-sm border-2 border-red-500 text-red-600 hover:bg-red-50 transition-all cursor-pointer bg-white inline-flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                         >
                           <Square className="w-4 h-4" /> Nộp Part 2
@@ -1825,14 +1913,14 @@ export default function SpeakingExam() {
                       {turnState === 'completed' && (
                         <div className="flex items-center justify-end">
                           <button 
-                            onClick={() => submitPart(part)} 
-                            disabled={waitingForPart2Submit || submitting || isTranscribing} 
+                            onClick={() => requestSubmitPart(part)} 
+                            disabled={partBusy} 
                             className="px-6 py-2.5 rounded-full font-bold text-sm border-2 border-red-500 text-white bg-red-500 hover:bg-red-600 transition-all cursor-pointer inline-flex items-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed shadow-md"
                           >
-                            {(waitingForPart2Submit || submitting || isTranscribing) ? (
+                            {partBusy ? (
                               <>
                                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                                {isTranscribing ? 'Đang xử lý...' : 'Đang nộp...'}
+                                {pendingSubmits[part.id] ? 'Đang xử lý...' : 'Đang nộp...'}
                               </>
                             ) : (
                               'Nộp Part 2'
@@ -1864,8 +1952,8 @@ export default function SpeakingExam() {
               </p>
 
               {turnState === 'idle' && (
-                 <button onClick={startInterview} disabled={partDone || gradingPart === part.id} className="px-8 py-3 rounded-full font-bold text-base bg-indigo-600 text-white hover:bg-indigo-700 shadow-lg cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-                   {(partDone || gradingPart === part.id) ? 'Đã hoàn thành' : `Bắt đầu Part ${part.number}`}
+                 <button onClick={startInterview} disabled={partDone || partBusy} className="px-8 py-3 rounded-full font-bold text-base bg-indigo-600 text-white hover:bg-indigo-700 shadow-lg cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                   {(partDone || partBusy) ? 'Đã hoàn thành' : `Bắt đầu Part ${part.number}`}
                  </button>
               )}
 
@@ -1899,8 +1987,19 @@ export default function SpeakingExam() {
                  <div className="flex flex-col items-center justify-center gap-6 w-full">
                     <p className="text-sm font-medium text-zinc-500 text-center max-w-sm leading-relaxed">Bạn đã trả lời xong tất cả câu hỏi. Hãy ấn nút <strong className="text-zinc-700 font-bold">Nộp Part {part.number}</strong> bên dưới để hệ thống chấm điểm nhé!</p>
                     <div className="flex items-center justify-center">
-                      <button onClick={() => submitPart(part)} disabled={submitting} className="px-8 py-3 rounded-full font-bold text-sm bg-red-500 text-white hover:bg-red-600 transition-colors shadow-lg cursor-pointer flex items-center gap-2">
-                        {submitting ? 'Đang nộp...' : `Nộp Part ${part.number}`}
+                      <button
+                        onClick={() => requestSubmitPart(part)}
+                        disabled={partBusy}
+                        className="px-8 py-3 rounded-full font-bold text-sm bg-red-500 text-white hover:bg-red-600 transition-colors shadow-lg cursor-pointer flex items-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed"
+                      >
+                        {partBusy ? (
+                          <>
+                            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                            {pendingSubmits[part.id] ? 'Đang xử lý...' : 'Đang nộp...'}
+                          </>
+                        ) : (
+                          `Nộp Part ${part.number}`
+                        )}
                       </button>
                     </div>
                  </div>
@@ -1944,7 +2043,7 @@ export default function SpeakingExam() {
     <ExitConfirmModal open={showExitModal} onStay={stayInExam} onLeave={() => leaveExam(exitPath)} />
 
     {/* Loading overlay khi nộp bài */}
-    {(submitting && exam.speakingParts.filter(p => !isPartDone(p.id)).length <= 1) && (
+    {showFinalGradingOverlay && (
       <div className="fixed inset-0 z-50 bg-white/80 backdrop-blur-xs flex flex-col items-center justify-center gap-3">
         <div className="w-10 h-10 border-3 border-zinc-200 border-t-zinc-900 rounded-full animate-spin" />
         <p className="text-sm font-medium text-zinc-700">Đang chấm điểm và tổng hợp kết quả...</p>
