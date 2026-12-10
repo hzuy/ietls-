@@ -594,6 +594,57 @@ export default function SpeakingExam() {
   const [showQuestion, setShowQuestion] = useState(false)
   const [playingAudioId, setPlayingAudioId] = useState(null)
   const ttsAudioRef = useRef(null)
+  // Cache preload audio câu hỏi vào RAM (Blob URL + Audio element) để khi chuyển câu
+  // giám khảo AI đọc ngay lập tức (~0ms độ trễ mạng) thay vì đợi tải MP3 từng câu.
+  const preloadedAudioRef = useRef(new Map())
+
+  useEffect(() => {
+    const parts = exam?.speakingParts
+    if (!parts || typeof window === 'undefined' || typeof fetch !== 'function' || typeof URL?.createObjectURL !== 'function') return
+
+    let cancelled = false
+    const urls = new Set()
+    for (const part of parts) {
+      if (part?.introAudioUrl) {
+        urls.add(part.introAudioUrl.startsWith('/') ? `${BACKEND_URL}${part.introAudioUrl}` : part.introAudioUrl)
+      }
+      for (const q of part?.questions || []) {
+        if (q?.audioUrl) {
+          urls.add(q.audioUrl.startsWith('/') ? `${BACKEND_URL}${q.audioUrl}` : q.audioUrl)
+        }
+      }
+    }
+
+    const createdBlobUrls = []
+    for (const resolvedUrl of urls) {
+      if (preloadedAudioRef.current.has(resolvedUrl)) continue
+      fetch(resolvedUrl)
+        .then(res => (res.ok ? res.blob() : null))
+        .then(blob => {
+          if (cancelled || !blob) return
+          const blobUrl = URL.createObjectURL(blob)
+          createdBlobUrls.push(blobUrl)
+          const preAudio = new Audio(blobUrl)
+          preAudio.preload = 'auto'
+          try { preAudio.load() } catch { /* noop */ }
+          preloadedAudioRef.current.set(resolvedUrl, { blobUrl, audio: preAudio })
+        })
+        .catch(() => { /* fallback sang tải trực tiếp lúc phát */ })
+    }
+
+    return () => {
+      cancelled = true
+      for (const blobUrl of createdBlobUrls) {
+        try { URL.revokeObjectURL(blobUrl) } catch { /* noop */ }
+      }
+      for (const [k, v] of preloadedAudioRef.current.entries()) {
+        if (createdBlobUrls.includes(v.blobUrl)) {
+          preloadedAudioRef.current.delete(k)
+        }
+      }
+    }
+  }, [exam])
+
   const playTTS = useCallback((url, id, onEnded = null, fallbackText = '') => {
     if (ttsAudioRef.current) {
       ttsAudioRef.current.pause()
@@ -604,6 +655,7 @@ export default function SpeakingExam() {
     }
 
     let settled = false
+    let fallbackStarted = false
     const finish = () => {
       if (settled) return
       settled = true
@@ -612,6 +664,8 @@ export default function SpeakingExam() {
     }
 
     const speakFallback = () => {
+      if (fallbackStarted || settled) return
+      fallbackStarted = true
       const text = String(fallbackText || '').trim()
       if (!text || typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
         finish()
@@ -636,7 +690,9 @@ export default function SpeakingExam() {
     }
 
     const resolvedUrl = url.startsWith('/') ? `${BACKEND_URL}${url}` : url
-    const audio = new Audio(resolvedUrl)
+    const cached = preloadedAudioRef.current.get(resolvedUrl)
+    const audio = cached?.audio || new Audio(cached?.blobUrl || resolvedUrl)
+    try { audio.currentTime = 0 } catch { /* noop */ }
     ttsAudioRef.current = audio
     setPlayingAudioId(id)
     audio.onended = finish
