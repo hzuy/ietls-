@@ -1024,7 +1024,6 @@ export default function SpeakingExam() {
 
   const [transcripts, setTranscripts] = useState({}) // { partId: text }
   const [results, setResults] = useState({})         // { partId: result }
-  const [, setSamplesReadyTick] = useState(0)
   const attemptedSampleKeysRef = useRef(new Set())
 
   const hasAutoAdvancedRef = useRef(false)
@@ -1543,29 +1542,20 @@ export default function SpeakingExam() {
     }
   }, [results, exam, id])
 
-  // Tải trọn gói (1 batch call duy nhất) toàn bộ gợi ý câu trả lời AI ngay khi có kết quả
-  // từng Part (lúc đang thi) và trước khi hiển thị trang kết quả — đảm bảo 100% câu hỏi đã
-  // có sẵn gợi ý ngay khi mở trang kết quả (0ms chờ khi bấm xem).
+  // Tải ngầm trọn gói (1 batch call duy nhất) toàn bộ gợi ý câu trả lời AI ngay khi có kết quả
+  // từng Part — chạy âm thầm ở nền, không hiện màn hình chờ hay chặn trang kết quả.
   useEffect(() => {
     if (!exam?.speakingParts || Object.keys(results || {}).length === 0) return
 
     const unloaded = collectUnloadedSampleItems(exam.speakingParts, results, transcripts, attemptedSampleKeysRef.current)
     if (unloaded.length === 0) return
 
-    let cancelled = false
     prefetchSpeakingSampleAnswersBatch(unloaded)
       .finally(() => {
         for (const item of unloaded) {
           attemptedSampleKeysRef.current.add(item.cacheKey)
         }
-        if (!cancelled) {
-          setSamplesReadyTick(t => t + 1)
-        }
       })
-
-    return () => {
-      cancelled = true
-    }
   }, [exam, results, transcripts])
 
   // ── Stop recording + full cleanup when switching parts ───────────────────────
@@ -1892,22 +1882,6 @@ export default function SpeakingExam() {
 
   // ── Result ────────────────────────────────────────────────────────────────
   if (allDone || (viewAttemptId && exam.speakingParts.some(p => results[p.id]))) {
-    const pendingResultSamples = collectUnloadedSampleItems(
-      exam.speakingParts,
-      results,
-      transcripts,
-      attemptedSampleKeysRef.current
-    )
-    if (pendingResultSamples.length > 0) {
-      return (
-        <div className="min-h-screen bg-zinc-50/50 flex flex-col items-center justify-center gap-3 px-6">
-          <div className="w-10 h-10 border-3 border-zinc-200 border-t-indigo-600 rounded-full animate-spin" />
-          <p className="text-sm font-semibold text-zinc-800 m-0">Đang tổng hợp kết quả và câu trả lời gợi ý...</p>
-          <p className="text-xs text-zinc-500 m-0">Toàn bộ gợi ý nâng band đang được tải sẵn để bạn xem tức thì.</p>
-        </div>
-      )
-    }
-
     const partScores = exam.speakingParts.filter(p => results[p.id]).map(p => bandNum(results[p.id].overall))
     const avg = partScores.length ? partScores.reduce((a, b) => a + b, 0) / partScores.length : 0
     const overallBand = Math.round(Math.min(9, Math.max(0, avg)) * 2) / 2

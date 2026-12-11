@@ -800,8 +800,10 @@ describe('SpeakingExam Part 2 flow', () => {
       expect(screen.getByText('Unique prefetch question two?')).toBeInTheDocument()
     })
 
-    // Both questions were loaded in ONE single batch call BEFORE the result page rendered
-    expect(examService.getSpeakingSampleAnswersBatch).toHaveBeenCalledTimes(1)
+    // Both questions are prefetched silently in ONE single batch call in the background
+    await waitFor(() => {
+      expect(examService.getSpeakingSampleAnswersBatch).toHaveBeenCalledTimes(1)
+    })
     expect(examService.getSpeakingSampleAnswersBatch.mock.calls[0][0]).toHaveLength(2)
     expect(examService.getSpeakingSampleAnswer).not.toHaveBeenCalled()
 
@@ -814,6 +816,60 @@ describe('SpeakingExam Part 2 flow', () => {
     expect(screen.queryByTestId('speaking-sample-loading')).not.toBeInTheDocument()
     expect(screen.getByTestId('speaking-sample-answer-block')).toBeInTheDocument()
     expect(examService.getSpeakingSampleAnswer).not.toHaveBeenCalled()
+    expect(examService.getSpeakingSampleAnswersBatch).toHaveBeenCalledTimes(1)
+  })
+
+  it('opens the result page immediately when reviewing a past attempt without showing a blocking sample-loading notice', async () => {
+    // Keep batch prefetch pending to prove the result view is NEVER blocked by a sample-loading notice
+    examService.getSpeakingSampleAnswersBatch.mockImplementation(() => new Promise(() => {}))
+    examService.getSpeakingExam.mockResolvedValue({
+      id: 43,
+      title: 'Cambridge 19 Test 4 Speaking',
+      speakingParts: [
+        {
+          id: 501,
+          number: 3,
+          topic: 'Education',
+          questions: [
+            { id: 951, questionText: 'Pending sample review question?' },
+          ],
+        },
+      ],
+    })
+    examService.getSpeakingMyResults.mockResolvedValue([
+      {
+        partId: 501,
+        status: 'graded',
+        overall: 7.0,
+        criteria: {
+          fluency: { score: 7.0 },
+          vocabulary: { score: 7.0 },
+          grammar: { score: 7.0 },
+          pronunciation: { score: 7.0 },
+        },
+        transcript: JSON.stringify([
+          { questionId: 951, text: 'Education plays a vital role in society.' },
+        ]),
+      },
+    ])
+
+    render(
+      <MemoryRouter initialEntries={['/speaking/43?viewResult=true&attemptId=99']}>
+        <Routes>
+          <Route path="/speaking/:id" element={<SpeakingExam />} />
+        </Routes>
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByText('Pending sample review question?')).toBeInTheDocument()
+    })
+
+    // Result page renders directly with no blocking sample-loading overlay/text
+    expect(screen.getByText(/Kết quả Speaking — AI chấm bài/i)).toBeInTheDocument()
+    expect(screen.queryByText(/Đang tổng hợp kết quả và câu trả lời gợi ý/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Toàn bộ gợi ý nâng band đang được tải sẵn/i)).not.toBeInTheDocument()
+    // Background batch prefetch still triggers silently
     expect(examService.getSpeakingSampleAnswersBatch).toHaveBeenCalledTimes(1)
   })
 })
