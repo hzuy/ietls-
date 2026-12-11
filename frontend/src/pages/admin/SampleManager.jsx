@@ -316,11 +316,22 @@ export default function SampleManager({ kind }) {
         content: form.content, thumbnailUrl: thumbnailUrl || null,
         ...(cfg.showTags ? { tags: form.tags } : {}),
       }
-      if (!editing) await svc.create(body)
-      else await svc.update(editing.id, body)
+      const saved = !editing ? await svc.create(body) : await svc.update(editing.id, body)
+
+      // Cập nhật ngay cache danh sách để ảnh bìa mới hiển thị tức thì (không cần F5)
+      if (saved && saved.id != null) {
+        queryClient.setQueryData(['admin', 'samples', kind], (prev) => {
+          if (!Array.isArray(prev)) return prev
+          const exists = prev.some(item => item.id === saved.id)
+          if (exists) return prev.map(item => (item.id === saved.id ? { ...item, ...saved } : item))
+          return [saved, ...prev]
+        })
+      }
+      try { localStorage.removeItem('__home_cache__') } catch {}
 
       setIsDirty(false); clearDraft(); setView('list')
       queryClient.invalidateQueries({ queryKey: ['admin', 'samples'] })
+      queryClient.invalidateQueries({ queryKey: ['home'] })
     } catch (err) {
       showToast(err.response?.data?.message || 'Lỗi lưu', 'error')
     } finally {

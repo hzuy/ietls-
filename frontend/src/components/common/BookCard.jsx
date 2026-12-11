@@ -23,8 +23,8 @@ export function formatAttempts(count) {
 }
 
 export default function BookCard({ book, onClick, className = '' }) {
-  const [imgError, setImgError] = useState(false)
-  const hasImage = book.coverImageUrl && !imgError
+  const [failedUrl, setFailedUrl] = useState(null)
+  const hasImage = book.coverImageUrl && failedUrl !== book.coverImageUrl
   const hasTests = book.testCount == null || book.testCount > 0
 
   return (
@@ -38,9 +38,10 @@ export default function BookCard({ book, onClick, className = '' }) {
       <div className="w-full aspect-[3/2] rounded-xl overflow-hidden border border-zinc-200/90 bg-[#E3E7ED] dark:bg-zinc-800 shadow-2xs group-hover:shadow-md group-hover:border-zinc-400 transition-all duration-300 relative flex items-center justify-center">
         {hasImage ? (
           <img
+            key={book.coverImageUrl}
             src={resolveImg(book.coverImageUrl)}
             alt={book.title}
-            onError={() => setImgError(true)}
+            onError={() => setFailedUrl(book.coverImageUrl)}
             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
             loading="lazy"
             decoding="async"
@@ -78,7 +79,7 @@ export default function BookCard({ book, onClick, className = '' }) {
           <span className="text-zinc-300 dark:text-zinc-600">·</span>
           <span>{formatAttempts(book.attemptCount)}</span>
         </p>
-        <div className="mt-1.5 text-[13px] sm:text-[13.5px] font-semibold text-rose-600 dark:text-rose-400 group-hover:text-rose-700 flex items-center gap-1">
+        <div className="mt-1.5 text-[13px] sm:text-[13.5px] font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-zinc-600 flex items-center gap-1">
           <span>Xem bài test</span>
           <span className="transition-transform duration-200 group-hover:translate-x-0.5 font-bold">›</span>
         </div>

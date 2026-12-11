@@ -200,9 +200,10 @@ export function ThumbnailPicker({ preview, onSelect, onClear, hint, required = f
 
   const handleChange = (e) => {
     const file = e.target.files[0]
+    e.target.value = ''
     if (!file) return
     const v = validateImageFile(file)
-    if (!v.ok) { showToast(v.error, 'error'); e.target.value = ''; return }
+    if (!v.ok) { showToast(v.error, 'error'); return }
     onSelect(file)
   }
 

@@ -109,8 +109,8 @@ function ItemCoverCard({
   fallbackSkill,
   onClick,
 }) {
-  const [imgError, setImgError] = useState(false)
-  const hasImage = coverImageUrl && !imgError
+  const [failedUrl, setFailedUrl] = useState(null)
+  const hasImage = coverImageUrl && failedUrl !== coverImageUrl
 
   return (
     <div
@@ -121,9 +121,10 @@ function ItemCoverCard({
       <div className="w-full aspect-[3/2] rounded-xl overflow-hidden border border-zinc-200/90 bg-[#E3E7ED] dark:bg-zinc-800 shadow-2xs group-hover:shadow-md group-hover:border-zinc-400 transition-all duration-300 relative flex items-center justify-center shrink-0">
         {hasImage ? (
           <img
+            key={coverImageUrl}
             src={resolveImg(coverImageUrl)}
             alt={title}
-            onError={() => setImgError(true)}
+            onError={() => setFailedUrl(coverImageUrl)}
             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
             loading="lazy"
             decoding="async"

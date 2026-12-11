@@ -373,7 +373,9 @@ export default function ReadingPractice() {
       else await updateReadingPractice(editing.id, body)
 
       clearDraft(); setIsDirty(false); setView('list')
+      try { localStorage.removeItem('__home_cache__') } catch {}
       queryClient.invalidateQueries({ queryKey: ['admin', 'practice'] })
+      queryClient.invalidateQueries({ queryKey: ['home'] })
     } catch (err) {
       showToast(err.response?.data?.message || 'Lỗi lưu bài thi', 'error')
     } finally {

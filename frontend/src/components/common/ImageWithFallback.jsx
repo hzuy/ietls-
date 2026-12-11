@@ -1,15 +1,11 @@
 import { useState } from 'react'
-import { IMG_FALLBACK, handleImgError } from '../../utils/media'
+import { IMG_FALLBACK } from '../../utils/media'
 
 /**
  * ImageWithFallback — reusable image component that gracefully falls back
  * to a soft gray SVG placeholder when src is missing or image fails to load.
- *
- * Props:
- *   src        {string}  Image URL
- *   alt        {string}  Descriptive alt text for accessibility
- *   className  {string}  CSS classes
- *   style      {object}  Inline style
+ * Automatically resets error state whenever `src` changes so newly uploaded
+ * covers display immediately without requiring a full page reload.
  */
 export default function ImageWithFallback({
   src,
@@ -19,12 +15,14 @@ export default function ImageWithFallback({
   fallback = IMG_FALLBACK,
   ...rest
 }) {
-  const [hasError, setHasError] = useState(false)
+  const [failedSrc, setFailedSrc] = useState(null)
 
-  const imgSrc = hasError || !src ? fallback : src
+  const hasError = !src || failedSrc === src
+  const imgSrc = hasError ? fallback : src
 
   return (
     <img
+      key={src || 'fallback'}
       src={imgSrc}
       alt={alt}
       className={`img-crisp ${className}`.trim()}
@@ -38,9 +36,8 @@ export default function ImageWithFallback({
         backfaceVisibility: 'hidden',
         ...style,
       }}
-      onError={(e) => {
-        setHasError(true)
-        handleImgError(e)
+      onError={() => {
+        if (src && failedSrc !== src) setFailedSrc(src)
       }}
       loading="lazy"
       decoding="async"

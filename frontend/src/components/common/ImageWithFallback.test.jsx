@@ -22,4 +22,13 @@ describe('ImageWithFallback', () => {
     fireEvent.error(img)
     expect(img).toHaveAttribute('src', IMG_FALLBACK)
   })
+
+  it('recovers immediately when src updates from a broken URL to a new valid URL', () => {
+    const { rerender } = render(<ImageWithFallback src="https://example.com/broken.jpg" alt="Cover" />)
+    fireEvent.error(screen.getByAltText('Cover'))
+    expect(screen.getByAltText('Cover')).toHaveAttribute('src', IMG_FALLBACK)
+
+    rerender(<ImageWithFallback src="https://res.cloudinary.com/demo/image/upload/new.webp" alt="Cover" />)
+    expect(screen.getByAltText('Cover')).toHaveAttribute('src', 'https://res.cloudinary.com/demo/image/upload/new.webp')
+  })
 })
