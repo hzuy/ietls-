@@ -1,7 +1,7 @@
 const fs = require('fs')
 const path = require('path')
 const sharp = require('sharp')
-const { uploadsDir: defaultUploadsDir } = require('./adminUploads')
+const { uploadsDir } = require('./adminUploads')
 
 // ─── RESIZE ẢNH BÌA / THUMBNAIL KHI UPLOAD ───────────────────────────────────
 // Bìa sách + thumbnail practice/sample hiển thị tối đa ~200px trên UI nhưng
@@ -59,8 +59,7 @@ async function resizeUploadedCover(file, { dir, urlPrefix, originalsDir }) {
       .webp({ quality: WEBP_QUALITY })
       .toBuffer()
 
-    // Chuyển file gốc vào backend/uploads/_originals/ thay vì xoá
-    const uploadsDir = defaultUploadsDir
+    // Chuyển file gốc vào <uploadsDir>/_originals/ thay vì xoá (trên Vercel nằm trong /tmp)
     const baseOrigDir = originalsDir || path.join(uploadsDir, '_originals')
     const rel = path.relative(uploadsDir, dir)
     const targetOrigDir = (rel && !rel.startsWith('..') && !path.isAbsolute(rel))

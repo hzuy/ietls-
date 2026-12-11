@@ -15,12 +15,45 @@
 // Shared by: routes/samples.js (on write) and scripts/sanitize-samples.js
 // (one-off cleanup of rows created before this guard existed).
 
+const { createRequire } = require('module')
+
+function unwrapSanitizeFn(mod) {
+  let cur = mod
+  for (let i = 0; i < 4 && cur; i++) {
+    if (typeof cur === 'function') return cur
+    if (typeof cur.default === 'function') return cur.default
+    if (typeof cur.sanitizeHtml === 'function') return cur.sanitizeHtml
+    cur = cur.default
+  }
+  return null
+}
+
 let _sanitizeHtml = null
 function getSanitizeHtml() {
-  if (!_sanitizeHtml) {
-    const mod = require('sanitize-html')
-    _sanitizeHtml = typeof mod === 'function' ? mod : mod.default
+  if (_sanitizeHtml) return _sanitizeHtml
+
+  // 1. Ưu tiên Node native createRequire để nạp trực tiếp sanitize-html từ node_modules,
+  // tránh lỗi CJS/ESM interop của Rolldown trên Vercel Node 26 (do htmlparser2@12 là pure ESM).
+  try {
+    const base = typeof __filename === 'string' && __filename ? __filename : `${process.cwd()}/server.js`
+    const nativeReq = createRequire(base)
+    const fn = unwrapSanitizeFn(nativeReq('sanitize-html'))
+    if (fn) {
+      _sanitizeHtml = fn
+      return _sanitizeHtml
+    }
+  } catch {
+    // fallback sang require chuẩn bên dưới
   }
+
+  // 2. Fallback qua require chuẩn (đồng thời giúp Vercel NFT trace đầy đủ package sanitize-html).
+  const mod = require('sanitize-html')
+  const fn = unwrapSanitizeFn(mod)
+  if (!fn) {
+    const keys = mod && typeof mod === 'object' ? Object.keys(mod).join(',') : typeof mod
+    throw new Error(`Không thể khởi tạo sanitize-html (exports: ${keys})`)
+  }
+  _sanitizeHtml = fn
   return _sanitizeHtml
 }
 
@@ -112,4 +145,4 @@ function sanitizeRichText(html) {
   return getSanitizeHtml()(String(html), RICH_TEXT_CONFIG)
 }
 
-module.exports = { sanitizeRichText, RICH_TEXT_CONFIG }
+module.exports = { sanitizeRichText, RICH_TEXT_CONFIG, unwrapSanitizeFn }

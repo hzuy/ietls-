@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-const { sanitizeRichText } = require('./sanitizeHtml')
+const { sanitizeRichText, unwrapSanitizeFn } = require('./sanitizeHtml')
 
 // Stored-XSS guard for WritingSample / SpeakingSample rich-text content.
 // Mirrors the frontend suite (frontend/src/utils/sanitizeHtml.test.js).
@@ -108,5 +108,14 @@ describe('sanitizeRichText — null / empty handling', () => {
   })
   it('returns empty string for empty input', () => {
     expect(sanitizeRichText('')).toBe('')
+  })
+
+  it('unwraps direct, single-default, and double-default CJS/ESM interop wrappers', () => {
+    const fn = () => 'ok'
+    expect(unwrapSanitizeFn(fn)).toBe(fn)
+    expect(unwrapSanitizeFn({ default: fn })).toBe(fn)
+    expect(unwrapSanitizeFn({ default: { default: fn } })).toBe(fn)
+    expect(unwrapSanitizeFn({ sanitizeHtml: fn })).toBe(fn)
+    expect(unwrapSanitizeFn({})).toBeNull()
   })
 })
