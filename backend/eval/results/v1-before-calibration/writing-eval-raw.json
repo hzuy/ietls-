@@ -1,0 +1,1765 @@
+{
+  "skill": "writing",
+  "startedAt": "2026-12-08T09:42:19.236Z",
+  "modelConfig": {
+    "primary": "gemini (gemini-3.5-flash-lite)",
+    "fallback": "groq (openai/gpt-oss-120b)"
+  },
+  "runsPerSample": 3,
+  "items": {
+    "W01": {
+      "id": "W01",
+      "topic": "Technology & Social Interaction",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 4.5,
+      "referenceNotes": "Under-length (~145 words), basic repetitive vocabulary, frequent grammar/subject-verb errors, minimal paragraphing and weak cohesion.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:42:36.618Z",
+          "overall": 5,
+          "criteria": {
+            "task_achievement": 4,
+            "coherence_cohesion": 5,
+            "lexical_resource": 5,
+            "grammatical_range": 5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
+            "RULE_B_MODERATE_ERROR_DENSITY_GRA_5.5",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 137,
+          "latencyMs": 17379
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:42:46.597Z",
+          "overall": 4.5,
+          "criteria": {
+            "task_achievement": 4,
+            "coherence_cohesion": 5,
+            "lexical_resource": 4.5,
+            "grammatical_range": 4.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 137,
+          "latencyMs": 9763
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:43:20.602Z",
+          "overall": 5,
+          "criteria": {
+            "task_achievement": 4,
+            "coherence_cohesion": 5,
+            "lexical_resource": 5,
+            "grammatical_range": 5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 137,
+          "latencyMs": 33797
+        }
+      ]
+    },
+    "W02": {
+      "id": "W02",
+      "topic": "Remote Work",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 4.5,
+      "referenceNotes": "Short (~155 words), simple sentences, recurring tense/article errors, limited lexical range.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:43:32.886Z",
+          "overall": 4.5,
+          "criteria": {
+            "task_achievement": 4,
+            "coherence_cohesion": 5,
+            "lexical_resource": 4.5,
+            "grammatical_range": 4.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
+            "RULE_B_MODERATE_ERROR_DENSITY_GRA_5.5",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 143,
+          "latencyMs": 12069
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:43:43.430Z",
+          "overall": 4.5,
+          "criteria": {
+            "task_achievement": 4,
+            "coherence_cohesion": 5,
+            "lexical_resource": 4.5,
+            "grammatical_range": 4.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
+            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 143,
+          "latencyMs": 10342
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:43:49.611Z",
+          "overall": 5,
+          "criteria": {
+            "task_achievement": 4,
+            "coherence_cohesion": 5,
+            "lexical_resource": 5,
+            "grammatical_range": 5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
+            "RULE_B_MODERATE_ERROR_DENSITY_GRA_5.5",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 143,
+          "latencyMs": 5975
+        }
+      ]
+    },
+    "W03": {
+      "id": "W03",
+      "topic": "Library Visits Table",
+      "taskNumber": 1,
+      "partNumber": null,
+      "referenceBand": 4.5,
+      "referenceNotes": "Under-length (~115 words), no clear overview, mechanical listing of numbers, frequent grammar mistakes.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:43:57.295Z",
+          "overall": 4.5,
+          "criteria": {
+            "task_achievement": 4.5,
+            "coherence_cohesion": 5,
+            "lexical_resource": 4.5,
+            "grammatical_range": 4.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 107,
+          "latencyMs": 7471
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:44:03.820Z",
+          "overall": 5,
+          "criteria": {
+            "task_achievement": 4.5,
+            "coherence_cohesion": 5,
+            "lexical_resource": 5,
+            "grammatical_range": 4.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 107,
+          "latencyMs": 6319
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:45:17.251Z",
+          "overall": 4.5,
+          "criteria": {
+            "task_achievement": 4.5,
+            "coherence_cohesion": 5,
+            "lexical_resource": 4.5,
+            "grammatical_range": 4.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 107,
+          "latencyMs": 12411
+        }
+      ]
+    },
+    "W04": {
+      "id": "W04",
+      "topic": "Public Transport Investment",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 5,
+      "referenceNotes": "Meets word count (~210 words, slightly under 250), basic ideas with some repetition, noticeable grammar and collocation errors, simple linkers.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:45:23.075Z",
+          "overall": 5.5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 5.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 198,
+          "latencyMs": 18234
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:45:31.070Z",
+          "overall": 5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 5.5,
+            "lexical_resource": 5,
+            "grammatical_range": 5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 198,
+          "latencyMs": 26229
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:45:37.077Z",
+          "overall": 5.5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 5.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 198,
+          "latencyMs": 32235
+        }
+      ]
+    },
+    "W05": {
+      "id": "W05",
+      "topic": "Children and Screen Time",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 5,
+      "referenceNotes": "Addresses both parts superficially (~230 words), predictable vocabulary, frequent article/plural errors, mechanical connectors.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:45:54.184Z",
+          "overall": 5.5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 5.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 201,
+          "latencyMs": 30958
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:46:01.800Z",
+          "overall": 5.5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 5.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 201,
+          "latencyMs": 30569
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:46:12.717Z",
+          "overall": 5.5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 5.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 201,
+          "latencyMs": 55306
+        }
+      ]
+    },
+    "W06": {
+      "id": "W06",
+      "topic": "Electricity Generation Pie Chart",
+      "taskNumber": 1,
+      "partNumber": null,
+      "referenceBand": 5,
+      "referenceNotes": "Adequate length (~155 words), basic overview present, repetitive sentence structures, minor grammar slips.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:46:07.118Z",
+          "overall": 6.5,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 141,
+          "latencyMs": 29881
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:46:48.513Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 141,
+          "latencyMs": 54164
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:46:54.490Z",
+          "overall": 6.5,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 141,
+          "latencyMs": 52538
+        }
+      ]
+    },
+    "W08": {
+      "id": "W08",
+      "topic": "University Tuition Fees",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 5.5,
+      "referenceNotes": "Full length (~260 words), covers both views + opinion, clear paragraphing, but vocabulary is mostly everyday/general and complex sentences occasionally contain errors.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:46:34.505Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 227,
+          "latencyMs": 26709
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:46:42.501Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 227,
+          "latencyMs": 29600
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:47:00.155Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 227,
+          "latencyMs": 25498
+        }
+      ]
+    },
+    "W09": {
+      "id": "W09",
+      "topic": "Fast Food Health Impact",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 5.5,
+      "referenceNotes": "Addresses both questions (~260 words), logical flow, but ideas are fairly general and lexical/grammatical control is intermediate.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:47:09.915Z",
+          "overall": 6.5,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 228,
+          "latencyMs": 27256
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:47:30.025Z",
+          "overall": 6.5,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 228,
+          "latencyMs": 35380
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:48:21.707Z",
+          "overall": 6.5,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 228,
+          "latencyMs": 93033
+        }
+      ]
+    },
+    "W10": {
+      "id": "W10",
+      "topic": "Online Learning vs Classroom",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 5.5,
+      "referenceNotes": "Clear position (~255 words), coherent structure, some good topic words, occasional awkward phrasing and simple syntax.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:48:16.526Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 6,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 220,
+          "latencyMs": 66449
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:48:34.151Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 220,
+          "latencyMs": 93837
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:48:58.795Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 220,
+          "latencyMs": 88606
+        }
+      ]
+    },
+    "W11": {
+      "id": "W11",
+      "topic": "City Population Line Graph",
+      "taskNumber": 1,
+      "partNumber": null,
+      "referenceBand": 5.5,
+      "referenceNotes": "Good overview and accurate data (~168 words), clear paragraphing, moderate range of trend vocabulary.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:48:44.774Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 6.5,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 160,
+          "latencyMs": 28094
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:48:52.724Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 160,
+          "latencyMs": 30862
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:49:04.630Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 6.5,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 160,
+          "latencyMs": 30324
+        }
+      ]
+    },
+    "W12": {
+      "id": "W12",
+      "topic": "Environmental Responsibility",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 6,
+      "referenceNotes": "Well-developed (~275 words), clear thesis and paragraphing, decent collocations and complex structures with occasional minor slips.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:49:13.902Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 243,
+          "latencyMs": 28969
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:49:24.648Z",
+          "overall": 6.5,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6.5,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 243,
+          "latencyMs": 31768
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:50:06.209Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 243,
+          "latencyMs": 67256
+        }
+      ]
+    },
+    "W13": {
+      "id": "W13",
+      "topic": "Artificial Intelligence and Jobs",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 6,
+      "referenceNotes": "Balanced and relevant (~280 words), good progression of ideas, solid B2-C1 vocabulary, mostly accurate grammar.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:49:39.854Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 250,
+          "latencyMs": 35064
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:49:49.348Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 250,
+          "latencyMs": 35292
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:49:56.296Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 250,
+          "latencyMs": 31484
+        }
+      ]
+    },
+    "W14": {
+      "id": "W14",
+      "topic": "Aging Population",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 6,
+      "referenceNotes": "Covers both problems and solutions clearly (~270 words), good organization and topic-specific vocabulary, some minor phrasing stiffness.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:50:14.735Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 6.5,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 244,
+          "latencyMs": 34730
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:50:24.799Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 6.5,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 244,
+          "latencyMs": 35298
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:51:04.724Z",
+          "overall": 6.5,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 244,
+          "latencyMs": 68274
+        }
+      ]
+    },
+    "W15": {
+      "id": "W15",
+      "topic": "Recycling Rates Bar Chart",
+      "taskNumber": 1,
+      "partNumber": null,
+      "referenceBand": 6,
+      "referenceNotes": "Clear overview, accurate grouping and comparison (~175 words), good variety of verbs and structures.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:50:48.600Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 151,
+          "latencyMs": 33706
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:50:54.052Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 6.5,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 151,
+          "latencyMs": 29097
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:51:35.008Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7.5,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 151,
+          "latencyMs": 88637
+        }
+      ]
+    },
+    "W16": {
+      "id": "W16",
+      "topic": "Glass Bottle Recycling Process",
+      "taskNumber": 1,
+      "partNumber": null,
+      "referenceBand": 6,
+      "referenceNotes": "Good process overview, proper passive voice and sequencing markers (~165 words), clear and accurate.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:51:20.078Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 150,
+          "latencyMs": 31325
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:52:10.549Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7.5,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 150,
+          "latencyMs": 76334
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:52:16.961Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7.5,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 150,
+          "latencyMs": 72072
+        }
+      ]
+    },
+    "W17": {
+      "id": "W17",
+      "topic": "Tourism and Local Culture",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 6.5,
+      "referenceNotes": "Strong argument (~290 words), nuanced evaluation, good range of academic lexis and complex clauses with very few slips.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:51:44.454Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 252,
+          "latencyMs": 24210
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:52:00.338Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 252,
+          "latencyMs": 25176
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:52:30.885Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 252,
+          "latencyMs": 46270
+        }
+      ]
+    },
+    "W18": {
+      "id": "W18",
+      "topic": "History vs Science in School",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 6.5,
+      "referenceNotes": "Well-structured (~285 words), clear counterargument and nuanced conclusion, strong lexical resource and cohesion.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:52:41.312Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 249,
+          "latencyMs": 30608
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:52:47.625Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 249,
+          "latencyMs": 30511
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:53:15.968Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 249,
+          "latencyMs": 75477
+        }
+      ]
+    },
+    "W19": {
+      "id": "W19",
+      "topic": "Advertising Targeted at Children",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 6.5,
+      "referenceNotes": "Clear stance (~280 words), well-supported paragraphs, precise vocabulary and natural complex sentences.",
+      "runs": [
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:53:11.119Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 254,
+          "latencyMs": 23338
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:53:25.748Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 254,
+          "latencyMs": 54707
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:53:58.814Z",
+          "overall": 8,
+          "criteria": {
+            "task_achievement": 8,
+            "coherence_cohesion": 8,
+            "lexical_resource": 7.5,
+            "grammatical_range": 8
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 254,
+          "latencyMs": 77351
+        }
+      ]
+    },
+    "W20": {
+      "id": "W20",
+      "topic": "Urbanization & Housing",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 6.5,
+      "referenceNotes": "Directly answers both parts (~285 words), logical cohesion, effective academic phrasing and accurate complex grammar.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:53:37.612Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 252,
+          "latencyMs": 26329
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:53:48.493Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 252,
+          "latencyMs": 32369
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:54:15.322Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7.5,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 252,
+          "latencyMs": 49417
+        }
+      ]
+    },
+    "W21": {
+      "id": "W21",
+      "topic": "University Student Enrollment Table",
+      "taskNumber": 1,
+      "partNumber": null,
+      "referenceBand": 6.5,
+      "referenceNotes": "Accurate synthesis of two dimensions (~180 words), sharp overview, strong comparative structures.",
+      "runs": [
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:54:21.423Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 161,
+          "latencyMs": 22447
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:54:34.606Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7.5,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 161,
+          "latencyMs": 45947
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:54:53.377Z",
+          "overall": 8,
+          "criteria": {
+            "task_achievement": 8,
+            "coherence_cohesion": 8,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 161,
+          "latencyMs": 75598
+        }
+      ]
+    },
+    "W22": {
+      "id": "W22",
+      "topic": "Space Exploration Funding",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 7,
+      "referenceNotes": "Cohesive, persuasive (~305 words), sophisticated vocabulary, varied complex structures with high grammatical accuracy.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:54:49.194Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 254,
+          "latencyMs": 27610
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:55:10.666Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7.5,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 254,
+          "latencyMs": 55182
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:55:41.991Z",
+          "overall": 8,
+          "criteria": {
+            "task_achievement": 8,
+            "coherence_cohesion": 8,
+            "lexical_resource": 7.5,
+            "grammatical_range": 8
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 254,
+          "latencyMs": 67230
+        }
+      ]
+    },
+    "W23": {
+      "id": "W23",
+      "topic": "News Media & Negativity",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 7,
+      "referenceNotes": "Insightful analysis (~300 words), strong lexical precision and natural idiomatic academic style, seamless paragraph transitions.",
+      "runs": [
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:55:54.061Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 249,
+          "latencyMs": 43234
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:55:58.827Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 249,
+          "latencyMs": 69467
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:56:16.352Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 249,
+          "latencyMs": 82812
+        }
+      ]
+    },
+    "W24": {
+      "id": "W24",
+      "topic": "Prison vs Rehabilitation",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 7,
+      "referenceNotes": "Well-balanced discussion (~305 words), nuanced thesis, high lexical and grammatical control.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:56:11.370Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 264,
+          "latencyMs": 29223
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:56:24.035Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 264,
+          "latencyMs": 29814
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:56:31.332Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 264,
+          "latencyMs": 32346
+        }
+      ]
+    },
+    "W25": {
+      "id": "W25",
+      "topic": "Town Centre Map Redevelopment",
+      "taskNumber": 1,
+      "partNumber": null,
+      "referenceBand": 7,
+      "referenceNotes": "Clear spatial organization (~190 words), precise passive/location language, comprehensive overview.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:56:41.564Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 189,
+          "latencyMs": 30029
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:56:55.552Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7.5,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 189,
+          "latencyMs": 31352
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:57:46.883Z",
+          "overall": 8,
+          "criteria": {
+            "task_achievement": 8,
+            "coherence_cohesion": 8,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 189,
+          "latencyMs": 90366
+        }
+      ]
+    },
+    "W26": {
+      "id": "W26",
+      "topic": "Work-Life Balance & Career",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 7.5,
+      "referenceNotes": "Highly coherent (~315 words), mature ideas, precise collocations and effortless grammatical variety.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:57:05.378Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7.5,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 257,
+          "latencyMs": 33884
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:57:11.564Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 257,
+          "latencyMs": 29843
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:57:27.528Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 257,
+          "latencyMs": 31819
+        }
+      ]
+    },
+    "W27": {
+      "id": "W27",
+      "topic": "Globalization & Cultural Identity",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 7.5,
+      "referenceNotes": "Sophisticated argument (~315 words), nuanced concessions, rich and natural academic lexis, near error-free syntax.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:57:35.863Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 256,
+          "latencyMs": 30326
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:57:56.365Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 256,
+          "latencyMs": 28686
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:58:09.591Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 256,
+          "latencyMs": 57871
+        }
+      ]
+    },
+    "W28": {
+      "id": "W28",
+      "topic": "Household Expenditure Mixed Charts",
+      "taskNumber": 1,
+      "partNumber": null,
+      "referenceBand": 7.5,
+      "referenceNotes": "Sophisticated synthesis linking income growth to budget shares (~195 words), natural cohesion, error-free grammar.",
+      "runs": [
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:58:22.425Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 178,
+          "latencyMs": 25899
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:58:46.879Z",
+          "overall": 8,
+          "criteria": {
+            "task_achievement": 8,
+            "coherence_cohesion": 8,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 178,
+          "latencyMs": 70856
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:58:58.461Z",
+          "overall": 8,
+          "criteria": {
+            "task_achievement": 8,
+            "coherence_cohesion": 8,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 178,
+          "latencyMs": 71424
+        }
+      ]
+    },
+    "W29": {
+      "id": "W29",
+      "topic": "Scientific Research: Public vs Private Funding",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 8,
+      "referenceNotes": "Band 8 exemplar (~330 words): razor-sharp thesis, sophisticated argumentation, effortless cohesion, wide range of natural academic collocations and complex structures with zero intrusive errors.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T09:58:53.621Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 291,
+          "latencyMs": 43873
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T09:59:18.021Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 291,
+          "latencyMs": 30978
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T09:59:40.549Z",
+          "overall": 8,
+          "criteria": {
+            "task_achievement": 8,
+            "coherence_cohesion": 8,
+            "lexical_resource": 8,
+            "grammatical_range": 8
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 291,
+          "latencyMs": 77960
+        }
+      ]
+    },
+    "W30": {
+      "id": "W30",
+      "topic": "Meritocracy & Educational Inequality",
+      "taskNumber": 2,
+      "partNumber": null,
+      "referenceBand": 8,
+      "referenceNotes": "Band 8 exemplar (~330 words): nuanced sociological perspective, natural flow, precise vocabulary, full grammatical flexibility.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:00:01.903Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 290,
+          "latencyMs": 63285
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:00:16.185Z",
+          "overall": 8,
+          "criteria": {
+            "task_achievement": 8,
+            "coherence_cohesion": 8,
+            "lexical_resource": 8,
+            "grammatical_range": 8
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 290,
+          "latencyMs": 82411
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:00:21.162Z",
+          "overall": 8,
+          "criteria": {
+            "task_achievement": 8,
+            "coherence_cohesion": 8,
+            "lexical_resource": 8,
+            "grammatical_range": 8
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 290,
+          "latencyMs": 62980
+        }
+      ]
+    },
+    "W07": {
+      "id": "W07",
+      "topic": "Coffee & Tea Consumption",
+      "taskNumber": 1,
+      "partNumber": null,
+      "referenceBand": 5,
+      "referenceNotes": "Meets word count (~152 words), basic comparisons, somewhat repetitive phrasing and limited lexical variety.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-09T08:02:45.714Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 6.5,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 154,
+          "latencyMs": 5572
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-09T08:02:57.099Z",
+          "overall": 6.5,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 6.5,
+            "grammatical_range": 6.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 154,
+          "latencyMs": 16956
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-09T08:03:02.288Z",
+          "overall": 6.5,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 154,
+          "latencyMs": 22145
+        }
+      ]
+    }
+  },
+  "completedAt": "2026-12-09T08:03:02.449Z"
+}

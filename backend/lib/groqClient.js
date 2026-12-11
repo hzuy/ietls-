@@ -222,10 +222,11 @@ async function requestGeminiJson(prompt, {
 /**
  * Request structured JSON from Groq API (Secondary / Fallback provider).
  */
-async function requestGroqGradingJson(prompt, { attempts = 2, image = null, model = null, temperature = 0.1, max_tokens = 4096, signal = null } = {}) {
+async function requestGroqGradingJson(prompt, { attempts = 2, image = null, model = null, temperature = 0.1, max_tokens = 4096, signal = null, onDiagnostic = null } = {}) {
   const { repairTruncatedJson } = require('../services/json/jsonSanitizer')
   const groq = getGroqClient()
   const targetModel = model || (image ? getGroqVisionModel() : getGroqModel())
+  onDiagnostic?.({ phase: 'provider', provider: 'Groq', model: targetModel })
   let lastError
   for (let i = 0; i < attempts; i++) {
     if (signal?.aborted) {

@@ -1,0 +1,1052 @@
+{
+  "skill": "speaking",
+  "startedAt": "2026-12-08T10:00:21.314Z",
+  "modelConfig": {
+    "primary": "gemini (gemini-3.5-flash-lite)",
+    "fallback": "groq (openai/gpt-oss-120b)"
+  },
+  "runsPerSample": 3,
+  "items": {
+    "S01": {
+      "id": "S01",
+      "topic": "Hometown & Daily Routine",
+      "taskNumber": null,
+      "partNumber": 1,
+      "referenceBand": 4.5,
+      "referenceNotes": "Very brief answers, frequent grammar/tense mistakes, basic vocabulary, noticeable hesitation/repetition.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:00:35.369Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 56,
+          "latencyMs": 14053
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:00:39.099Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 56,
+          "latencyMs": 17783
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:01:17.040Z",
+          "overall": 5.5,
+          "criteria": {
+            "fluency": 5.5,
+            "vocabulary": 5,
+            "grammar": 5,
+            "pronunciation": 5.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 56,
+          "latencyMs": 55724
+        }
+      ]
+    },
+    "S02": {
+      "id": "S02",
+      "topic": "A Book You Enjoyed",
+      "taskNumber": null,
+      "partNumber": 2,
+      "referenceBand": 4.5,
+      "referenceNotes": "Under 100 words (~82 words), simple repetitive structures, frequent verb tense and article errors, limited development.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:00:49.195Z",
+          "overall": 5,
+          "criteria": {
+            "fluency": 5,
+            "vocabulary": 5,
+            "grammar": 5,
+            "pronunciation": 5.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 80,
+          "latencyMs": 27879
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:01:08.501Z",
+          "overall": 5,
+          "criteria": {
+            "fluency": 5,
+            "vocabulary": 5,
+            "grammar": 5,
+            "pronunciation": 5
+          },
+          "offTopic": false,
+          "meaningfulWords": 80,
+          "latencyMs": 29241
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:01:49.986Z",
+          "overall": 5,
+          "criteria": {
+            "fluency": 5,
+            "vocabulary": 5,
+            "grammar": 5,
+            "pronunciation": 5
+          },
+          "offTopic": false,
+          "meaningfulWords": 80,
+          "latencyMs": 74458
+        }
+      ]
+    },
+    "S03": {
+      "id": "S03",
+      "topic": "Music",
+      "taskNumber": null,
+      "partNumber": 1,
+      "referenceBand": 5,
+      "referenceNotes": "Adequate basic answers, clear meaning, but simple sentences, repetition of 'listen', 'good', and minor grammar mistakes.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:01:33.806Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 78,
+          "latencyMs": 25140
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:01:47.309Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 78,
+          "latencyMs": 30117
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:02:00.085Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 78,
+          "latencyMs": 70731
+        }
+      ]
+    },
+    "S04": {
+      "id": "S04",
+      "topic": "A Memorable Trip",
+      "taskNumber": null,
+      "partNumber": 2,
+      "referenceBand": 5,
+      "referenceNotes": "Around 130 words, covers cue card points simply, noticeable tense slips (past/present mixing) and basic vocabulary.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:02:09.904Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 120,
+          "latencyMs": 22431
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:02:16.873Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 120,
+          "latencyMs": 26733
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:02:23.278Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 120,
+          "latencyMs": 49315
+        }
+      ]
+    },
+    "S05": {
+      "id": "S05",
+      "topic": "Sports and Health",
+      "taskNumber": null,
+      "partNumber": 3,
+      "referenceBand": 5,
+      "referenceNotes": "Basic ideas on abstract questions, short explanations, simple grammar with occasional errors.",
+      "runs": [
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:02:44.492Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 5.5,
+            "grammar": 6,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 87,
+          "latencyMs": 27454
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:03:22.481Z",
+          "overall": 5.5,
+          "criteria": {
+            "fluency": 5.5,
+            "vocabulary": 5,
+            "grammar": 5,
+            "pronunciation": 5.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 87,
+          "latencyMs": 82238
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:03:28.396Z",
+          "overall": 5.5,
+          "criteria": {
+            "fluency": 5.5,
+            "vocabulary": 5,
+            "grammar": 5,
+            "pronunciation": 5.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 87,
+          "latencyMs": 78335
+        }
+      ]
+    },
+    "S06": {
+      "id": "S06",
+      "topic": "Coffee & Tea",
+      "taskNumber": null,
+      "partNumber": 1,
+      "referenceBand": 5.5,
+      "referenceNotes": "Natural short answers with reasonable extension, clear meaning, moderate vocabulary, occasional grammar slips.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:02:53.488Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 7,
+            "vocabulary": 6.5,
+            "grammar": 7,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 90,
+          "latencyMs": 30050
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:03:08.708Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 7,
+            "vocabulary": 6.5,
+            "grammar": 7,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 90,
+          "latencyMs": 24050
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:03:56.200Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7,
+            "grammar": 7,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 90,
+          "latencyMs": 62547
+        }
+      ]
+    },
+    "S07": {
+      "id": "S07",
+      "topic": "A Useful Skill You Learned",
+      "taskNumber": null,
+      "partNumber": 2,
+      "referenceBand": 5.5,
+      "referenceNotes": "Good length (~160 words), clear narrative sequence, some attempts at complex clauses with minor errors, everyday vocabulary.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:03:43.946Z",
+          "overall": 6.5,
+          "criteria": {
+            "fluency": 7,
+            "vocabulary": 6.5,
+            "grammar": 6.5,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 151,
+          "latencyMs": 21309
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:03:46.438Z",
+          "overall": 6.5,
+          "criteria": {
+            "fluency": 6.5,
+            "vocabulary": 6.5,
+            "grammar": 6.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 151,
+          "latencyMs": 17881
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:03:51.357Z",
+          "overall": 6.5,
+          "criteria": {
+            "fluency": 7,
+            "vocabulary": 6.5,
+            "grammar": 6.5,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 151,
+          "latencyMs": 42495
+        }
+      ]
+    },
+    "S08": {
+      "id": "S08",
+      "topic": "Online Shopping",
+      "taskNumber": null,
+      "partNumber": 3,
+      "referenceBand": 5.5,
+      "referenceNotes": "Relevant and understandable answers, some development with examples, intermediate vocabulary and grammar.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:04:06.163Z",
+          "overall": 6.5,
+          "criteria": {
+            "fluency": 6.5,
+            "vocabulary": 6,
+            "grammar": 6.5,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 113,
+          "latencyMs": 22064
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:04:13.902Z",
+          "overall": 6.5,
+          "criteria": {
+            "fluency": 6.5,
+            "vocabulary": 6.5,
+            "grammar": 7,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 113,
+          "latencyMs": 22384
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:04:37.405Z",
+          "overall": 6.5,
+          "criteria": {
+            "fluency": 6.5,
+            "vocabulary": 6.5,
+            "grammar": 6.5,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 113,
+          "latencyMs": 50803
+        }
+      ]
+    },
+    "S09": {
+      "id": "S09",
+      "topic": "Reading Habits",
+      "taskNumber": null,
+      "partNumber": 1,
+      "referenceBand": 6,
+      "referenceNotes": "Fluent, well-extended Part 1 answers, good everyday + topic vocabulary, mostly accurate complex sentences.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:04:27.637Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 128,
+          "latencyMs": 21323
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:05:12.363Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 128,
+          "latencyMs": 76007
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:05:26.763Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 128,
+          "latencyMs": 72696
+        }
+      ]
+    },
+    "S10": {
+      "id": "S10",
+      "topic": "A Person Who Inspired You",
+      "taskNumber": null,
+      "partNumber": 2,
+      "referenceBand": 6,
+      "referenceNotes": "Well-paced ~180 words, clear structure, good linking and descriptive lexis, minor occasional slips.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:04:52.359Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 7,
+            "vocabulary": 7,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 175,
+          "latencyMs": 24570
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:05:04.813Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 7,
+            "vocabulary": 6.5,
+            "grammar": 7,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 175,
+          "latencyMs": 27250
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:05:17.112Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 175,
+          "latencyMs": 24591
+        }
+      ]
+    },
+    "S11": {
+      "id": "S11",
+      "topic": "Urban Living & Environment",
+      "taskNumber": null,
+      "partNumber": 3,
+      "referenceBand": 6,
+      "referenceNotes": "Good analytical responses with examples, solid B2 vocabulary, generally accurate complex grammar.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:05:37.973Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 133,
+          "latencyMs": 25445
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:05:46.349Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 133,
+          "latencyMs": 29080
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:06:23.331Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 133,
+          "latencyMs": 78358
+        }
+      ]
+    },
+    "S12": {
+      "id": "S12",
+      "topic": "Work & Study",
+      "taskNumber": null,
+      "partNumber": 1,
+      "referenceBand": 6,
+      "referenceNotes": "Clear, fluent, natural Part 1 answers with good lexical variety and accurate tense control.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:05:59.497Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 115,
+          "latencyMs": 32579
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:06:13.356Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 7,
+            "vocabulary": 7,
+            "grammar": 7,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 115,
+          "latencyMs": 26852
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:06:39.386Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 115,
+          "latencyMs": 61262
+        }
+      ]
+    },
+    "S13": {
+      "id": "S13",
+      "topic": "A Piece of Technology You Find Useful",
+      "taskNumber": null,
+      "partNumber": 2,
+      "referenceBand": 6.5,
+      "referenceNotes": "Well-developed (~195 words), natural cohesion, good idiomatic expressions and varied sentence structures.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:06:31.961Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 7,
+            "vocabulary": 7,
+            "grammar": 7,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 173,
+          "latencyMs": 32301
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:06:48.119Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7,
+            "grammar": 7,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 173,
+          "latencyMs": 34602
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:06:56.654Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 7,
+            "vocabulary": 7,
+            "grammar": 7,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 173,
+          "latencyMs": 33170
+        }
+      ]
+    },
+    "S14": {
+      "id": "S14",
+      "topic": "Education & Exams",
+      "taskNumber": null,
+      "partNumber": 3,
+      "referenceBand": 6.5,
+      "referenceNotes": "Thoughtful, nuanced answers with clear signposting, strong academic vocabulary, accurate grammar.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:07:05.741Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 135,
+          "latencyMs": 33624
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:07:15.111Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 135,
+          "latencyMs": 35564
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:07:53.298Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 135,
+          "latencyMs": 65020
+        }
+      ]
+    },
+    "S15": {
+      "id": "S15",
+      "topic": "Weather & Seasons",
+      "taskNumber": null,
+      "partNumber": 1,
+      "referenceBand": 6.5,
+      "referenceNotes": "Natural, expressive, well-paced answers with accurate idioms and complex clauses.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:08:02.399Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 127,
+          "latencyMs": 65580
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:08:17.666Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7,
+            "grammar": 7,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 127,
+          "latencyMs": 62403
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:08:29.699Z",
+          "overall": 8,
+          "criteria": {
+            "fluency": 8,
+            "vocabulary": 8,
+            "grammar": 8,
+            "pronunciation": 7.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 127,
+          "latencyMs": 83803
+        }
+      ]
+    },
+    "S16": {
+      "id": "S16",
+      "topic": "A Difficult Decision You Made",
+      "taskNumber": null,
+      "partNumber": 2,
+      "referenceBand": 7,
+      "referenceNotes": "Richly developed (~210 words), effortless discourse markers, precise collocations, wide grammatical range.",
+      "runs": [
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:08:24.743Z",
+          "overall": 8,
+          "criteria": {
+            "fluency": 8,
+            "vocabulary": 7.5,
+            "grammar": 8,
+            "pronunciation": 7.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 205,
+          "latencyMs": 22191
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:08:41.360Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 205,
+          "latencyMs": 23539
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:09:23.038Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 205,
+          "latencyMs": 89589
+        }
+      ]
+    },
+    "S17": {
+      "id": "S17",
+      "topic": "Work & Automation",
+      "taskNumber": null,
+      "partNumber": 3,
+      "referenceBand": 7,
+      "referenceNotes": "Sophisticated, well-structured discussion with nuanced perspectives, natural C1 vocabulary and accurate complex syntax.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:09:29.863Z",
+          "overall": 8.5,
+          "criteria": {
+            "fluency": 8,
+            "vocabulary": 8.5,
+            "grammar": 8.5,
+            "pronunciation": 8
+          },
+          "offTopic": false,
+          "meaningfulWords": 155,
+          "latencyMs": 64963
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:09:38.720Z",
+          "overall": 8,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 8,
+            "grammar": 8,
+            "pronunciation": 7.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 155,
+          "latencyMs": 68857
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:09:51.807Z",
+          "overall": 8,
+          "criteria": {
+            "fluency": 8,
+            "vocabulary": 8,
+            "grammar": 8,
+            "pronunciation": 7.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 155,
+          "latencyMs": 70291
+        }
+      ]
+    },
+    "S18": {
+      "id": "S18",
+      "topic": "Public Transport & Cycling",
+      "taskNumber": null,
+      "partNumber": 1,
+      "referenceBand": 7,
+      "referenceNotes": "Fluent, idiomatic, concise yet nuanced Part 1 responses with natural lexical flexibility.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:09:41.072Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 126,
+          "latencyMs": 17880
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:09:57.055Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 126,
+          "latencyMs": 27035
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:09:59.269Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 126,
+          "latencyMs": 20393
+        }
+      ]
+    },
+    "S19": {
+      "id": "S19",
+      "topic": "A Cultural Event You Attended",
+      "taskNumber": null,
+      "partNumber": 2,
+      "referenceBand": 7.5,
+      "referenceNotes": "Band 7.5 exemplar (~220 words): vivid descriptive detail, effortless coherence, idiomatic yet natural phrasing, high grammatical accuracy.",
+      "runs": [
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:10:21.602Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 186,
+          "latencyMs": 24389
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:10:38.115Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 186,
+          "latencyMs": 56891
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:10:49.255Z",
+          "overall": 7.5,
+          "criteria": {
+            "fluency": 7.5,
+            "vocabulary": 7.5,
+            "grammar": 7.5,
+            "pronunciation": 7
+          },
+          "offTopic": false,
+          "meaningfulWords": 186,
+          "latencyMs": 57292
+        }
+      ]
+    },
+    "S20": {
+      "id": "S20",
+      "topic": "Media, Truth & Society",
+      "taskNumber": null,
+      "partNumber": 3,
+      "referenceBand": 8,
+      "referenceNotes": "Band 8 exemplar: incisive, well-argued, natural academic spoken register, rich collocations and effortless complex structures.",
+      "runs": [
+        {
+          "run": 1,
+          "timestamp": "2026-12-08T10:10:26.922Z",
+          "overall": 8.5,
+          "criteria": {
+            "fluency": 8,
+            "vocabulary": 8.5,
+            "grammar": 8.5,
+            "pronunciation": 8
+          },
+          "offTopic": false,
+          "meaningfulWords": 205,
+          "latencyMs": 27489
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-08T10:10:46.666Z",
+          "overall": 8,
+          "criteria": {
+            "fluency": 8,
+            "vocabulary": 8.5,
+            "grammar": 8,
+            "pronunciation": 7.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 205,
+          "latencyMs": 24911
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-08T10:10:53.965Z",
+          "overall": 8.5,
+          "criteria": {
+            "fluency": 8,
+            "vocabulary": 8.5,
+            "grammar": 8.5,
+            "pronunciation": 8
+          },
+          "offTopic": false,
+          "meaningfulWords": 205,
+          "latencyMs": 26890
+        }
+      ]
+    }
+  },
+  "completedAt": "2026-12-08T10:10:54.119Z"
+}

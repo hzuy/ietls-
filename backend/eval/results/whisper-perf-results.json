@@ -1,0 +1,45 @@
+{
+  "executedAt": "2026-12-08T09:49:18.780Z",
+  "ttsDeepgramLatencyMs": 1047,
+  "audioBytes": 84480,
+  "audioDurationSec": 14.08,
+  "whisperModel": "whisper-large-v3",
+  "runs": [
+    {
+      "run": 1,
+      "latencyMs": 551,
+      "text": " I really enjoy living in my home town because the atmosphere is peaceful and the street food is both affordable and delicious. In the evenings, I usually go for a walk around the lake with my friends to unwind after classes.",
+      "durationSec": 14.08
+    },
+    {
+      "run": 2,
+      "latencyMs": 413,
+      "text": " I really enjoy living in my home town because the atmosphere is peaceful and the street food is both affordable and delicious. In the evenings, I usually go for a walk around the lake with my friends to unwind after classes.",
+      "durationSec": 14.08
+    },
+    {
+      "run": 3,
+      "latencyMs": 427,
+      "text": " I really enjoy living in my home town because the atmosphere is peaceful and the street food is both affordable and delicious. In the evenings, I usually go for a walk around the lake with my friends to unwind after classes.",
+      "durationSec": 14.08
+    },
+    {
+      "run": 4,
+      "latencyMs": 401,
+      "text": " I really enjoy living in my home town because the atmosphere is peaceful and the street food is both affordable and delicious. In the evenings, I usually go for a walk around the lake with my friends to unwind after classes.",
+      "durationSec": 14.08
+    },
+    {
+      "run": 5,
+      "latencyMs": 407,
+      "text": " I really enjoy living in my home town because the atmosphere is peaceful and the street food is both affordable and delicious. In the evenings, I usually go for a walk around the lake with my friends to unwind after classes.",
+      "durationSec": 14.08
+    }
+  ],
+  "latencyMs": {
+    "min": 401,
+    "mean": 440,
+    "p50": 413,
+    "max": 551
+  }
+}

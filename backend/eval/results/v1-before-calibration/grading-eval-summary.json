@@ -1,0 +1,2024 @@
+{
+  "generatedAt": "2026-12-09T08:03:02.454Z",
+  "writing": {
+    "skill": "writing",
+    "sampleCount": 30,
+    "runsPerSample": 3,
+    "totalEvaluations": 90,
+    "modelConfig": {
+      "primary": "gemini (gemini-3.5-flash-lite)",
+      "fallback": "groq (openai/gpt-oss-120b)"
+    },
+    "accuracyBySampleMean": {
+      "mae": 0.644,
+      "rmse": 0.789,
+      "meanBias": 0.589,
+      "within05Rate": 60,
+      "within05Count": 18,
+      "within10Rate": 83.33,
+      "within10Count": 25,
+      "exactRoundedRate": 20,
+      "pearsonR": 0.857,
+      "spearmanRho": 0.906
+    },
+    "accuracyAcrossAllRuns": {
+      "mae": 0.656,
+      "within05Rate": 63.33,
+      "within10Rate": 85.56,
+      "pearsonR": 0.824
+    },
+    "stability3Runs": {
+      "meanStdDev": 0.206,
+      "maxRange": 1,
+      "exactAll3Count": 9,
+      "exactAll3Rate": 30,
+      "rangeWithin05Count": 24,
+      "rangeWithin05Rate": 80
+    },
+    "latencyMs": {
+      "count": 90,
+      "min": 5572,
+      "mean": 41509,
+      "p50": 31768,
+      "p95": 88606,
+      "max": 93837
+    },
+    "errorCases": [
+      {
+        "id": "W11",
+        "topic": "City Population Line Graph",
+        "subType": "Task 1",
+        "referenceBand": 5.5,
+        "runs": [
+          7,
+          7.5,
+          7
+        ],
+        "meanAI": 7.17,
+        "roundedAI": 7,
+        "signedError": 1.67,
+        "absError": 1.67,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 29760,
+        "lastCriteria": {
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
+          "lexical_resource": 6.5,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Good overview and accurate data (~168 words), clear paragraphing, moderate range of trend vocabulary."
+      },
+      {
+        "id": "W07",
+        "topic": "Coffee & Tea Consumption",
+        "subType": "Task 1",
+        "referenceBand": 5,
+        "runs": [
+          7,
+          6.5,
+          6.5
+        ],
+        "meanAI": 6.67,
+        "roundedAI": 6.5,
+        "signedError": 1.67,
+        "absError": 1.67,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 14891,
+        "lastCriteria": {
+          "task_achievement": 6.5,
+          "coherence_cohesion": 6.5,
+          "lexical_resource": 6,
+          "grammatical_range": 6.5
+        },
+        "referenceNotes": "Meets word count (~152 words), basic comparisons, somewhat repetitive phrasing and limited lexical variety."
+      },
+      {
+        "id": "W06",
+        "topic": "Electricity Generation Pie Chart",
+        "subType": "Task 1",
+        "referenceBand": 5,
+        "runs": [
+          6.5,
+          6,
+          6.5
+        ],
+        "meanAI": 6.33,
+        "roundedAI": 6.5,
+        "signedError": 1.33,
+        "absError": 1.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 45528,
+        "lastCriteria": {
+          "task_achievement": 6,
+          "coherence_cohesion": 6.5,
+          "lexical_resource": 6,
+          "grammatical_range": 6.5
+        },
+        "referenceNotes": "Adequate length (~155 words), basic overview present, repetitive sentence structures, minor grammar slips."
+      },
+      {
+        "id": "W16",
+        "topic": "Glass Bottle Recycling Process",
+        "subType": "Task 1",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.33,
+        "roundedAI": 7.5,
+        "signedError": 1.33,
+        "absError": 1.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 59910,
+        "lastCriteria": {
+          "task_achievement": 7.5,
+          "coherence_cohesion": 7.5,
+          "lexical_resource": 7,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Good process overview, proper passive voice and sequencing markers (~165 words), clear and accurate."
+      },
+      {
+        "id": "W15",
+        "topic": "Recycling Rates Bar Chart",
+        "subType": "Task 1",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          7,
+          7.5
+        ],
+        "meanAI": 7.17,
+        "roundedAI": 7,
+        "signedError": 1.17,
+        "absError": 1.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 50480,
+        "lastCriteria": {
+          "task_achievement": 7.5,
+          "coherence_cohesion": 7.5,
+          "lexical_resource": 7,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Clear overview, accurate grouping and comparison (~175 words), good variety of verbs and structures."
+      },
+      {
+        "id": "W09",
+        "topic": "Fast Food Health Impact",
+        "subType": "Task 2",
+        "referenceBand": 5.5,
+        "runs": [
+          6.5,
+          6.5,
+          6.5
+        ],
+        "meanAI": 6.5,
+        "roundedAI": 6.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 51890,
+        "lastCriteria": {
+          "task_achievement": 6,
+          "coherence_cohesion": 6.5,
+          "lexical_resource": 6,
+          "grammatical_range": 6.5
+        },
+        "referenceNotes": "Addresses both questions (~260 words), logical flow, but ideas are fairly general and lexical/grammatical control is intermediate."
+      },
+      {
+        "id": "W13",
+        "topic": "Artificial Intelligence and Jobs",
+        "subType": "Task 2",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          7,
+          7
+        ],
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 33947,
+        "lastCriteria": {
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Balanced and relevant (~280 words), good progression of ideas, solid B2-C1 vocabulary, mostly accurate grammar."
+      },
+      {
+        "id": "W21",
+        "topic": "University Student Enrollment Table",
+        "subType": "Task 1",
+        "referenceBand": 6.5,
+        "runs": [
+          7,
+          7.5,
+          8
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0.408,
+        "range": 1,
+        "avgLatencyMs": 47997,
+        "lastCriteria": {
+          "task_achievement": 8,
+          "coherence_cohesion": 8,
+          "lexical_resource": 7.5,
+          "grammatical_range": 7.5
+        },
+        "referenceNotes": "Accurate synthesis of two dimensions (~180 words), sharp overview, strong comparative structures."
+      },
+      {
+        "id": "W12",
+        "topic": "Environmental Responsibility",
+        "subType": "Task 2",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          6.5,
+          7
+        ],
+        "meanAI": 6.83,
+        "roundedAI": 7,
+        "signedError": 0.83,
+        "absError": 0.83,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 42664,
+        "lastCriteria": {
+          "task_achievement": 6.5,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Well-developed (~275 words), clear thesis and paragraphing, decent collocations and complex structures with occasional minor slips."
+      },
+      {
+        "id": "W14",
+        "topic": "Aging Population",
+        "subType": "Task 2",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          7,
+          6.5
+        ],
+        "meanAI": 6.83,
+        "roundedAI": 7,
+        "signedError": 0.83,
+        "absError": 0.83,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 46101,
+        "lastCriteria": {
+          "task_achievement": 6.5,
+          "coherence_cohesion": 6.5,
+          "lexical_resource": 6,
+          "grammatical_range": 6.5
+        },
+        "referenceNotes": "Covers both problems and solutions clearly (~270 words), good organization and topic-specific vocabulary, some minor phrasing stiffness."
+      },
+      {
+        "id": "W19",
+        "topic": "Advertising Targeted at Children",
+        "subType": "Task 2",
+        "referenceBand": 6.5,
+        "runs": [
+          7,
+          7,
+          8
+        ],
+        "meanAI": 7.33,
+        "roundedAI": 7.5,
+        "signedError": 0.83,
+        "absError": 0.83,
+        "stdDev": 0.471,
+        "range": 1,
+        "avgLatencyMs": 51799,
+        "lastCriteria": {
+          "task_achievement": 8,
+          "coherence_cohesion": 8,
+          "lexical_resource": 7.5,
+          "grammatical_range": 8
+        },
+        "referenceNotes": "Clear stance (~280 words), well-supported paragraphs, precise vocabulary and natural complex sentences."
+      },
+      {
+        "id": "W20",
+        "topic": "Urbanization & Housing",
+        "subType": "Task 2",
+        "referenceBand": 6.5,
+        "runs": [
+          7,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.33,
+        "roundedAI": 7.5,
+        "signedError": 0.83,
+        "absError": 0.83,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 36038,
+        "lastCriteria": {
+          "task_achievement": 7.5,
+          "coherence_cohesion": 7.5,
+          "lexical_resource": 7,
+          "grammatical_range": 7.5
+        },
+        "referenceNotes": "Directly answers both parts (~285 words), logical cohesion, effective academic phrasing and accurate complex grammar."
+      }
+    ],
+    "perItem": [
+      {
+        "id": "W01",
+        "topic": "Technology & Social Interaction",
+        "subType": "Task 2",
+        "referenceBand": 4.5,
+        "runs": [
+          5,
+          4.5,
+          5
+        ],
+        "meanAI": 4.83,
+        "roundedAI": 5,
+        "signedError": 0.33,
+        "absError": 0.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 20313,
+        "lastCriteria": {
+          "task_achievement": 4,
+          "coherence_cohesion": 5,
+          "lexical_resource": 5,
+          "grammatical_range": 5
+        },
+        "referenceNotes": "Under-length (~145 words), basic repetitive vocabulary, frequent grammar/subject-verb errors, minimal paragraphing and weak cohesion."
+      },
+      {
+        "id": "W02",
+        "topic": "Remote Work",
+        "subType": "Task 2",
+        "referenceBand": 4.5,
+        "runs": [
+          4.5,
+          4.5,
+          5
+        ],
+        "meanAI": 4.67,
+        "roundedAI": 4.5,
+        "signedError": 0.17,
+        "absError": 0.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 9462,
+        "lastCriteria": {
+          "task_achievement": 4,
+          "coherence_cohesion": 5,
+          "lexical_resource": 5,
+          "grammatical_range": 5
+        },
+        "referenceNotes": "Short (~155 words), simple sentences, recurring tense/article errors, limited lexical range."
+      },
+      {
+        "id": "W03",
+        "topic": "Library Visits Table",
+        "subType": "Task 1",
+        "referenceBand": 4.5,
+        "runs": [
+          4.5,
+          5,
+          4.5
+        ],
+        "meanAI": 4.67,
+        "roundedAI": 4.5,
+        "signedError": 0.17,
+        "absError": 0.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 8734,
+        "lastCriteria": {
+          "task_achievement": 4.5,
+          "coherence_cohesion": 5,
+          "lexical_resource": 4.5,
+          "grammatical_range": 4.5
+        },
+        "referenceNotes": "Under-length (~115 words), no clear overview, mechanical listing of numbers, frequent grammar mistakes."
+      },
+      {
+        "id": "W04",
+        "topic": "Public Transport Investment",
+        "subType": "Task 2",
+        "referenceBand": 5,
+        "runs": [
+          5.5,
+          5,
+          5.5
+        ],
+        "meanAI": 5.33,
+        "roundedAI": 5.5,
+        "signedError": 0.33,
+        "absError": 0.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 25566,
+        "lastCriteria": {
+          "task_achievement": 5,
+          "coherence_cohesion": 6,
+          "lexical_resource": 5.5,
+          "grammatical_range": 5.5
+        },
+        "referenceNotes": "Meets word count (~210 words, slightly under 250), basic ideas with some repetition, noticeable grammar and collocation errors, simple linkers."
+      },
+      {
+        "id": "W05",
+        "topic": "Children and Screen Time",
+        "subType": "Task 2",
+        "referenceBand": 5,
+        "runs": [
+          5.5,
+          5.5,
+          5.5
+        ],
+        "meanAI": 5.5,
+        "roundedAI": 5.5,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 38944,
+        "lastCriteria": {
+          "task_achievement": 5,
+          "coherence_cohesion": 6,
+          "lexical_resource": 5.5,
+          "grammatical_range": 5.5
+        },
+        "referenceNotes": "Addresses both parts superficially (~230 words), predictable vocabulary, frequent article/plural errors, mechanical connectors."
+      },
+      {
+        "id": "W06",
+        "topic": "Electricity Generation Pie Chart",
+        "subType": "Task 1",
+        "referenceBand": 5,
+        "runs": [
+          6.5,
+          6,
+          6.5
+        ],
+        "meanAI": 6.33,
+        "roundedAI": 6.5,
+        "signedError": 1.33,
+        "absError": 1.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 45528,
+        "lastCriteria": {
+          "task_achievement": 6,
+          "coherence_cohesion": 6.5,
+          "lexical_resource": 6,
+          "grammatical_range": 6.5
+        },
+        "referenceNotes": "Adequate length (~155 words), basic overview present, repetitive sentence structures, minor grammar slips."
+      },
+      {
+        "id": "W08",
+        "topic": "University Tuition Fees",
+        "subType": "Task 2",
+        "referenceBand": 5.5,
+        "runs": [
+          6,
+          6,
+          6
+        ],
+        "meanAI": 6,
+        "roundedAI": 6,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 27269,
+        "lastCriteria": {
+          "task_achievement": 6,
+          "coherence_cohesion": 6.5,
+          "lexical_resource": 6,
+          "grammatical_range": 6
+        },
+        "referenceNotes": "Full length (~260 words), covers both views + opinion, clear paragraphing, but vocabulary is mostly everyday/general and complex sentences occasionally contain errors."
+      },
+      {
+        "id": "W09",
+        "topic": "Fast Food Health Impact",
+        "subType": "Task 2",
+        "referenceBand": 5.5,
+        "runs": [
+          6.5,
+          6.5,
+          6.5
+        ],
+        "meanAI": 6.5,
+        "roundedAI": 6.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 51890,
+        "lastCriteria": {
+          "task_achievement": 6,
+          "coherence_cohesion": 6.5,
+          "lexical_resource": 6,
+          "grammatical_range": 6.5
+        },
+        "referenceNotes": "Addresses both questions (~260 words), logical flow, but ideas are fairly general and lexical/grammatical control is intermediate."
+      },
+      {
+        "id": "W10",
+        "topic": "Online Learning vs Classroom",
+        "subType": "Task 2",
+        "referenceBand": 5.5,
+        "runs": [
+          6,
+          6,
+          6
+        ],
+        "meanAI": 6,
+        "roundedAI": 6,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 82964,
+        "lastCriteria": {
+          "task_achievement": 5,
+          "coherence_cohesion": 6.5,
+          "lexical_resource": 6,
+          "grammatical_range": 6
+        },
+        "referenceNotes": "Clear position (~255 words), coherent structure, some good topic words, occasional awkward phrasing and simple syntax."
+      },
+      {
+        "id": "W11",
+        "topic": "City Population Line Graph",
+        "subType": "Task 1",
+        "referenceBand": 5.5,
+        "runs": [
+          7,
+          7.5,
+          7
+        ],
+        "meanAI": 7.17,
+        "roundedAI": 7,
+        "signedError": 1.67,
+        "absError": 1.67,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 29760,
+        "lastCriteria": {
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
+          "lexical_resource": 6.5,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Good overview and accurate data (~168 words), clear paragraphing, moderate range of trend vocabulary."
+      },
+      {
+        "id": "W12",
+        "topic": "Environmental Responsibility",
+        "subType": "Task 2",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          6.5,
+          7
+        ],
+        "meanAI": 6.83,
+        "roundedAI": 7,
+        "signedError": 0.83,
+        "absError": 0.83,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 42664,
+        "lastCriteria": {
+          "task_achievement": 6.5,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Well-developed (~275 words), clear thesis and paragraphing, decent collocations and complex structures with occasional minor slips."
+      },
+      {
+        "id": "W13",
+        "topic": "Artificial Intelligence and Jobs",
+        "subType": "Task 2",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          7,
+          7
+        ],
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 33947,
+        "lastCriteria": {
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Balanced and relevant (~280 words), good progression of ideas, solid B2-C1 vocabulary, mostly accurate grammar."
+      },
+      {
+        "id": "W14",
+        "topic": "Aging Population",
+        "subType": "Task 2",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          7,
+          6.5
+        ],
+        "meanAI": 6.83,
+        "roundedAI": 7,
+        "signedError": 0.83,
+        "absError": 0.83,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 46101,
+        "lastCriteria": {
+          "task_achievement": 6.5,
+          "coherence_cohesion": 6.5,
+          "lexical_resource": 6,
+          "grammatical_range": 6.5
+        },
+        "referenceNotes": "Covers both problems and solutions clearly (~270 words), good organization and topic-specific vocabulary, some minor phrasing stiffness."
+      },
+      {
+        "id": "W15",
+        "topic": "Recycling Rates Bar Chart",
+        "subType": "Task 1",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          7,
+          7.5
+        ],
+        "meanAI": 7.17,
+        "roundedAI": 7,
+        "signedError": 1.17,
+        "absError": 1.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 50480,
+        "lastCriteria": {
+          "task_achievement": 7.5,
+          "coherence_cohesion": 7.5,
+          "lexical_resource": 7,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Clear overview, accurate grouping and comparison (~175 words), good variety of verbs and structures."
+      },
+      {
+        "id": "W16",
+        "topic": "Glass Bottle Recycling Process",
+        "subType": "Task 1",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.33,
+        "roundedAI": 7.5,
+        "signedError": 1.33,
+        "absError": 1.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 59910,
+        "lastCriteria": {
+          "task_achievement": 7.5,
+          "coherence_cohesion": 7.5,
+          "lexical_resource": 7,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Good process overview, proper passive voice and sequencing markers (~165 words), clear and accurate."
+      },
+      {
+        "id": "W17",
+        "topic": "Tourism and Local Culture",
+        "subType": "Task 2",
+        "referenceBand": 6.5,
+        "runs": [
+          7,
+          7,
+          7
+        ],
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 31885,
+        "lastCriteria": {
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Strong argument (~290 words), nuanced evaluation, good range of academic lexis and complex clauses with very few slips."
+      },
+      {
+        "id": "W18",
+        "topic": "History vs Science in School",
+        "subType": "Task 2",
+        "referenceBand": 6.5,
+        "runs": [
+          7,
+          7,
+          7
+        ],
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 45532,
+        "lastCriteria": {
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Well-structured (~285 words), clear counterargument and nuanced conclusion, strong lexical resource and cohesion."
+      },
+      {
+        "id": "W19",
+        "topic": "Advertising Targeted at Children",
+        "subType": "Task 2",
+        "referenceBand": 6.5,
+        "runs": [
+          7,
+          7,
+          8
+        ],
+        "meanAI": 7.33,
+        "roundedAI": 7.5,
+        "signedError": 0.83,
+        "absError": 0.83,
+        "stdDev": 0.471,
+        "range": 1,
+        "avgLatencyMs": 51799,
+        "lastCriteria": {
+          "task_achievement": 8,
+          "coherence_cohesion": 8,
+          "lexical_resource": 7.5,
+          "grammatical_range": 8
+        },
+        "referenceNotes": "Clear stance (~280 words), well-supported paragraphs, precise vocabulary and natural complex sentences."
+      },
+      {
+        "id": "W20",
+        "topic": "Urbanization & Housing",
+        "subType": "Task 2",
+        "referenceBand": 6.5,
+        "runs": [
+          7,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.33,
+        "roundedAI": 7.5,
+        "signedError": 0.83,
+        "absError": 0.83,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 36038,
+        "lastCriteria": {
+          "task_achievement": 7.5,
+          "coherence_cohesion": 7.5,
+          "lexical_resource": 7,
+          "grammatical_range": 7.5
+        },
+        "referenceNotes": "Directly answers both parts (~285 words), logical cohesion, effective academic phrasing and accurate complex grammar."
+      },
+      {
+        "id": "W21",
+        "topic": "University Student Enrollment Table",
+        "subType": "Task 1",
+        "referenceBand": 6.5,
+        "runs": [
+          7,
+          7.5,
+          8
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0.408,
+        "range": 1,
+        "avgLatencyMs": 47997,
+        "lastCriteria": {
+          "task_achievement": 8,
+          "coherence_cohesion": 8,
+          "lexical_resource": 7.5,
+          "grammatical_range": 7.5
+        },
+        "referenceNotes": "Accurate synthesis of two dimensions (~180 words), sharp overview, strong comparative structures."
+      },
+      {
+        "id": "W22",
+        "topic": "Space Exploration Funding",
+        "subType": "Task 2",
+        "referenceBand": 7,
+        "runs": [
+          7,
+          7.5,
+          8
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0.408,
+        "range": 1,
+        "avgLatencyMs": 50007,
+        "lastCriteria": {
+          "task_achievement": 8,
+          "coherence_cohesion": 8,
+          "lexical_resource": 7.5,
+          "grammatical_range": 8
+        },
+        "referenceNotes": "Cohesive, persuasive (~305 words), sophisticated vocabulary, varied complex structures with high grammatical accuracy."
+      },
+      {
+        "id": "W23",
+        "topic": "News Media & Negativity",
+        "subType": "Task 2",
+        "referenceBand": 7,
+        "runs": [
+          7,
+          7,
+          7
+        ],
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 65171,
+        "lastCriteria": {
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
+          "grammatical_range": 7
+        },
+        "referenceNotes": "Insightful analysis (~300 words), strong lexical precision and natural idiomatic academic style, seamless paragraph transitions."
+      },
+      {
+        "id": "W24",
+        "topic": "Prison vs Rehabilitation",
+        "subType": "Task 2",
+        "referenceBand": 7,
+        "runs": [
+          7.5,
+          7,
+          7.5
+        ],
+        "meanAI": 7.33,
+        "roundedAI": 7.5,
+        "signedError": 0.33,
+        "absError": 0.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 30461,
+        "lastCriteria": {
+          "task_achievement": 7.5,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
+          "grammatical_range": 7.5
+        },
+        "referenceNotes": "Well-balanced discussion (~305 words), nuanced thesis, high lexical and grammatical control."
+      },
+      {
+        "id": "W25",
+        "topic": "Town Centre Map Redevelopment",
+        "subType": "Task 1",
+        "referenceBand": 7,
+        "runs": [
+          7.5,
+          7,
+          8
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0.408,
+        "range": 1,
+        "avgLatencyMs": 50582,
+        "lastCriteria": {
+          "task_achievement": 8,
+          "coherence_cohesion": 8,
+          "lexical_resource": 7.5,
+          "grammatical_range": 7.5
+        },
+        "referenceNotes": "Clear spatial organization (~190 words), precise passive/location language, comprehensive overview."
+      },
+      {
+        "id": "W26",
+        "topic": "Work-Life Balance & Career",
+        "subType": "Task 2",
+        "referenceBand": 7.5,
+        "runs": [
+          7.5,
+          7.5,
+          7
+        ],
+        "meanAI": 7.33,
+        "roundedAI": 7.5,
+        "signedError": -0.17,
+        "absError": 0.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 31849,
+        "lastCriteria": {
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
+          "grammatical_range": 7.5
+        },
+        "referenceNotes": "Highly coherent (~315 words), mature ideas, precise collocations and effortless grammatical variety."
+      },
+      {
+        "id": "W27",
+        "topic": "Globalization & Cultural Identity",
+        "subType": "Task 2",
+        "referenceBand": 7.5,
+        "runs": [
+          7.5,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 38961,
+        "lastCriteria": {
+          "task_achievement": 7.5,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7.5,
+          "grammatical_range": 7.5
+        },
+        "referenceNotes": "Sophisticated argument (~315 words), nuanced concessions, rich and natural academic lexis, near error-free syntax."
+      },
+      {
+        "id": "W28",
+        "topic": "Household Expenditure Mixed Charts",
+        "subType": "Task 1",
+        "referenceBand": 7.5,
+        "runs": [
+          7,
+          8,
+          8
+        ],
+        "meanAI": 7.67,
+        "roundedAI": 7.5,
+        "signedError": 0.17,
+        "absError": 0.17,
+        "stdDev": 0.471,
+        "range": 1,
+        "avgLatencyMs": 56060,
+        "lastCriteria": {
+          "task_achievement": 8,
+          "coherence_cohesion": 8,
+          "lexical_resource": 7.5,
+          "grammatical_range": 7.5
+        },
+        "referenceNotes": "Sophisticated synthesis linking income growth to budget shares (~195 words), natural cohesion, error-free grammar."
+      },
+      {
+        "id": "W29",
+        "topic": "Scientific Research: Public vs Private Funding",
+        "subType": "Task 2",
+        "referenceBand": 8,
+        "runs": [
+          7.5,
+          7.5,
+          8
+        ],
+        "meanAI": 7.67,
+        "roundedAI": 7.5,
+        "signedError": -0.33,
+        "absError": 0.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 50937,
+        "lastCriteria": {
+          "task_achievement": 8,
+          "coherence_cohesion": 8,
+          "lexical_resource": 8,
+          "grammatical_range": 8
+        },
+        "referenceNotes": "Band 8 exemplar (~330 words): razor-sharp thesis, sophisticated argumentation, effortless cohesion, wide range of natural academic collocations and complex structures with zero intrusive errors."
+      },
+      {
+        "id": "W30",
+        "topic": "Meritocracy & Educational Inequality",
+        "subType": "Task 2",
+        "referenceBand": 8,
+        "runs": [
+          7,
+          8,
+          8
+        ],
+        "meanAI": 7.67,
+        "roundedAI": 7.5,
+        "signedError": -0.33,
+        "absError": 0.33,
+        "stdDev": 0.471,
+        "range": 1,
+        "avgLatencyMs": 69559,
+        "lastCriteria": {
+          "task_achievement": 8,
+          "coherence_cohesion": 8,
+          "lexical_resource": 8,
+          "grammatical_range": 8
+        },
+        "referenceNotes": "Band 8 exemplar (~330 words): nuanced sociological perspective, natural flow, precise vocabulary, full grammatical flexibility."
+      },
+      {
+        "id": "W07",
+        "topic": "Coffee & Tea Consumption",
+        "subType": "Task 1",
+        "referenceBand": 5,
+        "runs": [
+          7,
+          6.5,
+          6.5
+        ],
+        "meanAI": 6.67,
+        "roundedAI": 6.5,
+        "signedError": 1.67,
+        "absError": 1.67,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 14891,
+        "lastCriteria": {
+          "task_achievement": 6.5,
+          "coherence_cohesion": 6.5,
+          "lexical_resource": 6,
+          "grammatical_range": 6.5
+        },
+        "referenceNotes": "Meets word count (~152 words), basic comparisons, somewhat repetitive phrasing and limited lexical variety."
+      }
+    ]
+  },
+  "speaking": {
+    "skill": "speaking",
+    "sampleCount": 20,
+    "runsPerSample": 3,
+    "totalEvaluations": 60,
+    "modelConfig": {
+      "primary": "gemini (gemini-3.5-flash-lite)",
+      "fallback": "groq (openai/gpt-oss-120b)"
+    },
+    "accuracyBySampleMean": {
+      "mae": 0.933,
+      "rmse": 1.019,
+      "meanBias": 0.933,
+      "within05Rate": 25,
+      "within05Count": 5,
+      "within10Rate": 65,
+      "within10Count": 13,
+      "exactRoundedRate": 5,
+      "pearsonR": 0.903,
+      "spearmanRho": 0.919
+    },
+    "accuracyAcrossAllRuns": {
+      "mae": 0.933,
+      "within05Rate": 33.33,
+      "within10Rate": 73.33,
+      "pearsonR": 0.887
+    },
+    "stability3Runs": {
+      "meanStdDev": 0.103,
+      "maxRange": 1,
+      "exactAll3Count": 12,
+      "exactAll3Rate": 60,
+      "rangeWithin05Count": 19,
+      "rangeWithin05Rate": 95
+    },
+    "latencyMs": {
+      "count": 60,
+      "min": 14053,
+      "mean": 41565,
+      "p50": 30050,
+      "p95": 78358,
+      "max": 89589
+    },
+    "errorCases": [
+      {
+        "id": "S06",
+        "topic": "Coffee & Tea",
+        "subType": "Part 1",
+        "referenceBand": 5.5,
+        "runs": [
+          7,
+          7,
+          7
+        ],
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 1.5,
+        "absError": 1.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 38882,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7,
+          "grammar": 7,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Natural short answers with reasonable extension, clear meaning, moderate vocabulary, occasional grammar slips."
+      },
+      {
+        "id": "S09",
+        "topic": "Reading Habits",
+        "subType": "Part 1",
+        "referenceBand": 6,
+        "runs": [
+          7.5,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 1.5,
+        "absError": 1.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 56675,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Fluent, well-extended Part 1 answers, good everyday + topic vocabulary, mostly accurate complex sentences."
+      },
+      {
+        "id": "S11",
+        "topic": "Urban Living & Environment",
+        "subType": "Part 3",
+        "referenceBand": 6,
+        "runs": [
+          7.5,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 1.5,
+        "absError": 1.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 44294,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7.5,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Good analytical responses with examples, solid B2 vocabulary, generally accurate complex grammar."
+      },
+      {
+        "id": "S01",
+        "topic": "Hometown & Daily Routine",
+        "subType": "Part 1",
+        "referenceBand": 4.5,
+        "runs": [
+          6,
+          6,
+          5.5
+        ],
+        "meanAI": 5.83,
+        "roundedAI": 6,
+        "signedError": 1.33,
+        "absError": 1.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 29187,
+        "lastCriteria": {
+          "fluency": 5.5,
+          "vocabulary": 5,
+          "grammar": 5,
+          "pronunciation": 5.5
+        },
+        "referenceNotes": "Very brief answers, frequent grammar/tense mistakes, basic vocabulary, noticeable hesitation/repetition."
+      },
+      {
+        "id": "S12",
+        "topic": "Work & Study",
+        "subType": "Part 1",
+        "referenceBand": 6,
+        "runs": [
+          7.5,
+          7,
+          7.5
+        ],
+        "meanAI": 7.33,
+        "roundedAI": 7.5,
+        "signedError": 1.33,
+        "absError": 1.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 40231,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Clear, fluent, natural Part 1 answers with good lexical variety and accurate tense control."
+      },
+      {
+        "id": "S10",
+        "topic": "A Person Who Inspired You",
+        "subType": "Part 2",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          7,
+          7.5
+        ],
+        "meanAI": 7.17,
+        "roundedAI": 7,
+        "signedError": 1.17,
+        "absError": 1.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 25470,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Well-paced ~180 words, clear structure, good linking and descriptive lexis, minor occasional slips."
+      },
+      {
+        "id": "S17",
+        "topic": "Work & Automation",
+        "subType": "Part 3",
+        "referenceBand": 7,
+        "runs": [
+          8.5,
+          8,
+          8
+        ],
+        "meanAI": 8.17,
+        "roundedAI": 8,
+        "signedError": 1.17,
+        "absError": 1.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 68037,
+        "lastCriteria": {
+          "fluency": 8,
+          "vocabulary": 8,
+          "grammar": 8,
+          "pronunciation": 7.5
+        },
+        "referenceNotes": "Sophisticated, well-structured discussion with nuanced perspectives, natural C1 vocabulary and accurate complex syntax."
+      },
+      {
+        "id": "S03",
+        "topic": "Music",
+        "subType": "Part 1",
+        "referenceBand": 5,
+        "runs": [
+          6,
+          6,
+          6
+        ],
+        "meanAI": 6,
+        "roundedAI": 6,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 41996,
+        "lastCriteria": {
+          "fluency": 6,
+          "vocabulary": 5.5,
+          "grammar": 5.5,
+          "pronunciation": 6
+        },
+        "referenceNotes": "Adequate basic answers, clear meaning, but simple sentences, repetition of 'listen', 'good', and minor grammar mistakes."
+      },
+      {
+        "id": "S04",
+        "topic": "A Memorable Trip",
+        "subType": "Part 2",
+        "referenceBand": 5,
+        "runs": [
+          6,
+          6,
+          6
+        ],
+        "meanAI": 6,
+        "roundedAI": 6,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 32826,
+        "lastCriteria": {
+          "fluency": 6,
+          "vocabulary": 5.5,
+          "grammar": 5.5,
+          "pronunciation": 6
+        },
+        "referenceNotes": "Around 130 words, covers cue card points simply, noticeable tense slips (past/present mixing) and basic vocabulary."
+      },
+      {
+        "id": "S07",
+        "topic": "A Useful Skill You Learned",
+        "subType": "Part 2",
+        "referenceBand": 5.5,
+        "runs": [
+          6.5,
+          6.5,
+          6.5
+        ],
+        "meanAI": 6.5,
+        "roundedAI": 6.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 27228,
+        "lastCriteria": {
+          "fluency": 7,
+          "vocabulary": 6.5,
+          "grammar": 6.5,
+          "pronunciation": 6.5
+        },
+        "referenceNotes": "Good length (~160 words), clear narrative sequence, some attempts at complex clauses with minor errors, everyday vocabulary."
+      },
+      {
+        "id": "S08",
+        "topic": "Online Shopping",
+        "subType": "Part 3",
+        "referenceBand": 5.5,
+        "runs": [
+          6.5,
+          6.5,
+          6.5
+        ],
+        "meanAI": 6.5,
+        "roundedAI": 6.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 31750,
+        "lastCriteria": {
+          "fluency": 6.5,
+          "vocabulary": 6.5,
+          "grammar": 6.5,
+          "pronunciation": 6.5
+        },
+        "referenceNotes": "Relevant and understandable answers, some development with examples, intermediate vocabulary and grammar."
+      },
+      {
+        "id": "S14",
+        "topic": "Education & Exams",
+        "subType": "Part 3",
+        "referenceBand": 6.5,
+        "runs": [
+          7.5,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 44736,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7.5,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Thoughtful, nuanced answers with clear signposting, strong academic vocabulary, accurate grammar."
+      },
+      {
+        "id": "S15",
+        "topic": "Weather & Seasons",
+        "subType": "Part 1",
+        "referenceBand": 6.5,
+        "runs": [
+          7.5,
+          7,
+          8
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0.408,
+        "range": 1,
+        "avgLatencyMs": 70595,
+        "lastCriteria": {
+          "fluency": 8,
+          "vocabulary": 8,
+          "grammar": 8,
+          "pronunciation": 7.5
+        },
+        "referenceNotes": "Natural, expressive, well-paced answers with accurate idioms and complex clauses."
+      },
+      {
+        "id": "S05",
+        "topic": "Sports and Health",
+        "subType": "Part 3",
+        "referenceBand": 5,
+        "runs": [
+          6,
+          5.5,
+          5.5
+        ],
+        "meanAI": 5.67,
+        "roundedAI": 5.5,
+        "signedError": 0.67,
+        "absError": 0.67,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 62676,
+        "lastCriteria": {
+          "fluency": 5.5,
+          "vocabulary": 5,
+          "grammar": 5,
+          "pronunciation": 5.5
+        },
+        "referenceNotes": "Basic ideas on abstract questions, short explanations, simple grammar with occasional errors."
+      },
+      {
+        "id": "S16",
+        "topic": "A Difficult Decision You Made",
+        "subType": "Part 2",
+        "referenceBand": 7,
+        "runs": [
+          8,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.67,
+        "roundedAI": 7.5,
+        "signedError": 0.67,
+        "absError": 0.67,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 45106,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7.5,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Richly developed (~210 words), effortless discourse markers, precise collocations, wide grammatical range."
+      }
+    ],
+    "perItem": [
+      {
+        "id": "S01",
+        "topic": "Hometown & Daily Routine",
+        "subType": "Part 1",
+        "referenceBand": 4.5,
+        "runs": [
+          6,
+          6,
+          5.5
+        ],
+        "meanAI": 5.83,
+        "roundedAI": 6,
+        "signedError": 1.33,
+        "absError": 1.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 29187,
+        "lastCriteria": {
+          "fluency": 5.5,
+          "vocabulary": 5,
+          "grammar": 5,
+          "pronunciation": 5.5
+        },
+        "referenceNotes": "Very brief answers, frequent grammar/tense mistakes, basic vocabulary, noticeable hesitation/repetition."
+      },
+      {
+        "id": "S02",
+        "topic": "A Book You Enjoyed",
+        "subType": "Part 2",
+        "referenceBand": 4.5,
+        "runs": [
+          5,
+          5,
+          5
+        ],
+        "meanAI": 5,
+        "roundedAI": 5,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 43859,
+        "lastCriteria": {
+          "fluency": 5,
+          "vocabulary": 5,
+          "grammar": 5,
+          "pronunciation": 5
+        },
+        "referenceNotes": "Under 100 words (~82 words), simple repetitive structures, frequent verb tense and article errors, limited development."
+      },
+      {
+        "id": "S03",
+        "topic": "Music",
+        "subType": "Part 1",
+        "referenceBand": 5,
+        "runs": [
+          6,
+          6,
+          6
+        ],
+        "meanAI": 6,
+        "roundedAI": 6,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 41996,
+        "lastCriteria": {
+          "fluency": 6,
+          "vocabulary": 5.5,
+          "grammar": 5.5,
+          "pronunciation": 6
+        },
+        "referenceNotes": "Adequate basic answers, clear meaning, but simple sentences, repetition of 'listen', 'good', and minor grammar mistakes."
+      },
+      {
+        "id": "S04",
+        "topic": "A Memorable Trip",
+        "subType": "Part 2",
+        "referenceBand": 5,
+        "runs": [
+          6,
+          6,
+          6
+        ],
+        "meanAI": 6,
+        "roundedAI": 6,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 32826,
+        "lastCriteria": {
+          "fluency": 6,
+          "vocabulary": 5.5,
+          "grammar": 5.5,
+          "pronunciation": 6
+        },
+        "referenceNotes": "Around 130 words, covers cue card points simply, noticeable tense slips (past/present mixing) and basic vocabulary."
+      },
+      {
+        "id": "S05",
+        "topic": "Sports and Health",
+        "subType": "Part 3",
+        "referenceBand": 5,
+        "runs": [
+          6,
+          5.5,
+          5.5
+        ],
+        "meanAI": 5.67,
+        "roundedAI": 5.5,
+        "signedError": 0.67,
+        "absError": 0.67,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 62676,
+        "lastCriteria": {
+          "fluency": 5.5,
+          "vocabulary": 5,
+          "grammar": 5,
+          "pronunciation": 5.5
+        },
+        "referenceNotes": "Basic ideas on abstract questions, short explanations, simple grammar with occasional errors."
+      },
+      {
+        "id": "S06",
+        "topic": "Coffee & Tea",
+        "subType": "Part 1",
+        "referenceBand": 5.5,
+        "runs": [
+          7,
+          7,
+          7
+        ],
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 1.5,
+        "absError": 1.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 38882,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7,
+          "grammar": 7,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Natural short answers with reasonable extension, clear meaning, moderate vocabulary, occasional grammar slips."
+      },
+      {
+        "id": "S07",
+        "topic": "A Useful Skill You Learned",
+        "subType": "Part 2",
+        "referenceBand": 5.5,
+        "runs": [
+          6.5,
+          6.5,
+          6.5
+        ],
+        "meanAI": 6.5,
+        "roundedAI": 6.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 27228,
+        "lastCriteria": {
+          "fluency": 7,
+          "vocabulary": 6.5,
+          "grammar": 6.5,
+          "pronunciation": 6.5
+        },
+        "referenceNotes": "Good length (~160 words), clear narrative sequence, some attempts at complex clauses with minor errors, everyday vocabulary."
+      },
+      {
+        "id": "S08",
+        "topic": "Online Shopping",
+        "subType": "Part 3",
+        "referenceBand": 5.5,
+        "runs": [
+          6.5,
+          6.5,
+          6.5
+        ],
+        "meanAI": 6.5,
+        "roundedAI": 6.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 31750,
+        "lastCriteria": {
+          "fluency": 6.5,
+          "vocabulary": 6.5,
+          "grammar": 6.5,
+          "pronunciation": 6.5
+        },
+        "referenceNotes": "Relevant and understandable answers, some development with examples, intermediate vocabulary and grammar."
+      },
+      {
+        "id": "S09",
+        "topic": "Reading Habits",
+        "subType": "Part 1",
+        "referenceBand": 6,
+        "runs": [
+          7.5,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 1.5,
+        "absError": 1.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 56675,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Fluent, well-extended Part 1 answers, good everyday + topic vocabulary, mostly accurate complex sentences."
+      },
+      {
+        "id": "S10",
+        "topic": "A Person Who Inspired You",
+        "subType": "Part 2",
+        "referenceBand": 6,
+        "runs": [
+          7,
+          7,
+          7.5
+        ],
+        "meanAI": 7.17,
+        "roundedAI": 7,
+        "signedError": 1.17,
+        "absError": 1.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 25470,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Well-paced ~180 words, clear structure, good linking and descriptive lexis, minor occasional slips."
+      },
+      {
+        "id": "S11",
+        "topic": "Urban Living & Environment",
+        "subType": "Part 3",
+        "referenceBand": 6,
+        "runs": [
+          7.5,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 1.5,
+        "absError": 1.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 44294,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7.5,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Good analytical responses with examples, solid B2 vocabulary, generally accurate complex grammar."
+      },
+      {
+        "id": "S12",
+        "topic": "Work & Study",
+        "subType": "Part 1",
+        "referenceBand": 6,
+        "runs": [
+          7.5,
+          7,
+          7.5
+        ],
+        "meanAI": 7.33,
+        "roundedAI": 7.5,
+        "signedError": 1.33,
+        "absError": 1.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 40231,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Clear, fluent, natural Part 1 answers with good lexical variety and accurate tense control."
+      },
+      {
+        "id": "S13",
+        "topic": "A Piece of Technology You Find Useful",
+        "subType": "Part 2",
+        "referenceBand": 6.5,
+        "runs": [
+          7,
+          7,
+          7
+        ],
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 33358,
+        "lastCriteria": {
+          "fluency": 7,
+          "vocabulary": 7,
+          "grammar": 7,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Well-developed (~195 words), natural cohesion, good idiomatic expressions and varied sentence structures."
+      },
+      {
+        "id": "S14",
+        "topic": "Education & Exams",
+        "subType": "Part 3",
+        "referenceBand": 6.5,
+        "runs": [
+          7.5,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 44736,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7.5,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Thoughtful, nuanced answers with clear signposting, strong academic vocabulary, accurate grammar."
+      },
+      {
+        "id": "S15",
+        "topic": "Weather & Seasons",
+        "subType": "Part 1",
+        "referenceBand": 6.5,
+        "runs": [
+          7.5,
+          7,
+          8
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0.408,
+        "range": 1,
+        "avgLatencyMs": 70595,
+        "lastCriteria": {
+          "fluency": 8,
+          "vocabulary": 8,
+          "grammar": 8,
+          "pronunciation": 7.5
+        },
+        "referenceNotes": "Natural, expressive, well-paced answers with accurate idioms and complex clauses."
+      },
+      {
+        "id": "S16",
+        "topic": "A Difficult Decision You Made",
+        "subType": "Part 2",
+        "referenceBand": 7,
+        "runs": [
+          8,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.67,
+        "roundedAI": 7.5,
+        "signedError": 0.67,
+        "absError": 0.67,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 45106,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7.5,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Richly developed (~210 words), effortless discourse markers, precise collocations, wide grammatical range."
+      },
+      {
+        "id": "S17",
+        "topic": "Work & Automation",
+        "subType": "Part 3",
+        "referenceBand": 7,
+        "runs": [
+          8.5,
+          8,
+          8
+        ],
+        "meanAI": 8.17,
+        "roundedAI": 8,
+        "signedError": 1.17,
+        "absError": 1.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 68037,
+        "lastCriteria": {
+          "fluency": 8,
+          "vocabulary": 8,
+          "grammar": 8,
+          "pronunciation": 7.5
+        },
+        "referenceNotes": "Sophisticated, well-structured discussion with nuanced perspectives, natural C1 vocabulary and accurate complex syntax."
+      },
+      {
+        "id": "S18",
+        "topic": "Public Transport & Cycling",
+        "subType": "Part 1",
+        "referenceBand": 7,
+        "runs": [
+          7.5,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 21769,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7.5,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Fluent, idiomatic, concise yet nuanced Part 1 responses with natural lexical flexibility."
+      },
+      {
+        "id": "S19",
+        "topic": "A Cultural Event You Attended",
+        "subType": "Part 2",
+        "referenceBand": 7.5,
+        "runs": [
+          7.5,
+          7.5,
+          7.5
+        ],
+        "meanAI": 7.5,
+        "roundedAI": 7.5,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 46191,
+        "lastCriteria": {
+          "fluency": 7.5,
+          "vocabulary": 7.5,
+          "grammar": 7.5,
+          "pronunciation": 7
+        },
+        "referenceNotes": "Band 7.5 exemplar (~220 words): vivid descriptive detail, effortless coherence, idiomatic yet natural phrasing, high grammatical accuracy."
+      },
+      {
+        "id": "S20",
+        "topic": "Media, Truth & Society",
+        "subType": "Part 3",
+        "referenceBand": 8,
+        "runs": [
+          8.5,
+          8,
+          8.5
+        ],
+        "meanAI": 8.33,
+        "roundedAI": 8.5,
+        "signedError": 0.33,
+        "absError": 0.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 26430,
+        "lastCriteria": {
+          "fluency": 8,
+          "vocabulary": 8.5,
+          "grammar": 8.5,
+          "pronunciation": 8
+        },
+        "referenceNotes": "Band 8 exemplar: incisive, well-argued, natural academic spoken register, rich collocations and effortless complex structures."
+      }
+    ]
+  }
+}
