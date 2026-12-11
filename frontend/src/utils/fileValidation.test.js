@@ -58,10 +58,11 @@ describe('validateAudioFile', () => {
     expect(validateAudioFile(fakeFile('audio/mpeg', 10 * 1024 * 1024))).toEqual({ ok: true, error: null })
   })
 
-  it('accepts wav / ogg / mp4 / aac / x-m4a', () => {
-    for (const t of ['audio/wav', 'audio/ogg', 'audio/mp4', 'audio/aac', 'audio/x-m4a']) {
+  it('accepts wav / ogg / mp4 / aac / x-m4a / mp3 / m4a and .m4a reported as video/mp4 on Windows', () => {
+    for (const t of ['audio/wav', 'audio/x-wav', 'audio/ogg', 'audio/mp4', 'audio/aac', 'audio/x-m4a', 'audio/m4a', 'audio/mp3']) {
       expect(validateAudioFile(fakeFile(t, 100)).ok).toBe(true)
     }
+    expect(validateAudioFile({ name: 'section1.m4a', type: 'video/mp4', size: 1024 * 1024 }).ok).toBe(true)
   })
 
   it('accepts a file exactly at the 50MB boundary', () => {

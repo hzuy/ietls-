@@ -37,6 +37,64 @@ function initCloudinary() {
 }
 
 /**
+ * Resolves Cloudinary credentials from either individual env vars or CLOUDINARY_URL.
+ */
+function resolveCloudinaryCredentials() {
+  if (
+    process.env.CLOUDINARY_CLOUD_NAME &&
+    process.env.CLOUDINARY_API_KEY &&
+    process.env.CLOUDINARY_API_SECRET
+  ) {
+    return {
+      cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+      apiKey: process.env.CLOUDINARY_API_KEY,
+      apiSecret: process.env.CLOUDINARY_API_SECRET,
+    }
+  }
+  if (process.env.CLOUDINARY_URL) {
+    try {
+      const parsed = new URL(process.env.CLOUDINARY_URL)
+      if (parsed.hostname && parsed.username && parsed.password) {
+        return {
+          cloudName: parsed.hostname,
+          apiKey: decodeURIComponent(parsed.username),
+          apiSecret: decodeURIComponent(parsed.password),
+        }
+      }
+    } catch {
+      return null
+    }
+  }
+  return null
+}
+
+/**
+ * Generates a short-lived signed upload payload so the browser can upload large
+ * audio/media files directly to Cloudinary without hitting Vercel's 4.5MB body limit.
+ * Never returns apiSecret.
+ */
+function getCloudinaryUploadSignature({ folder = 'audio', resourceType = 'video' } = {}) {
+  const creds = resolveCloudinaryCredentials()
+  if (!creds) return null
+
+  const timestamp = Math.round(Date.now() / 1000)
+  const fullFolder = `ielts-app/${folder}`
+  const signature = cloudinary.utils.api_sign_request(
+    { folder: fullFolder, timestamp },
+    creds.apiSecret
+  )
+
+  return {
+    cloudName: creds.cloudName,
+    apiKey: creds.apiKey,
+    timestamp,
+    signature,
+    folder: fullFolder,
+    uploadUrl: `https://api.cloudinary.com/v1_1/${creds.cloudName}/${resourceType}/upload`,
+  }
+}
+
+/**
  * Uploads a local file to Cloudinary.
  * Deletes the local file on successful upload.
  */
@@ -179,7 +237,14 @@ async function resolveAudioForTranscription(audioUrl) {
       try {
         req = transport.get(url, {
           agent: false,
-          lookup: (_host, _options, callback) => callback(null, pinned.address, net.isIP(pinned.address)),
+          lookup: (_host, options, callback) => {
+            const family = net.isIP(pinned.address)
+            if (options && options.all) {
+              callback(null, [{ address: pinned.address, family }])
+              return
+            }
+            callback(null, pinned.address, family)
+          },
           timeout: DOWNLOAD_TIMEOUT_MS,
         }, async response => {
           if (response.statusCode < 200 || response.statusCode >= 300) {
@@ -207,6 +272,7 @@ async function resolveAudioForTranscription(audioUrl) {
 module.exports = {
   isCloudConfigured,
   initCloudinary,
+  getCloudinaryUploadSignature,
   uploadToCloudinary,
   uploadImage,
   uploadAudio,

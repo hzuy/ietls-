@@ -13,7 +13,7 @@ const prisma = require('../lib/prisma')
 const { invalidate } = require('../lib/swrCache')
 const { getQuestionCount, getPracticeListCached } = require('../lib/publicContent')
 const { createPracticeSchema, updatePracticeSchema, practiceAttemptSchema } = require('../validators/contentValidator')
-const { uploadAudio, uploadOptimizedCover } = require('../services/storageService')
+const { getCloudinaryUploadSignature, uploadAudio, uploadOptimizedCover } = require('../services/storageService')
 const {
   isExplanationVisibleToLearner,
   filterLearnerExplanation,
@@ -525,6 +525,20 @@ router.post('/admin/:skill/upload-thumbnail', authMiddleware, teacherStrict, thu
     })
     res.json({ url })
   } catch (err) { sendServerError(res, err, 'Lỗi upload') }
+})
+
+router.post('/admin/listening/upload-audio/signature', authMiddleware, teacherStrict, async (req, res) => {
+  try {
+    const sig = getCloudinaryUploadSignature({ folder: 'audio', resourceType: 'video' })
+    if (!sig) return res.json({ direct: false })
+    await logAuditEvent(req, {
+      action: AUDIT_ACTIONS.PRACTICE_UPDATE,
+      entityType: 'PracticeExam',
+      entityId: null,
+      metadata: { resource: 'audio', direct: true }
+    })
+    res.json({ direct: true, ...sig })
+  } catch (err) { sendServerError(res, err, 'Lỗi tạo chữ ký upload audio') }
 })
 
 router.post('/admin/listening/upload-audio', authMiddleware, teacherStrict, audioUpload.single('audio'), async (req, res) => {

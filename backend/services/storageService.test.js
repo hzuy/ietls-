@@ -10,6 +10,7 @@ const cloudinary = require('cloudinary').v2
 const {
   isCloudConfigured,
   initCloudinary,
+  getCloudinaryUploadSignature,
   uploadToCloudinary,
   uploadImage,
   uploadAudio,
@@ -67,6 +68,31 @@ describe('Storage Service', () => {
         api_secret: 'secret',
         secure: true,
       })
+    })
+
+    it('getCloudinaryUploadSignature returns signed payload without apiSecret from CLOUDINARY_URL or individual vars', () => {
+      expect(getCloudinaryUploadSignature({ folder: 'audio', resourceType: 'video' })).toBeNull()
+
+      process.env.CLOUDINARY_URL = 'cloudinary://mykey:mysecret@mycloud'
+      const fromUrl = getCloudinaryUploadSignature({ folder: 'audio', resourceType: 'video' })
+      expect(fromUrl).toMatchObject({
+        cloudName: 'mycloud',
+        apiKey: 'mykey',
+        folder: 'ielts-app/audio',
+        uploadUrl: 'https://api.cloudinary.com/v1_1/mycloud/video/upload',
+      })
+      expect(typeof fromUrl.signature).toBe('string')
+      expect(fromUrl.signature.length).toBeGreaterThan(10)
+      expect(fromUrl.apiSecret).toBeUndefined()
+
+      delete process.env.CLOUDINARY_URL
+      process.env.CLOUDINARY_CLOUD_NAME = 'cloud2'
+      process.env.CLOUDINARY_API_KEY = 'key2'
+      process.env.CLOUDINARY_API_SECRET = 'sec2'
+      const fromVars = getCloudinaryUploadSignature({ folder: 'audio', resourceType: 'video' })
+      expect(fromVars.cloudName).toBe('cloud2')
+      expect(fromVars.apiKey).toBe('key2')
+      expect(fromVars.apiSecret).toBeUndefined()
     })
   })
 
@@ -190,6 +216,12 @@ describe('Storage Service', () => {
         response.headers = { 'content-length': '4096' }
         queueMicrotask(() => onResponse(response))
         expect(options.lookup).toBeTypeOf('function')
+        const singleCb = vi.fn()
+        options.lookup('res.cloudinary.com', {}, singleCb)
+        expect(singleCb).toHaveBeenCalledWith(null, '1.1.1.1', 4)
+        const allCb = vi.fn()
+        options.lookup('res.cloudinary.com', { all: true }, allCb)
+        expect(allCb).toHaveBeenCalledWith(null, [{ address: '1.1.1.1', family: 4 }])
         expect(url.hostname).toBe('res.cloudinary.com')
         return req
       })

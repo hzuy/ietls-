@@ -12,6 +12,7 @@ import { showAlert } from '../../utils/alertUtils'
 import { validateExamListening, formatValidationAlert } from '../../utils/questionValidation'
 import { notifyTrashChanged } from '../../services/adminService'
 import { validateAudioFile } from '../../utils/fileValidation'
+import { uploadAudioFileDirect } from '../../utils/audioUpload'
 import {
   GROUP_TYPES, GROUP_INSTRUCTIONS,
   emptyListeningForm, emptyGroupOf,
@@ -1085,12 +1086,14 @@ function ListeningTab({ exams, onRefresh, examSeries = [], paginationData, fetch
     }
     setUploading(u => ({ ...u, [si]: true }))
     try {
-      const formData = new FormData()
-      formData.append('audio', file)
-      const res = await api.post('/admin/upload-audio', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
-      updateSection(si, 'audioUrl', res.data.audioUrl)
+      const res = await uploadAudioFileDirect(file, {
+        signatureEndpoint: '/admin/upload-audio/signature',
+        fallbackUpload: (formData) =>
+          api.post('/admin/upload-audio', formData, { headers: { 'Content-Type': 'multipart/form-data' } }).then(r => r.data),
+      })
+      updateSection(si, 'audioUrl', res.audioUrl)
     } catch (err) {
-      const errMsg = err?.response?.data?.message || 'Lỗi upload audio — kiểm tra định dạng (mp3/wav/ogg/m4a/aac) và dung lượng (≤ 50MB)'
+      const errMsg = err?.response?.data?.message || err?.message || 'Lỗi upload audio — kiểm tra định dạng (mp3/wav/ogg/m4a/aac) và dung lượng (≤ 50MB)'
       showToast(errMsg)
     }
     finally { setUploading(u => ({ ...u, [si]: false })) }
@@ -1429,7 +1432,11 @@ function ListeningTab({ exams, onRefresh, examSeries = [], paginationData, fetch
                       </button>
                       <input type="file" accept=".mp3,.wav,.ogg,.m4a,.aac" className="hidden"
                         ref={el => fileRefs.current[si] = el}
-                        onChange={e => e.target.files[0] && uploadAudio(si, e.target.files[0])} />
+                        onChange={e => {
+                          const picked = e.target.files?.[0]
+                          e.target.value = ''
+                          if (picked) uploadAudio(si, picked)
+                        }} />
                     </div>
                     {section.audioUrl && (
                       <audio

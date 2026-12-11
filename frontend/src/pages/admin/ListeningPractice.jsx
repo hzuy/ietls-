@@ -10,6 +10,7 @@ import { useUnsavedChanges, NAV_LEAVE_MSG } from '../../hooks/useUnsavedChanges'
 import { useDraftPersistence } from '../../hooks/useDraftPersistence'
 import { useCollapsibleGroups } from '../../hooks/useCollapsibleGroups'
 import { validateAudioFile } from '../../utils/fileValidation'
+import { uploadAudioFileDirect } from '../../utils/audioUpload'
 import { ConfirmDeleteModal, DraftBanner, DraftSavedHint, AdminListHeader, ThumbnailPicker } from '../../components/admin/contentPageUI'
 import { Volume2, Eye, BookOpen, Upload, Loader2, RotateCcw } from 'lucide-react'
 import api from '../../utils/axios'
@@ -324,9 +325,10 @@ export default function ListeningPractice() {
     }))
     setUploadingAudio(true)
     try {
-      const fd = new FormData()
-      fd.append('audio', file)
-      const res = await uploadListeningAudioFile(fd)
+      const res = await uploadAudioFileDirect(file, {
+        signatureEndpoint: '/practice/admin/listening/upload-audio/signature',
+        fallbackUpload: uploadListeningAudioFile,
+      })
       setForm(prev => ({
         ...prev,
         audioUrl: res.url || res.audioUrl,
@@ -335,7 +337,7 @@ export default function ListeningPractice() {
       }))
       showToast('Đã tải lên audio thành công', 'success')
     } catch (err) {
-      showToast(err.response?.data?.message || 'Lỗi tải audio lên — kiểm tra định dạng và dung lượng (≤ 50MB)', 'error')
+      showToast(err.response?.data?.message || err.message || 'Lỗi tải audio lên — kiểm tra định dạng và dung lượng (≤ 50MB)', 'error')
     } finally {
       setUploadingAudio(false)
       if (e.target) e.target.value = ''
@@ -392,11 +394,13 @@ export default function ListeningPractice() {
 
       let audioUrl = form.audioUrl
       if (form.audioFile) {
-        const fd = new FormData(); fd.append('audio', form.audioFile)
         try {
-          audioUrl = (await uploadListeningAudioFile(fd)).url
+          audioUrl = (await uploadAudioFileDirect(form.audioFile, {
+            signatureEndpoint: '/practice/admin/listening/upload-audio/signature',
+            fallbackUpload: uploadListeningAudioFile,
+          })).url
         } catch (e) {
-          showToast(e.response?.data?.message || 'Tải file audio lên thất bại. Bài chưa được lưu, vui lòng thử lại.', 'error')
+          showToast(e.response?.data?.message || e.message || 'Tải file audio lên thất bại. Bài chưa được lưu, vui lòng thử lại.', 'error')
           return
         }
       }
@@ -524,10 +528,11 @@ export default function ListeningPractice() {
         }
         let audioUrl = form.audioUrl
         if (form.audioFile) {
-          const fd = new FormData()
-          fd.append('audio', form.audioFile)
           try {
-            audioUrl = (await uploadListeningAudioFile(fd)).url
+            audioUrl = (await uploadAudioFileDirect(form.audioFile, {
+              signatureEndpoint: '/practice/admin/listening/upload-audio/signature',
+              fallbackUpload: uploadListeningAudioFile,
+            })).url
           } catch { /* giữ URL cũ nếu lỗi audio */ }
         }
         const body = {

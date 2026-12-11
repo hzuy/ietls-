@@ -15,7 +15,17 @@ export const IMAGE_MAX_BYTES = 5 * MB
 export const AUDIO_MAX_BYTES = 50 * MB
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
-const AUDIO_TYPES = ['audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/mp4', 'audio/aac', 'audio/x-m4a']
+const AUDIO_TYPES = [
+  'audio/mpeg',
+  'audio/mp3',
+  'audio/wav',
+  'audio/x-wav',
+  'audio/ogg',
+  'audio/mp4',
+  'audio/aac',
+  'audio/x-m4a',
+  'audio/m4a',
+]
 
 const sizeMB = (bytes) => (bytes / MB).toFixed(1)
 
@@ -43,7 +53,14 @@ export function validateImageFile(file) {
 }
 
 export function validateAudioFile(file) {
-  return validateFile(file, {
+  // Một số máy Windows gán MIME type `video/mp4` cho file `.m4a` (vì chung container MP4).
+  const isM4aWithMp4Mime =
+    file &&
+    file.type === 'video/mp4' &&
+    typeof file.name === 'string' &&
+    file.name.toLowerCase().endsWith('.m4a')
+
+  return validateFile(isM4aWithMp4Mime ? { ...file, type: 'audio/mp4' } : file, {
     types: AUDIO_TYPES,
     maxBytes: AUDIO_MAX_BYTES,
     typeError: 'File audio phải là MP3, WAV, OGG, M4A hoặc AAC',
