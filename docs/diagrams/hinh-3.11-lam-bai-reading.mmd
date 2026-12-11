@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor HV as Học viên
+    participant FE as Giao diện React
+    participant BE as API Express
+    participant DB as PostgreSQL
+
+    HV->>FE: Chọn bài thi Reading
+    FE->>BE: GET /api/reading/exams/{id}
+    BE->>DB: Truy vấn đoạn văn và 40 câu hỏi (ẩn đáp án đúng)
+    DB-->>BE: Dữ liệu 3 đoạn văn và các nhóm câu hỏi
+    BE-->>FE: Nội dung đề thi kèm thời gian 60 phút
+
+    alt Có bản nháp làm dở trong trình duyệt
+        FE-->>HV: Hiển thị tùy chọn khôi phục bài làm và thời gian còn lại
+    else Bắt đầu lượt thi mới
+        FE-->>HV: Khởi tạo phiếu làm bài trống và đồng hồ 60 phút
+    end
+
+    loop Trong quá trình làm bài
+        HV->>FE: Nhập đáp án, đánh dấu câu hoặc tô sáng đoạn văn
+        FE->>FE: Tự động lưu bản nháp cục bộ
+    end
+
+    alt Học viên bấm nộp bài hoặc hết giờ tự động nộp
+        FE->>BE: POST /api/reading/exams/{id}/submit
+        BE->>BE: Chuẩn hóa và đối chiếu đáp án 40 câu, quy đổi điểm Band
+        BE->>DB: Lưu lượt làm bài và chi tiết từng câu trả lời
+        DB-->>BE: Mã lượt làm bài vừa tạo
+        BE-->>FE: Trả điểm Band, số câu đúng và mã lượt làm bài
+        FE->>FE: Xóa bản nháp cục bộ
+        FE-->>HV: Chuyển đến trang kết quả chi tiết
+    else Học viên hủy và rời phòng thi
+        FE-->>HV: Giữ nguyên bản nháp để tiếp tục sau
+    end

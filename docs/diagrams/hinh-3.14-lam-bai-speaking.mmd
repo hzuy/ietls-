@@ -1,0 +1,56 @@
+sequenceDiagram
+    autonumber
+    actor HV as Học viên
+    participant FE as Giao diện React
+    participant BE as API Express
+    participant ASR as Groq Whisper (Phiên âm)
+    participant DB as PostgreSQL
+    participant GM as Gemini API (Chính)
+    participant GQ as Groq API (Dự phòng)
+
+    HV->>FE: Chọn bài thi Speaking
+    FE->>BE: GET /api/speaking/exams/{id}
+    BE->>DB: Truy vấn câu hỏi và tệp giọng đọc của Part 1, 2, 3
+    BE-->>FE: Dữ liệu đề thi và đường dẫn âm thanh câu hỏi
+    FE-->>HV: Tải trước giọng đọc giám khảo và hiển thị phòng thi
+
+    loop Từng câu hỏi trong mỗi phần
+        HV->>FE: Ghi âm câu trả lời bằng micro
+        FE->>BE: POST /api/speaking/transcribe
+        BE->>ASR: Gửi tệp ghi âm WebM/MP3
+        ASR-->>BE: Trả văn bản phiên âm
+        BE-->>FE: Cập nhật bản phiên âm vào phần thi
+    end
+
+    HV->>FE: Bấm nộp phần thi
+    FE->>BE: POST /api/speaking/exams/{id}/submit
+    BE->>BE: Phân tích số từ có nghĩa và số câu đã trả lời
+
+    alt Bản phiên âm trống hoặc quá ngắn không đủ đánh giá
+        BE->>DB: Lưu kết quả mức không đủ dữ liệu (Band 0)
+        BE-->>FE: Trả trạng thái hoàn tất ngay
+    else Đủ dữ liệu để chấm điểm
+        BE->>DB: Tạo bản ghi bài nói ở trạng thái chờ chấm
+        BE-->>FE: Trả mã bài nói
+        BE->>GM: Gửi prompt chấm Speaking theo Band Descriptors
+        alt Gemini phản hồi JSON hợp lệ
+            GM-->>BE: Điểm 4 tiêu chí, nhận xét và sửa lỗi trực tiếp
+        else Gemini gặp sự cố hoặc quá tải
+            BE->>GQ: Tự động chuyển sang mô hình dự phòng
+            GQ-->>BE: Điểm 4 tiêu chí, nhận xét và sửa lỗi trực tiếp
+        end
+        BE->>BE: Hậu kiểm trần lạc đề, giới hạn phát âm (±0.5) và tính Overall
+        BE->>DB: Lưu kết quả bài nói và nhật ký 4 tiêu chí
+
+        loop Kiểm tra trạng thái cho đến khi hoàn tất
+            FE->>BE: GET /api/speaking/answers/{id}/status
+        end
+        alt Chấm điểm thành công
+            FE->>BE: POST /api/speaking/sample-answers/batch
+            BE-->>FE: Trả trọn bộ câu trả lời gợi ý cho trang kết quả
+            FE-->>HV: Hiển thị điểm 4 tiêu chí, thanh phát lại và câu gợi ý
+        else Chấm điểm thất bại
+            BE-->>FE: Trả trạng thái lỗi
+            FE-->>HV: Hiển thị thông báo và nút chấm lại
+        end
+    end

@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    actor HV as Học viên
+    participant FE as Giao diện React
+    participant BE as API Express
+    participant CDN as Cloudinary
+    participant DB as PostgreSQL
+
+    HV->>FE: Chọn bài thi Listening
+    FE->>BE: GET /api/listening/exams/{id}
+    BE->>DB: Truy vấn 4 phần nghe và 40 câu hỏi (ẩn đáp án đúng)
+    DB-->>BE: Nội dung câu hỏi và đường dẫn âm thanh
+    BE-->>FE: Dữ liệu đề thi kèm danh sách tệp âm thanh
+    FE->>CDN: Tải luồng âm thanh bài nghe
+
+    alt Tải tệp âm thanh thành công
+        CDN-->>FE: Dữ liệu âm thanh MP3/M4A
+        FE-->>HV: Hiển thị trình phát âm thanh và đồng hồ 40 phút
+    else Lỗi mạng hoặc không phát được tệp
+        FE-->>HV: Thông báo lỗi kết nối, giữ nguyên đáp án đã nhập
+    end
+
+    loop Trong quá trình nghe và trả lời
+        HV->>FE: Nhập đáp án vào từng câu hỏi
+        FE->>FE: Tự động lưu bản nháp cục bộ
+    end
+
+    alt Nộp bài thủ công hoặc tự động khi hết giờ
+        FE->>BE: POST /api/listening/exams/{id}/submit
+        BE->>BE: Đối chiếu đáp án linh hoạt (biến thể số, giờ, chính tả) và tính Band
+        BE->>DB: Lưu lượt làm bài và chi tiết 40 câu trả lời
+        BE-->>FE: Trả điểm Band và số câu đúng
+        FE-->>HV: Chuyển đến trang kết quả chi tiết
+    else Học viên rời phòng thi giữa chừng
+        FE-->>HV: Giữ nguyên bản nháp cục bộ
+    end

@@ -213,7 +213,7 @@ async function runSkillEval({ skill, datasetPath, outPath, gradeOnce, runs, dela
         const res = await gradeOnce(item)
         record.runs.push({ run: runIdx, timestamp: new Date().toISOString(), ...res })
         saveJson(outPath, existing)
-        console.log(`[${skill}] ${item.id} (${index + 1}/${dataset.length}) run ${runIdx}/${runs} (ref=${item.referenceBand}) => AI=${res.overall} (${res.latencyMs}ms)`)
+        console.log(`[${skill}] ${item.id} (${index + 1}/${dataset.length}) run ${runIdx}/${runs} (ref=${item.referenceBand}) => AI=${res.overall} [${res.provider || '?'}/${res.model || '?'}] (${res.latencyMs}ms)`)
       } catch (err) {
         console.warn(`[${skill}] ${item.id} run ${runIdx} ERROR: ${err.message} — retrying in 3s...`)
         await sleep(3000)
@@ -375,12 +375,35 @@ function computeSkillSummary(rawData) {
     }
   }
 
-  // Provider breakdown (if logged in raw runs)
-  const providerCounts = {}
+  // Provider breakdown (Gemini vs Groq across individual runs)
+  const providerGroups = {}
   for (const it of items) {
     for (const r of it.runs) {
       const p = r.provider || 'unrecorded'
-      providerCounts[p] = (providerCounts[p] || 0) + 1
+      if (!providerGroups[p]) providerGroups[p] = { refs: [], scores: [], latencies: [] }
+      providerGroups[p].refs.push(it.referenceBand)
+      providerGroups[p].scores.push(Number(r.overall))
+      if (Number.isFinite(r.latencyMs)) providerGroups[p].latencies.push(r.latencyMs)
+    }
+  }
+  const providerCounts = {}
+  const byProvider = {}
+  for (const [p, g] of Object.entries(providerGroups)) {
+    const n = g.scores.length
+    providerCounts[p] = n
+    const abs = g.refs.map((ref, i) => Math.abs(g.scores[i] - ref))
+    const signed = g.refs.map((ref, i) => g.scores[i] - ref)
+    byProvider[p] = {
+      count: n,
+      sharePct: r2((n / allScores.length) * 100),
+      mae: r3(mean(abs)),
+      meanBias: r3(mean(signed)),
+      within05Count: abs.filter(e => e <= 0.5 + 1e-9).length,
+      within05Rate: r2((abs.filter(e => e <= 0.5 + 1e-9).length / n) * 100),
+      within10Rate: r2((abs.filter(e => e <= 1.0 + 1e-9).length / n) * 100),
+      pearsonR: g.refs.length >= 2 ? r3(pearsonR(g.refs, g.scores)) : null,
+      meanLatencyMs: g.latencies.length ? Math.round(mean(g.latencies)) : null,
+      p50LatencyMs: g.latencies.length ? Math.round(percentile(g.latencies, 50)) : null,
     }
   }
 
@@ -391,6 +414,7 @@ function computeSkillSummary(rawData) {
     totalEvaluations: allScores.length,
     modelConfig: rawData.modelConfig,
     providerCounts,
+    byProvider,
     accuracyBySampleMean: {
       mae: r3(mean(absErrorsMean)),
       rmse: r3(Math.sqrt(mean(absErrorsMean.map(e => e * e)))),
@@ -453,6 +477,17 @@ function buildMarkdownReport(summary) {
     lines.push(`- **Độ ổn định 3 lần chấm:** SD trung bình = ${s.stability3Runs.meanStdDev} band | Trùng khít 3/3 lần = ${s.stability3Runs.exactAll3Count}/${s.sampleCount} (${s.stability3Runs.exactAll3Rate}%) | Chênh lệch max−min ≤ 0,5 band = ${s.stability3Runs.rangeWithin05Count}/${s.sampleCount} (${s.stability3Runs.rangeWithin05Rate}%)`)
     lines.push(`- **Thời gian chấm AI thật:** min = ${(s.latencyMs.min / 1000).toFixed(2)}s | TB = ${(s.latencyMs.mean / 1000).toFixed(2)}s | p50 = ${(s.latencyMs.p50 / 1000).toFixed(2)}s | p95 = ${(s.latencyMs.p95 / 1000).toFixed(2)}s | max = ${(s.latencyMs.max / 1000).toFixed(2)}s`)
     lines.push('')
+    if (s.byProvider && Object.keys(s.byProvider).some(k => k !== 'unrecorded')) {
+      lines.push('### Phân tách kết quả theo nhà cung cấp AI (trên từng lượt chấm)')
+      lines.push('| Nhà cung cấp | Số lượt | Tỷ lệ | MAE (band) | Bias | Lệch ≤ 0,5 band | Pearson r | Thời gian TB |')
+      lines.push('|---|---:|---:|---:|---:|---:|---:|---:|')
+      for (const [prov, pm] of Object.entries(s.byProvider)) {
+        const rStr = pm.pearsonR != null ? pm.pearsonR.toFixed(3) : '—'
+        const latStr = pm.meanLatencyMs != null ? `${(pm.meanLatencyMs / 1000).toFixed(2)}s` : '—'
+        lines.push(`| ${prov} | ${pm.count}/${s.totalEvaluations} | ${pm.sharePct}% | ${pm.mae.toFixed(2)} | ${pm.meanBias >= 0 ? '+' : ''}${pm.meanBias.toFixed(2)} | ${pm.within05Count}/${pm.count} (${pm.within05Rate}%) | ${rStr} | ${latStr} |`)
+      }
+      lines.push('')
+    }
     if (s.perCriterion) {
       const labelMap = {
         task_achievement: 'Task Achievement / Response (TA/TR)',

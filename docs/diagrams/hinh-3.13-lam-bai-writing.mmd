@@ -1,0 +1,50 @@
+sequenceDiagram
+    autonumber
+    actor HV as Học viên
+    participant FE as Giao diện React
+    participant BE as API Express
+    participant DB as PostgreSQL
+    participant GM as Gemini API (Chính)
+    participant GQ as Groq API (Dự phòng)
+
+    HV->>FE: Chọn bài thi Writing
+    FE->>BE: GET /api/writing/exams/{id}
+    BE->>DB: Truy vấn đề Task 1 (kèm ảnh biểu đồ) và Task 2
+    BE-->>FE: Nội dung hai bài viết
+    FE-->>HV: Hiển thị đề bài, khung soạn thảo và bộ đếm từ
+
+    HV->>FE: Nộp bài viết
+    FE->>BE: POST /api/writing/exams/{id}/submit
+    BE->>BE: Tiền kiểm độ dài, lặp từ và sao chép đề
+
+    alt Bài viết dưới 20 từ hoặc nội dung vô nghĩa
+        BE->>DB: Lưu kết quả chấm ngay mức Band 1.0
+        BE-->>FE: Trả trạng thái hoàn tất kèm điểm 1.0
+        FE-->>HV: Hiển thị kết quả và lý do không đủ điều kiện chấm
+    else Bài viết hợp lệ
+        BE->>DB: Tạo bản ghi bài viết ở trạng thái chờ chấm
+        BE-->>FE: Chấp nhận và trả về mã bài viết
+        FE-->>HV: Hiển thị trạng thái đang chấm bài bằng AI
+
+        BE->>GM: Gửi prompt chuẩn Band Descriptors (kèm ảnh Task 1 nếu có)
+        alt Gemini phản hồi JSON hợp lệ
+            GM-->>BE: Điểm 4 tiêu chí, nhận xét và danh sách sửa lỗi
+        else Gemini quá tải, lỗi 429/503 hoặc hết thời gian chờ
+            BE->>GQ: Tự động chuyển yêu cầu sang mô hình dự phòng
+            GQ-->>BE: Điểm 4 tiêu chí, nhận xét và danh sách sửa lỗi
+        end
+
+        BE->>BE: Áp lớp quy tắc hậu kiểm (trần độ dài, mật độ lỗi, tính Overall)
+        BE->>DB: Lưu điểm, nhận xét, sửa lỗi và nhật ký 4 tiêu chí
+
+        loop Kiểm tra định kỳ trạng thái chấm bài
+            FE->>BE: GET /api/writing/answers/{id}/status
+        end
+        alt Chấm điểm thành công
+            BE-->>FE: Trả kết quả hoàn tất kèm 4 tiêu chí và bài mẫu tham khảo
+            FE-->>HV: Hiển thị điểm số, lỗi sửa trực tiếp và nhận xét
+        else Chấm điểm thất bại do lỗi dịch vụ AI
+            BE-->>FE: Trả trạng thái lỗi kèm nút thử lại
+            FE-->>HV: Cho phép học viên yêu cầu chấm lại bài đã lưu
+        end
+    end

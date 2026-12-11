@@ -1,0 +1,44 @@
+sequenceDiagram
+    autonumber
+    actor GV as Giáo viên
+    participant FE as Giao diện React
+    participant BE as API Express
+    participant CDN as Cloudinary
+    participant ASR as Dịch vụ phiên âm
+    participant DB as PostgreSQL
+
+    GV->>FE: Mở trình biên soạn đề thi
+    FE->>BE: GET /api/admin/exams/{id}
+    BE->>DB: Truy vấn đề thi và toàn bộ nhóm câu hỏi con
+    BE-->>FE: Cấu trúc đề thi theo kỹ năng
+    FE-->>GV: Hiển thị giao diện biên soạn
+
+    alt Tải tệp âm thanh cho đề Listening
+        GV->>FE: Chọn tệp âm thanh MP3/M4A (tối đa 50 MB)
+        FE->>BE: POST /api/admin/upload-audio/signature
+        alt Đã cấu hình lưu trữ đám mây Cloudinary
+            BE-->>FE: Trả chữ ký tải lên ngắn hạn
+            FE->>CDN: Tải trực tiếp tệp âm thanh lên Cloudinary
+            CDN-->>FE: Trả đường dẫn lưu trữ vĩnh viễn
+        else Chưa cấu hình đám mây (chạy cục bộ)
+            FE->>BE: POST /api/admin/upload-audio (multipart)
+            BE-->>FE: Trả đường dẫn cục bộ
+        end
+        GV->>FE: Yêu cầu phiên âm tự động (tùy chọn)
+        FE->>BE: POST /api/admin/transcribe
+        BE->>ASR: Gửi tệp âm thanh để tách thoại
+        ASR-->>BE: Trả bản phiên âm kèm mốc thời gian
+        BE-->>FE: Điền sẵn lời thoại vào trình biên soạn
+    else Lưu thay đổi hoặc xóa mềm đề thi
+        alt Lưu cập nhật đề thi
+            GV->>FE: Bấm lưu đề thi
+            FE->>BE: PUT /api/admin/exams/{id}
+            BE->>DB: Kiểm tra hợp lệ và cập nhật đề, câu hỏi trong giao dịch
+            BE-->>FE: Xác nhận lưu thành công
+        else Xóa đề thi
+            GV->>FE: Xác nhận xóa đề
+            FE->>BE: DELETE /api/admin/exams/{id}
+            BE->>DB: Gắn mốc thời gian xóa mềm và ghi nhật ký kiểm toán
+            BE-->>FE: Chuyển đề thi vào thùng rác (có thể khôi phục)
+        end
+    end

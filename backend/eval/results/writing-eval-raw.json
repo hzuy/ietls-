@@ -1,6 +1,6 @@
 {
   "skill": "writing",
-  "startedAt": "2026-12-09T13:43:24.903Z",
+  "startedAt": "2026-12-11T03:16:36.316Z",
   "modelConfig": {
     "primary": "gemini (gemini-3.5-flash-lite)",
     "fallback": "groq (openai/gpt-oss-120b)"
@@ -16,8 +16,49 @@
       "referenceNotes": "Under-length (~145 words), basic repetitive vocabulary, frequent grammar/subject-verb errors, minimal paragraphing and weak cohesion.",
       "runs": [
         {
+          "run": 2,
+          "timestamp": "2026-12-11T03:16:47.154Z",
+          "overall": 4.5,
+          "criteria": {
+            "task_achievement": 4,
+            "coherence_cohesion": 5,
+            "lexical_resource": 4.5,
+            "grammatical_range": 4.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
+            "RULE_B_MODERATE_ERROR_DENSITY_GRA_5.5",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 137,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 10836
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:16:52.604Z",
+          "overall": 4.5,
+          "criteria": {
+            "task_achievement": 4,
+            "coherence_cohesion": 5,
+            "lexical_resource": 4.5,
+            "grammatical_range": 4.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 137,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16286
+        },
+        {
           "run": 1,
-          "timestamp": "2026-12-09T13:43:32.100Z",
+          "timestamp": "2026-12-11T03:16:57.666Z",
           "overall": 5,
           "criteria": {
             "task_achievement": 4,
@@ -32,44 +73,9 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 137,
-          "latencyMs": 7195
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:43:45.177Z",
-          "overall": 5,
-          "criteria": {
-            "task_achievement": 4,
-            "coherence_cohesion": 5,
-            "lexical_resource": 5,
-            "grammatical_range": 5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 137,
-          "latencyMs": 20272
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T13:44:54.862Z",
-          "overall": 4.5,
-          "criteria": {
-            "task_achievement": 3.5,
-            "coherence_cohesion": 5,
-            "lexical_resource": 4.5,
-            "grammatical_range": 4.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
-            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 137,
-          "latencyMs": 89957
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 21348
         }
       ]
     },
@@ -83,7 +89,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:43:52.173Z",
+          "timestamp": "2026-12-11T03:17:04.684Z",
           "overall": 4.5,
           "criteria": {
             "task_achievement": 4,
@@ -94,15 +100,17 @@
           "relevance": "on_topic",
           "appliedCaps": [
             "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
-            "RULE_B_MODERATE_ERROR_DENSITY_GRA_5.5",
+            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 143,
-          "latencyMs": 27267
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17274
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:43:59.604Z",
+          "timestamp": "2026-12-11T03:17:10.174Z",
           "overall": 4.5,
           "criteria": {
             "task_achievement": 4,
@@ -113,30 +121,32 @@
           "relevance": "on_topic",
           "appliedCaps": [
             "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
-            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 143,
-          "latencyMs": 27347
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17311
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T13:45:33.866Z",
-          "overall": 5,
+          "timestamp": "2026-12-11T03:17:15.180Z",
+          "overall": 4.5,
           "criteria": {
-            "task_achievement": 3.5,
-            "coherence_cohesion": 5.5,
-            "lexical_resource": 5,
-            "grammatical_range": 5
+            "task_achievement": 4,
+            "coherence_cohesion": 5,
+            "lexical_resource": 4.5,
+            "grammatical_range": 4.5
           },
           "relevance": "on_topic",
           "appliedCaps": [
             "RULE_E_UNDERLENGTH_LESS_70_PERCENT",
-            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 143,
-          "latencyMs": 108533
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17248
         }
       ]
     },
@@ -150,29 +160,10 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:44:19.669Z",
+          "timestamp": "2026-12-11T03:17:21.134Z",
           "overall": 4.5,
           "criteria": {
             "task_achievement": 4.5,
-            "coherence_cohesion": 5,
-            "lexical_resource": 4.5,
-            "grammatical_range": 4
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
-            "RULE_B_MODERATE_ERROR_DENSITY_GRA_5.5",
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 107,
-          "latencyMs": 27345
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T13:45:03.810Z",
-          "overall": 5,
-          "criteria": {
-            "task_achievement": 5,
             "coherence_cohesion": 5,
             "lexical_resource": 4.5,
             "grammatical_range": 4.5
@@ -184,11 +175,34 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 107,
-          "latencyMs": 64044
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16193
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:17:27.258Z",
+          "overall": 4.5,
+          "criteria": {
+            "task_achievement": 4.5,
+            "coherence_cohesion": 5,
+            "lexical_resource": 4.5,
+            "grammatical_range": 4.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_B_MODERATE_ERROR_DENSITY_GRA_5.5",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 107,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16826
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T13:45:42.384Z",
+          "timestamp": "2026-12-11T03:17:34.308Z",
           "overall": 4.5,
           "criteria": {
             "task_achievement": 4.5,
@@ -203,7 +217,9 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 107,
-          "latencyMs": 82551
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 18863
         }
       ]
     },
@@ -217,47 +233,11 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:45:34.936Z",
+          "timestamp": "2026-12-11T03:17:40.864Z",
           "overall": 5.5,
           "criteria": {
             "task_achievement": 5,
-            "coherence_cohesion": 6,
-            "lexical_resource": 5.5,
-            "grammatical_range": 5.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 198,
-          "latencyMs": 39919
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T13:45:49.575Z",
-          "overall": 5.5,
-          "criteria": {
-            "task_achievement": 5,
-            "coherence_cohesion": 6,
-            "lexical_resource": 5.5,
-            "grammatical_range": 5.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 198,
-          "latencyMs": 45608
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:46:21.831Z",
-          "overall": 5.5,
-          "criteria": {
-            "task_achievement": 5,
-            "coherence_cohesion": 6,
+            "coherence_cohesion": 5.5,
             "lexical_resource": 5.5,
             "grammatical_range": 5
           },
@@ -267,7 +247,50 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 198,
-          "latencyMs": 47801
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 19466
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:17:46.091Z",
+          "overall": 5.5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 198,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 18576
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:17:51.940Z",
+          "overall": 5.5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 5.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_B_MODERATE_ERROR_DENSITY_GRA_5.5",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 198,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17377
         }
       ]
     },
@@ -281,43 +304,7 @@
       "runs": [
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:46:09.273Z",
-          "overall": 5.5,
-          "criteria": {
-            "task_achievement": 5,
-            "coherence_cohesion": 6,
-            "lexical_resource": 5.5,
-            "grammatical_range": 5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 201,
-          "latencyMs": 26734
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:46:15.248Z",
-          "overall": 5.5,
-          "criteria": {
-            "task_achievement": 5,
-            "coherence_cohesion": 6,
-            "lexical_resource": 5.5,
-            "grammatical_range": 5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 201,
-          "latencyMs": 25511
-        },
-        {
-          "run": 1,
-          "timestamp": "2026-12-09T13:46:27.793Z",
+          "timestamp": "2026-12-11T03:18:03.813Z",
           "overall": 5.5,
           "criteria": {
             "task_achievement": 5,
@@ -331,7 +318,49 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 201,
-          "latencyMs": 52699
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17462
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:18:09.350Z",
+          "overall": 5.5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 5.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 201,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17152
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-11T03:18:15.730Z",
+          "overall": 5.5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 201,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 34612
         }
       ]
     },
@@ -345,26 +374,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:46:59.686Z",
-          "overall": 5.5,
-          "criteria": {
-            "task_achievement": 5,
-            "coherence_cohesion": 6,
-            "lexical_resource": 5,
-            "grammatical_range": 5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
-            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 126,
-          "latencyMs": 50254
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:47:15.298Z",
+          "timestamp": "2026-12-11T03:18:22.640Z",
           "overall": 5,
           "criteria": {
             "task_achievement": 5,
@@ -379,11 +389,13 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 126,
-          "latencyMs": 53311
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 18561
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:47:43.455Z",
+          "timestamp": "2026-12-11T03:18:29.120Z",
           "overall": 5,
           "criteria": {
             "task_achievement": 5,
@@ -394,10 +406,34 @@
           "relevance": "on_topic",
           "appliedCaps": [
             "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 126,
-          "latencyMs": 88043
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 19508
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:18:36.304Z",
+          "overall": 5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 5.5,
+            "lexical_resource": 5,
+            "grammatical_range": 5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 126,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 20321
         }
       ]
     },
@@ -411,25 +447,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:46:52.619Z",
-          "overall": 5,
-          "criteria": {
-            "task_achievement": 5,
-            "coherence_cohesion": 5.5,
-            "lexical_resource": 5,
-            "grammatical_range": 5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_A_HIGH_ERROR_DENSITY_GRA_5.0",
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 141,
-          "latencyMs": 24662
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:47:26.226Z",
+          "timestamp": "2026-12-11T03:18:42.570Z",
           "overall": 5,
           "criteria": {
             "task_achievement": 5,
@@ -442,25 +460,47 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 141,
-          "latencyMs": 26380
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 19673
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:48:39.730Z",
-          "overall": 5.5,
+          "timestamp": "2026-12-11T03:18:48.966Z",
+          "overall": 5,
           "criteria": {
-            "task_achievement": 6,
+            "task_achievement": 5,
             "coherence_cohesion": 5.5,
             "lexical_resource": 5,
             "grammatical_range": 5
           },
           "relevance": "on_topic",
           "appliedCaps": [
-            "RULE_B_MODERATE_ERROR_DENSITY_GRA_5.5",
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 141,
-          "latencyMs": 106949
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 19594
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:18:55.051Z",
+          "overall": 5,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 5.5,
+            "lexical_resource": 5,
+            "grammatical_range": 5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 141,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 18488
         }
       ]
     },
@@ -473,25 +513,8 @@
       "referenceNotes": "Full length (~260 words), covers both views + opinion, clear paragraphing, but vocabulary is mostly everyday/general and complex sentences occasionally contain errors.",
       "runs": [
         {
-          "run": 3,
-          "timestamp": "2026-12-09T13:48:04.213Z",
-          "overall": 6.5,
-          "criteria": {
-            "task_achievement": 6,
-            "coherence_cohesion": 6.5,
-            "lexical_resource": 6,
-            "grammatical_range": 6.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 227,
-          "latencyMs": 20598
-        },
-        {
           "run": 1,
-          "timestamp": "2026-12-09T13:48:53.161Z",
+          "timestamp": "2026-12-11T03:19:00.450Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
@@ -504,11 +527,13 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 227,
-          "latencyMs": 97709
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17619
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:49:02.525Z",
+          "timestamp": "2026-12-11T03:19:05.575Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
@@ -521,7 +546,28 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 227,
-          "latencyMs": 96134
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16352
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:19:11.001Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6,
+            "lexical_resource": 6,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 227,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15695
         }
       ]
     },
@@ -535,44 +581,29 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:48:45.274Z",
+          "timestamp": "2026-12-11T03:19:17.104Z",
           "overall": 5.5,
           "criteria": {
             "task_achievement": 5.5,
             "coherence_cohesion": 6,
             "lexical_resource": 5.5,
-            "grammatical_range": 5.5
+            "grammatical_range": 5
           },
           "relevance": "on_topic",
           "appliedCaps": [
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 229,
-          "latencyMs": 40901
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:49:15.236Z",
-          "overall": 5.5,
-          "criteria": {
-            "task_achievement": 5.5,
-            "coherence_cohesion": 6,
-            "lexical_resource": 5.5,
-            "grammatical_range": 5.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 229,
-          "latencyMs": 29800
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16390
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:49:55.029Z",
-          "overall": 5.5,
+          "timestamp": "2026-12-11T03:19:23.137Z",
+          "overall": 6,
           "criteria": {
-            "task_achievement": 5.5,
+            "task_achievement": 6,
             "coherence_cohesion": 6,
             "lexical_resource": 5.5,
             "grammatical_range": 5.5
@@ -582,7 +613,28 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 229,
-          "latencyMs": 75136
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17297
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:19:29.069Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 5.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 229,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17804
         }
       ]
     },
@@ -595,8 +647,8 @@
       "referenceNotes": "Clear position (~255 words), coherent structure, some good topic words, occasional awkward phrasing and simple syntax.",
       "runs": [
         {
-          "run": 1,
-          "timestamp": "2026-12-09T13:49:32.253Z",
+          "run": 3,
+          "timestamp": "2026-12-11T03:19:45.137Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 5,
@@ -610,11 +662,33 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 220,
-          "latencyMs": 38922
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15809
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-11T03:19:50.482Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 6,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 220,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 33126
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:49:37.721Z",
+          "timestamp": "2026-12-11T03:20:11.056Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 5,
@@ -628,25 +702,9 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 220,
-          "latencyMs": 35042
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:50:01.265Z",
-          "overall": 6,
-          "criteria": {
-            "task_achievement": 5,
-            "coherence_cohesion": 6.5,
-            "lexical_resource": 6,
-            "grammatical_range": 6
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_E_UNDERLENGTH_LESS_90_PERCENT",
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 220,
-          "latencyMs": 45871
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "latencyMs": 47660
         }
       ]
     },
@@ -660,7 +718,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:50:12.109Z",
+          "timestamp": "2026-12-11T03:20:01.231Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
@@ -671,26 +729,30 @@
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 151,
-          "latencyMs": 39691
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:50:22.701Z",
-          "overall": 6,
-          "criteria": {
-            "task_achievement": 6,
-            "coherence_cohesion": 6,
-            "lexical_resource": 5.5,
-            "grammatical_range": 6
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 151,
-          "latencyMs": 27516
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15835
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:50:48.528Z",
+          "timestamp": "2026-12-11T03:20:06.531Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 151,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15787
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:20:17.454Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
@@ -701,7 +763,9 @@
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 151,
-          "latencyMs": 70645
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15965
         }
       ]
     },
@@ -715,22 +779,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:50:28.919Z",
-          "overall": 6,
-          "criteria": {
-            "task_achievement": 6,
-            "coherence_cohesion": 6,
-            "lexical_resource": 6,
-            "grammatical_range": 6
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 259,
-          "latencyMs": 27499
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T13:51:12.292Z",
+          "timestamp": "2026-12-11T03:20:23.800Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
@@ -741,22 +790,43 @@
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 259,
-          "latencyMs": 60026
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17004
         },
         {
-          "run": 3,
-          "timestamp": "2026-12-09T13:51:25.969Z",
+          "run": 2,
+          "timestamp": "2026-12-11T03:20:29.343Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
-            "coherence_cohesion": 6,
+            "coherence_cohesion": 6.5,
             "lexical_resource": 6,
             "grammatical_range": 6
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 259,
-          "latencyMs": 63101
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 18029
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:20:34.822Z",
+          "overall": 6.5,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 259,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17109
         }
       ]
     },
@@ -770,11 +840,11 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:51:05.925Z",
+          "timestamp": "2026-12-11T03:20:40.535Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
-            "coherence_cohesion": 6.5,
+            "coherence_cohesion": 6,
             "lexical_resource": 6,
             "grammatical_range": 6
           },
@@ -783,28 +853,13 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 242,
-          "latencyMs": 36852
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16483
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:51:19.445Z",
-          "overall": 6,
-          "criteria": {
-            "task_achievement": 6,
-            "coherence_cohesion": 6.5,
-            "lexical_resource": 6,
-            "grammatical_range": 6
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 242,
-          "latencyMs": 30765
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:51:33.127Z",
+          "timestamp": "2026-12-11T03:20:45.656Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6.5,
@@ -817,7 +872,28 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 242,
-          "latencyMs": 27050
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16049
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:20:51.365Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 242,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16278
         }
       ]
     },
@@ -830,8 +906,8 @@
       "referenceNotes": "Covers both problems and solutions clearly (~270 words), good organization and topic-specific vocabulary, some minor phrasing stiffness.",
       "runs": [
         {
-          "run": 1,
-          "timestamp": "2026-12-09T13:51:40.240Z",
+          "run": 2,
+          "timestamp": "2026-12-11T03:21:02.112Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
@@ -844,28 +920,13 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 244,
-          "latencyMs": 27791
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T13:52:20.527Z",
-          "overall": 6,
-          "criteria": {
-            "task_achievement": 6,
-            "coherence_cohesion": 6,
-            "lexical_resource": 6,
-            "grammatical_range": 6
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 244,
-          "latencyMs": 60922
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16196
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T13:52:28.847Z",
+          "timestamp": "2026-12-11T03:21:07.456Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
@@ -878,7 +939,28 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 244,
-          "latencyMs": 62718
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15837
+        },
+        {
+          "run": 1,
+          "timestamp": "2026-12-11T03:21:12.895Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 6,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 244,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 32107
         }
       ]
     },
@@ -892,7 +974,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:52:02.649Z",
+          "timestamp": "2026-12-11T03:21:19.136Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
@@ -905,28 +987,13 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 144,
-          "latencyMs": 29363
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:52:37.890Z",
-          "overall": 6,
-          "criteria": {
-            "task_achievement": 6,
-            "coherence_cohesion": 6.5,
-            "lexical_resource": 6,
-            "grammatical_range": 6
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 144,
-          "latencyMs": 35088
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16762
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:52:46.949Z",
+          "timestamp": "2026-12-11T03:21:24.489Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
@@ -939,7 +1006,28 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 144,
-          "latencyMs": 66557
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16771
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:21:46.502Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 144,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 33350
         }
       ]
     },
@@ -953,7 +1041,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:53:03.445Z",
+          "timestamp": "2026-12-11T03:21:35.550Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
@@ -966,32 +1054,17 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 147,
-          "latencyMs": 42754
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16162
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:53:11.201Z",
+          "timestamp": "2026-12-11T03:21:41.204Z",
           "overall": 6,
           "criteria": {
             "task_achievement": 6,
             "coherence_cohesion": 6,
-            "lexical_resource": 6,
-            "grammatical_range": 6.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 147,
-          "latencyMs": 42199
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:53:18.759Z",
-          "overall": 6,
-          "criteria": {
-            "task_achievement": 6,
-            "coherence_cohesion": 6.5,
             "lexical_resource": 6,
             "grammatical_range": 6
           },
@@ -1000,7 +1073,28 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 147,
-          "latencyMs": 40705
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16460
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:21:51.856Z",
+          "overall": 6,
+          "criteria": {
+            "task_achievement": 6,
+            "coherence_cohesion": 6,
+            "lexical_resource": 5.5,
+            "grammatical_range": 6
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 147,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16055
         }
       ]
     },
@@ -1014,48 +1108,54 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:53:35.995Z",
+          "timestamp": "2026-12-11T03:21:56.512Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
             "coherence_cohesion": 7,
-            "lexical_resource": 6.5,
-            "grammatical_range": 7
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 252,
-          "latencyMs": 48888
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T13:53:43.979Z",
-          "overall": 7,
-          "criteria": {
-            "task_achievement": 7,
-            "coherence_cohesion": 7,
-            "lexical_resource": 6.5,
-            "grammatical_range": 7
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 252,
-          "latencyMs": 40377
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T13:54:40.785Z",
-          "overall": 7.5,
-          "criteria": {
-            "task_achievement": 7.5,
-            "coherence_cohesion": 7.5,
             "lexical_resource": 7,
             "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 252,
-          "latencyMs": 89421
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15044
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:22:01.812Z",
+          "overall": 6.5,
+          "criteria": {
+            "task_achievement": 6.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 6.5,
+            "grammatical_range": 6.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 252,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15057
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:22:06.996Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 6.5,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 252,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14886
         }
       ]
     },
@@ -1068,25 +1168,8 @@
       "referenceNotes": "Well-structured (~285 words), clear counterargument and nuanced conclusion, strong lexical resource and cohesion.",
       "runs": [
         {
-          "run": 3,
-          "timestamp": "2026-12-09T13:54:04.541Z",
-          "overall": 7,
-          "criteria": {
-            "task_achievement": 7,
-            "coherence_cohesion": 7,
-            "lexical_resource": 7,
-            "grammatical_range": 7
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [
-            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
-          ],
-          "wordCount": 249,
-          "latencyMs": 20402
-        },
-        {
           "run": 1,
-          "timestamp": "2026-12-09T13:54:20.108Z",
+          "timestamp": "2026-12-11T03:22:11.908Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
@@ -1099,11 +1182,13 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 249,
-          "latencyMs": 61183
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15143
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:54:52.228Z",
+          "timestamp": "2026-12-11T03:22:18.102Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
@@ -1116,7 +1201,28 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 249,
-          "latencyMs": 76081
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16028
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:22:24.280Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [
+            "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
+          ],
+          "wordCount": 249,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17025
         }
       ]
     },
@@ -1130,22 +1236,24 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:54:58.786Z",
+          "timestamp": "2026-12-11T03:22:29.674Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
             "coherence_cohesion": 7,
-            "lexical_resource": 7,
+            "lexical_resource": 6.5,
             "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 254,
-          "latencyMs": 54088
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17513
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:55:12.239Z",
+          "timestamp": "2026-12-11T03:22:34.524Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
@@ -1156,22 +1264,26 @@
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 254,
-          "latencyMs": 51978
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16155
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T13:55:51.364Z",
+          "timestamp": "2026-12-11T03:22:39.834Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
             "coherence_cohesion": 7,
-            "lexical_resource": 7,
+            "lexical_resource": 6.5,
             "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 254,
-          "latencyMs": 70413
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15299
         }
       ]
     },
@@ -1184,8 +1296,8 @@
       "referenceNotes": "Directly answers both parts (~285 words), logical cohesion, effective academic phrasing and accurate complex grammar.",
       "runs": [
         {
-          "run": 2,
-          "timestamp": "2026-12-09T13:55:37.554Z",
+          "run": 1,
+          "timestamp": "2026-12-11T03:22:45.069Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
@@ -1196,11 +1308,30 @@
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 252,
-          "latencyMs": 38607
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15135
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:22:50.012Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 252,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15221
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T13:55:57.377Z",
+          "timestamp": "2026-12-11T03:22:55.071Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
@@ -1211,22 +1342,9 @@
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 252,
-          "latencyMs": 44985
-        },
-        {
-          "run": 1,
-          "timestamp": "2026-12-09T13:57:36.055Z",
-          "overall": 7,
-          "criteria": {
-            "task_achievement": 6.5,
-            "coherence_cohesion": 7,
-            "lexical_resource": 7,
-            "grammatical_range": 7
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 252,
-          "latencyMs": 163666
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14973
         }
       ]
     },
@@ -1239,8 +1357,42 @@
       "referenceNotes": "Accurate synthesis of two dimensions (~180 words), sharp overview, strong comparative structures.",
       "runs": [
         {
+          "run": 1,
+          "timestamp": "2026-12-11T03:23:00.487Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 161,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15160
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:23:06.142Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 161,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15877
+        },
+        {
           "run": 3,
-          "timestamp": "2026-12-09T13:56:28.667Z",
+          "timestamp": "2026-12-11T03:23:12.264Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
@@ -1251,37 +1403,9 @@
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 161,
-          "latencyMs": 31125
-        },
-        {
-          "run": 1,
-          "timestamp": "2026-12-09T13:57:41.349Z",
-          "overall": 7.5,
-          "criteria": {
-            "task_achievement": 7.5,
-            "coherence_cohesion": 7.5,
-            "lexical_resource": 7,
-            "grammatical_range": 7.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 161,
-          "latencyMs": 123629
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T13:57:46.632Z",
-          "overall": 7.5,
-          "criteria": {
-            "task_achievement": 7.5,
-            "coherence_cohesion": 7.5,
-            "lexical_resource": 7,
-            "grammatical_range": 7.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 161,
-          "latencyMs": 115108
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16941
         }
       ]
     },
@@ -1295,48 +1419,54 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:58:17.552Z",
+          "timestamp": "2026-12-11T03:23:17.046Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
-            "coherence_cohesion": 6.5,
+            "coherence_cohesion": 7,
             "lexical_resource": 7,
             "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 254,
-          "latencyMs": 108730
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16295
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:59:11.205Z",
-          "overall": 7.5,
+          "timestamp": "2026-12-11T03:23:23.078Z",
+          "overall": 7,
           "criteria": {
-            "task_achievement": 7.5,
-            "coherence_cohesion": 7.5,
-            "lexical_resource": 7.5,
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
             "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 254,
-          "latencyMs": 94989
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16679
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:00:03.433Z",
-          "overall": 8,
+          "timestamp": "2026-12-11T03:23:29.062Z",
+          "overall": 7,
           "criteria": {
-            "task_achievement": 8,
-            "coherence_cohesion": 8,
-            "lexical_resource": 7.5,
-            "grammatical_range": 7.5
+            "task_achievement": 6.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 6.5,
+            "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 254,
-          "latencyMs": 141924
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16536
         }
       ]
     },
@@ -1350,7 +1480,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T13:58:31.463Z",
+          "timestamp": "2026-12-11T03:23:35.476Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
@@ -1363,11 +1493,13 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 249,
-          "latencyMs": 44671
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 18177
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T13:58:48.293Z",
+          "timestamp": "2026-12-11T03:23:40.511Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
@@ -1380,11 +1512,13 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 249,
-          "latencyMs": 30577
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17177
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T13:59:05.375Z",
+          "timestamp": "2026-12-11T03:23:45.876Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
@@ -1397,7 +1531,9 @@
             "RULE_D_CAP_7.0_ERROR_DENSITY_OR_UNDERLENGTH"
           ],
           "wordCount": 249,
-          "latencyMs": 33751
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16557
         }
       ]
     },
@@ -1410,49 +1546,55 @@
       "referenceNotes": "Well-balanced discussion (~305 words), nuanced thesis, high lexical and grammatical control.",
       "runs": [
         {
-          "run": 2,
-          "timestamp": "2026-12-09T14:00:21.157Z",
-          "overall": 7.5,
+          "run": 1,
+          "timestamp": "2026-12-11T03:23:51.113Z",
+          "overall": 7,
           "criteria": {
-            "task_achievement": 7.5,
-            "coherence_cohesion": 7.5,
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
             "lexical_resource": 7,
-            "grammatical_range": 7.5
+            "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 264,
-          "latencyMs": 75618
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15378
         },
         {
-          "run": 1,
-          "timestamp": "2026-12-09T14:00:30.955Z",
-          "overall": 7.5,
+          "run": 2,
+          "timestamp": "2026-12-11T03:23:56.527Z",
+          "overall": 7,
           "criteria": {
-            "task_achievement": 7.5,
-            "coherence_cohesion": 7.5,
-            "lexical_resource": 7.5,
-            "grammatical_range": 7.5
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 264,
-          "latencyMs": 102503
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15757
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:00:54.130Z",
-          "overall": 7.5,
+          "timestamp": "2026-12-11T03:24:01.895Z",
+          "overall": 7,
           "criteria": {
-            "task_achievement": 7.5,
-            "coherence_cohesion": 7.5,
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
             "lexical_resource": 7,
-            "grammatical_range": 7.5
+            "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 264,
-          "latencyMs": 102763
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15764
         }
       ]
     },
@@ -1465,49 +1607,55 @@
       "referenceNotes": "Clear spatial organization (~190 words), precise passive/location language, comprehensive overview.",
       "runs": [
         {
-          "run": 2,
-          "timestamp": "2026-12-09T14:01:37.273Z",
-          "overall": 8,
-          "criteria": {
-            "task_achievement": 8,
-            "coherence_cohesion": 8,
-            "lexical_resource": 7.5,
-            "grammatical_range": 7.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 189,
-          "latencyMs": 75959
-        },
-        {
           "run": 1,
-          "timestamp": "2026-12-09T14:02:16.489Z",
+          "timestamp": "2026-12-11T03:24:07.101Z",
           "overall": 7,
           "criteria": {
-            "task_achievement": 6.5,
-            "coherence_cohesion": 6.5,
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
             "lexical_resource": 7,
             "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 189,
-          "latencyMs": 132895
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15728
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:24:11.656Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 189,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14879
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:03:41.588Z",
+          "timestamp": "2026-12-11T03:24:17.631Z",
           "overall": 7,
           "criteria": {
-            "task_achievement": 6.5,
-            "coherence_cohesion": 6.5,
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
             "lexical_resource": 7,
             "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 189,
-          "latencyMs": 190472
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15483
         }
       ]
     },
@@ -1520,23 +1668,42 @@
       "referenceNotes": "Highly coherent (~315 words), mature ideas, precise collocations and effortless grammatical variety.",
       "runs": [
         {
-          "run": 2,
-          "timestamp": "2026-12-09T14:03:25.251Z",
-          "overall": 7.5,
+          "run": 1,
+          "timestamp": "2026-12-11T03:24:22.550Z",
+          "overall": 7,
           "criteria": {
-            "task_achievement": 7.5,
+            "task_achievement": 7,
             "coherence_cohesion": 7,
             "lexical_resource": 7.5,
-            "grammatical_range": 7.5
+            "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 257,
-          "latencyMs": 107810
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15195
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:24:28.734Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 257,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16814
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:03:43.606Z",
+          "timestamp": "2026-12-11T03:24:33.744Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
@@ -1547,22 +1714,9 @@
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 257,
-          "latencyMs": 86950
-        },
-        {
-          "run": 1,
-          "timestamp": "2026-12-09T14:06:07.589Z",
-          "overall": 7,
-          "criteria": {
-            "task_achievement": 6.5,
-            "coherence_cohesion": 6.5,
-            "lexical_resource": 7,
-            "grammatical_range": 7
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 257,
-          "latencyMs": 123672
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15856
         }
       ]
     },
@@ -1575,8 +1729,8 @@
       "referenceNotes": "Sophisticated argument (~315 words), nuanced concessions, rich and natural academic lexis, near error-free syntax.",
       "runs": [
         {
-          "run": 2,
-          "timestamp": "2026-12-09T14:04:21.798Z",
+          "run": 1,
+          "timestamp": "2026-12-11T03:24:39.672Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
@@ -1587,37 +1741,43 @@
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 256,
-          "latencyMs": 40050
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16863
         },
         {
-          "run": 3,
-          "timestamp": "2026-12-09T14:05:30.329Z",
+          "run": 2,
+          "timestamp": "2026-12-11T03:24:44.964Z",
           "overall": 7,
           "criteria": {
             "task_achievement": 7,
-            "coherence_cohesion": 6.5,
+            "coherence_cohesion": 7,
             "lexical_resource": 7,
-            "grammatical_range": 6.5
+            "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 256,
-          "latencyMs": 106566
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15965
         },
         {
-          "run": 1,
-          "timestamp": "2026-12-09T14:05:32.685Z",
-          "overall": 8,
+          "run": 3,
+          "timestamp": "2026-12-11T03:24:50.383Z",
+          "overall": 7,
           "criteria": {
-            "task_achievement": 8,
-            "coherence_cohesion": 8,
-            "lexical_resource": 7.5,
-            "grammatical_range": 7.5
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 256,
-          "latencyMs": 127275
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16379
         }
       ]
     },
@@ -1631,48 +1791,54 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:06:21.708Z",
+          "timestamp": "2026-12-11T03:24:56.194Z",
           "overall": 7.5,
           "criteria": {
             "task_achievement": 7.5,
-            "coherence_cohesion": 7.5,
-            "lexical_resource": 7,
-            "grammatical_range": 7
+            "coherence_cohesion": 6.5,
+            "lexical_resource": 7.5,
+            "grammatical_range": 7.5
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 178,
-          "latencyMs": 119744
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16268
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:07:47.918Z",
-          "overall": 6,
-          "criteria": {
-            "task_achievement": 6,
-            "coherence_cohesion": 6,
-            "lexical_resource": 6,
-            "grammatical_range": 6.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 178,
-          "latencyMs": 137434
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T14:07:53.674Z",
-          "overall": 7.5,
+          "timestamp": "2026-12-11T03:25:02.048Z",
+          "overall": 7,
           "criteria": {
             "task_achievement": 7.5,
-            "coherence_cohesion": 7.5,
+            "coherence_cohesion": 7,
             "lexical_resource": 7,
             "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 178,
-          "latencyMs": 140826
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16820
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:25:08.410Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 178,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 17773
         }
       ]
     },
@@ -1686,48 +1852,54 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:09:30.351Z",
-          "overall": 7.5,
-          "criteria": {
-            "task_achievement": 7.5,
-            "coherence_cohesion": 7.5,
-            "lexical_resource": 7.5,
-            "grammatical_range": 7.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 291,
-          "latencyMs": 202593
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T14:10:09.268Z",
-          "overall": 6.5,
+          "timestamp": "2026-12-11T03:25:13.332Z",
+          "overall": 7,
           "criteria": {
             "task_achievement": 7,
-            "coherence_cohesion": 6,
-            "lexical_resource": 6.5,
-            "grammatical_range": 6.5
-          },
-          "relevance": "on_topic",
-          "appliedCaps": [],
-          "wordCount": 291,
-          "latencyMs": 227398
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T14:12:22.043Z",
-          "overall": 6.5,
-          "criteria": {
-            "task_achievement": 7,
-            "coherence_cohesion": 6,
-            "lexical_resource": 5.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
             "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 291,
-          "latencyMs": 40086
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16873
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:25:18.294Z",
+          "overall": 7.5,
+          "criteria": {
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7.5,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 291,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15991
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:25:23.463Z",
+          "overall": 7,
+          "criteria": {
+            "task_achievement": 7,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7
+          },
+          "relevance": "on_topic",
+          "appliedCaps": [],
+          "wordCount": 291,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14800
         }
       ]
     },
@@ -1741,40 +1913,44 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:09:43.675Z",
-          "overall": 8,
+          "timestamp": "2026-12-11T03:25:29.935Z",
+          "overall": 7,
           "criteria": {
-            "task_achievement": 8,
-            "coherence_cohesion": 8,
-            "lexical_resource": 8,
-            "grammatical_range": 8
+            "task_achievement": 7.5,
+            "coherence_cohesion": 6,
+            "lexical_resource": 7,
+            "grammatical_range": 7
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 290,
-          "latencyMs": 109834
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16347
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:10:37.915Z",
-          "overall": 8,
+          "timestamp": "2026-12-11T03:25:34.831Z",
+          "overall": 7.5,
           "criteria": {
-            "task_achievement": 8,
-            "coherence_cohesion": 8,
-            "lexical_resource": 8,
-            "grammatical_range": 8
+            "task_achievement": 7.5,
+            "coherence_cohesion": 7,
+            "lexical_resource": 7,
+            "grammatical_range": 7.5
           },
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 290,
-          "latencyMs": 67406
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16283
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:11:07.525Z",
+          "timestamp": "2026-12-11T03:25:40.696Z",
           "overall": 7,
           "criteria": {
-            "task_achievement": 6.5,
+            "task_achievement": 7,
             "coherence_cohesion": 6.5,
             "lexical_resource": 7,
             "grammatical_range": 7
@@ -1782,10 +1958,12 @@
           "relevance": "on_topic",
           "appliedCaps": [],
           "wordCount": 290,
-          "latencyMs": 83690
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16976
         }
       ]
     }
   },
-  "completedAt": "2026-12-09T14:12:22.205Z"
+  "completedAt": "2026-12-11T03:25:40.960Z"
 }

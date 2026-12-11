@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor HV as Học viên
+    participant FE as Giao diện React
+    participant BE as API Express
+    participant DB as PostgreSQL
+
+    HV->>FE: Mở trang kết quả của một lượt thi
+    FE->>BE: GET /api/{skill}/exams/{id}/result-detail
+    BE->>DB: Truy vấn lượt làm bài và danh sách câu trả lời
+    DB-->>BE: Điểm Band, số câu đúng và đáp án học viên đã chọn
+    BE-->>FE: Trả chi tiết kết quả
+    FE-->>HV: Hiển thị Band tổng, tỷ lệ đúng và phân bố theo dạng câu hỏi
+
+    HV->>FE: Chọn xem lại bài làm và lời giải chi tiết
+    FE->>BE: GET /api/stats/error-breakdown
+    BE->>DB: Tổng hợp tỷ lệ sai theo từng dạng câu hỏi
+    BE-->>FE: Thống kê điểm mạnh và dạng câu hỏi cần cải thiện
+
+    alt Lời giải đang ở trạng thái đã duyệt hoặc đã xuất bản
+        BE-->>FE: Trả đầy đủ lời giải 4 phần kèm dẫn chứng trích dẫn
+        FE-->>HV: Hiển thị đáp án đúng, phân tích và vị trí dẫn chứng
+    else Lời giải bị đánh dấu có thể đã lỗi thời do đề thay đổi
+        BE-->>FE: Ẩn nội dung lời giải cũ để tránh sai lệch
+        FE-->>HV: Chỉ hiển thị đáp án đúng hiện hành
+    end

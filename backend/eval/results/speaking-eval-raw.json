@@ -1,6 +1,6 @@
 {
   "skill": "speaking",
-  "startedAt": "2026-12-09T14:12:22.211Z",
+  "startedAt": "2026-12-11T03:25:40.963Z",
   "modelConfig": {
     "primary": "gemini (gemini-3.5-flash-lite)",
     "fallback": "groq (openai/gpt-oss-120b)"
@@ -17,45 +17,51 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:12:25.783Z",
+          "timestamp": "2026-12-11T03:25:44.331Z",
           "overall": 5.5,
           "criteria": {
             "fluency": 5.5,
-            "vocabulary": 5.5,
+            "vocabulary": 5,
             "grammar": 5,
             "pronunciation": 5.5
           },
           "offTopic": false,
           "meaningfulWords": 56,
-          "latencyMs": 3569
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T14:12:36.071Z",
-          "overall": 5.5,
-          "criteria": {
-            "fluency": 5.5,
-            "vocabulary": 5.5,
-            "grammar": 5,
-            "pronunciation": 5.5
-          },
-          "offTopic": false,
-          "meaningfulWords": 56,
-          "latencyMs": 13856
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 3366
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:13:33.642Z",
+          "timestamp": "2026-12-11T03:25:48.661Z",
           "overall": 5.5,
           "criteria": {
             "fluency": 5.5,
-            "vocabulary": 5.5,
-            "grammar": 5.5,
+            "vocabulary": 5,
+            "grammar": 5,
             "pronunciation": 5.5
           },
           "offTopic": false,
           "meaningfulWords": 56,
-          "latencyMs": 71427
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 7695
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:25:53.357Z",
+          "overall": 5.5,
+          "criteria": {
+            "fluency": 5.5,
+            "vocabulary": 5.5,
+            "grammar": 5,
+            "pronunciation": 5.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 56,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 12391
         }
       ]
     },
@@ -69,7 +75,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:12:39.717Z",
+          "timestamp": "2026-12-11T03:25:58.359Z",
           "overall": 5,
           "criteria": {
             "fluency": 5,
@@ -79,11 +85,13 @@
           },
           "offTopic": false,
           "meaningfulWords": 80,
-          "latencyMs": 17502
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 13775
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:12:45.363Z",
+          "timestamp": "2026-12-11T03:26:03.365Z",
           "overall": 5,
           "criteria": {
             "fluency": 5,
@@ -93,21 +101,25 @@
           },
           "offTopic": false,
           "meaningfulWords": 80,
-          "latencyMs": 19421
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14439
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:12:55.033Z",
-          "overall": 5.5,
+          "timestamp": "2026-12-11T03:26:08.802Z",
+          "overall": 5,
           "criteria": {
-            "fluency": 5.5,
+            "fluency": 5,
             "vocabulary": 5,
             "grammar": 5,
-            "pronunciation": 5.5
+            "pronunciation": 5
           },
           "offTopic": false,
           "meaningfulWords": 80,
-          "latencyMs": 18808
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15190
         }
       ]
     },
@@ -121,7 +133,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:13:01.489Z",
+          "timestamp": "2026-12-11T03:26:13.627Z",
           "overall": 5.5,
           "criteria": {
             "fluency": 5.5,
@@ -131,25 +143,29 @@
           },
           "offTopic": false,
           "meaningfulWords": 78,
-          "latencyMs": 21620
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15015
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:13:05.263Z",
+          "timestamp": "2026-12-11T03:26:18.798Z",
           "overall": 5.5,
           "criteria": {
             "fluency": 5.5,
             "vocabulary": 5.5,
             "grammar": 5,
-            "pronunciation": 6
+            "pronunciation": 5.5
           },
           "offTopic": false,
           "meaningfulWords": 78,
-          "latencyMs": 19743
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15167
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:14:30.314Z",
+          "timestamp": "2026-12-11T03:26:23.845Z",
           "overall": 5.5,
           "criteria": {
             "fluency": 5.5,
@@ -159,7 +175,9 @@
           },
           "offTopic": false,
           "meaningfulWords": 78,
-          "latencyMs": 95127
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14791
         }
       ]
     },
@@ -173,7 +191,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:13:37.410Z",
+          "timestamp": "2026-12-11T03:26:28.907Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
@@ -183,11 +201,13 @@
           },
           "offTopic": false,
           "meaningfulWords": 120,
-          "latencyMs": 35755
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15024
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:13:41.655Z",
+          "timestamp": "2026-12-11T03:26:33.612Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
@@ -197,21 +217,25 @@
           },
           "offTopic": false,
           "meaningfulWords": 120,
-          "latencyMs": 36237
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14550
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:14:47.255Z",
-          "overall": 5.5,
+          "timestamp": "2026-12-11T03:26:38.495Z",
+          "overall": 6,
           "criteria": {
-            "fluency": 5.5,
+            "fluency": 6,
             "vocabulary": 5.5,
-            "grammar": 5,
-            "pronunciation": 5.5
+            "grammar": 5.5,
+            "pronunciation": 6
           },
           "offTopic": false,
           "meaningfulWords": 120,
-          "latencyMs": 73451
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14390
         }
       ]
     },
@@ -225,7 +249,39 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:14:35.158Z",
+          "timestamp": "2026-12-11T03:26:44.381Z",
+          "overall": 5.5,
+          "criteria": {
+            "fluency": 5.5,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 5.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 87,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15217
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:26:49.222Z",
+          "overall": 5.5,
+          "criteria": {
+            "fluency": 5.5,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 87,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15353
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:26:55.001Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
@@ -235,35 +291,9 @@
           },
           "offTopic": false,
           "meaningfulWords": 87,
-          "latencyMs": 57595
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T14:15:13.134Z",
-          "overall": 5.5,
-          "criteria": {
-            "fluency": 5.5,
-            "vocabulary": 5,
-            "grammar": 5,
-            "pronunciation": 5.5
-          },
-          "offTopic": false,
-          "meaningfulWords": 87,
-          "latencyMs": 91326
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T14:16:10.909Z",
-          "overall": 5.5,
-          "criteria": {
-            "fluency": 5.5,
-            "vocabulary": 5.5,
-            "grammar": 5.5,
-            "pronunciation": 5.5
-          },
-          "offTopic": false,
-          "meaningfulWords": 87,
-          "latencyMs": 100443
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 16250
         }
       ]
     },
@@ -277,7 +307,23 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:14:56.140Z",
+          "timestamp": "2026-12-11T03:26:58.478Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 6,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 90,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 13844
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:27:03.383Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
@@ -287,35 +333,25 @@
           },
           "offTopic": false,
           "meaningfulWords": 90,
-          "latencyMs": 20827
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 13897
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:15:33.101Z",
+          "timestamp": "2026-12-11T03:27:09.006Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
-            "vocabulary": 6,
+            "vocabulary": 5.5,
             "grammar": 6,
             "pronunciation": 6
           },
           "offTopic": false,
           "meaningfulWords": 90,
-          "latencyMs": 36801
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T14:16:19.896Z",
-          "overall": 6,
-          "criteria": {
-            "fluency": 6,
-            "vocabulary": 6,
-            "grammar": 6,
-            "pronunciation": 6
-          },
-          "offTopic": false,
-          "meaningfulWords": 90,
-          "latencyMs": 92482
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 13741
         }
       ]
     },
@@ -329,7 +365,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:15:36.226Z",
+          "timestamp": "2026-12-11T03:27:14.051Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
@@ -339,11 +375,13 @@
           },
           "offTopic": false,
           "meaningfulWords": 141,
-          "latencyMs": 22930
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15313
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:16:43.403Z",
+          "timestamp": "2026-12-11T03:27:18.907Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
@@ -353,21 +391,25 @@
           },
           "offTopic": false,
           "meaningfulWords": 141,
-          "latencyMs": 70150
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15270
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:17:18.506Z",
-          "overall": 5.5,
+          "timestamp": "2026-12-11T03:27:24.282Z",
+          "overall": 6,
           "criteria": {
             "fluency": 6,
             "vocabulary": 5.5,
-            "grammar": 5,
+            "grammar": 5.5,
             "pronunciation": 6
           },
           "offTopic": false,
           "meaningfulWords": 141,
-          "latencyMs": 102115
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15022
         }
       ]
     },
@@ -381,7 +423,39 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:16:28.203Z",
+          "timestamp": "2026-12-11T03:27:29.358Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 108,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15049
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:27:33.806Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 5.5,
+            "grammar": 5.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 108,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14632
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:27:39.843Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
@@ -391,35 +465,9 @@
           },
           "offTopic": false,
           "meaningfulWords": 108,
-          "latencyMs": 17133
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T14:16:48.598Z",
-          "overall": 6,
-          "criteria": {
-            "fluency": 6,
-            "vocabulary": 5.5,
-            "grammar": 5.5,
-            "pronunciation": 6
-          },
-          "offTopic": false,
-          "meaningfulWords": 108,
-          "latencyMs": 20230
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T14:17:36.596Z",
-          "overall": 6,
-          "criteria": {
-            "fluency": 6,
-            "vocabulary": 5.5,
-            "grammar": 5.5,
-            "pronunciation": 6
-          },
-          "offTopic": false,
-          "meaningfulWords": 108,
-          "latencyMs": 76538
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15306
         }
       ]
     },
@@ -433,45 +481,51 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:18:21.141Z",
+          "timestamp": "2026-12-11T03:27:43.920Z",
           "overall": 6,
           "criteria": {
-            "fluency": 6.5,
+            "fluency": 6,
             "vocabulary": 6,
             "grammar": 6,
             "pronunciation": 6
           },
           "offTopic": false,
           "meaningfulWords": 111,
-          "latencyMs": 97572
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T14:18:59.935Z",
-          "overall": 6,
-          "criteria": {
-            "fluency": 6,
-            "vocabulary": 6,
-            "grammar": 6,
-            "pronunciation": 5.5
-          },
-          "offTopic": false,
-          "meaningfulWords": 111,
-          "latencyMs": 101269
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14304
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:19:08.859Z",
+          "timestamp": "2026-12-11T03:27:48.892Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
             "vocabulary": 6,
-            "grammar": 5.5,
+            "grammar": 6,
             "pronunciation": 6
           },
           "offTopic": false,
           "meaningfulWords": 111,
-          "latencyMs": 140107
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14826
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:27:53.777Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 6,
+            "grammar": 6,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 111,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 13672
         }
       ]
     },
@@ -485,7 +539,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:18:12.757Z",
+          "timestamp": "2026-12-11T03:27:58.261Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
@@ -495,35 +549,41 @@
           },
           "offTopic": false,
           "meaningfulWords": 169,
-          "latencyMs": 36003
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14082
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:19:23.420Z",
+          "timestamp": "2026-12-11T03:28:03.362Z",
           "overall": 6,
           "criteria": {
-            "fluency": 6.5,
+            "fluency": 6,
             "vocabulary": 6,
             "grammar": 6,
             "pronunciation": 6
           },
           "offTopic": false,
           "meaningfulWords": 169,
-          "latencyMs": 70499
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14213
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:19:36.088Z",
+          "timestamp": "2026-12-11T03:28:08.999Z",
           "overall": 6,
           "criteria": {
-            "fluency": 6.5,
+            "fluency": 6,
             "vocabulary": 6,
             "grammar": 6,
             "pronunciation": 6
           },
           "offTopic": false,
           "meaningfulWords": 169,
-          "latencyMs": 74796
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14968
         }
       ]
     },
@@ -537,7 +597,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:20:16.950Z",
+          "timestamp": "2026-12-11T03:28:13.625Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
@@ -547,25 +607,13 @@
           },
           "offTopic": false,
           "meaningfulWords": 131,
-          "latencyMs": 76861
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T14:20:28.250Z",
-          "overall": 6,
-          "criteria": {
-            "fluency": 6,
-            "vocabulary": 6,
-            "grammar": 6,
-            "pronunciation": 6
-          },
-          "offTopic": false,
-          "meaningfulWords": 131,
-          "latencyMs": 79237
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15107
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:21:10.777Z",
+          "timestamp": "2026-12-11T03:28:24.034Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
@@ -575,7 +623,25 @@
           },
           "offTopic": false,
           "meaningfulWords": 131,
-          "latencyMs": 107193
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14775
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:28:34.019Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 6,
+            "grammar": 6,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 131,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 30396
         }
       ]
     },
@@ -589,21 +655,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:20:53.398Z",
-          "overall": 6.5,
-          "criteria": {
-            "fluency": 6.5,
-            "vocabulary": 6,
-            "grammar": 6.5,
-            "pronunciation": 6
-          },
-          "offTopic": false,
-          "meaningfulWords": 107,
-          "latencyMs": 77153
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T14:21:13.768Z",
+          "timestamp": "2026-12-11T03:28:28.904Z",
           "overall": 6,
           "criteria": {
             "fluency": 6,
@@ -613,21 +665,41 @@
           },
           "offTopic": false,
           "meaningfulWords": 107,
-          "latencyMs": 45357
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15020
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:21:45.820Z",
-          "overall": 6.5,
+          "timestamp": "2026-12-11T03:28:38.718Z",
+          "overall": 6,
           "criteria": {
-            "fluency": 6.5,
+            "fluency": 6,
             "vocabulary": 6,
-            "grammar": 6.5,
+            "grammar": 6,
             "pronunciation": 6
           },
           "offTopic": false,
           "meaningfulWords": 107,
-          "latencyMs": 88707
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14419
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:28:43.612Z",
+          "overall": 6,
+          "criteria": {
+            "fluency": 6,
+            "vocabulary": 6,
+            "grammar": 6,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 107,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14450
         }
       ]
     },
@@ -641,45 +713,51 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:21:17.805Z",
+          "timestamp": "2026-12-11T03:28:48.097Z",
           "overall": 6.5,
           "criteria": {
-            "fluency": 6.5,
+            "fluency": 7,
             "vocabulary": 6.5,
             "grammar": 6.5,
-            "pronunciation": 6
+            "pronunciation": 6.5
           },
           "offTopic": false,
           "meaningfulWords": 173,
-          "latencyMs": 24245
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T14:21:33.069Z",
-          "overall": 6.5,
-          "criteria": {
-            "fluency": 6.5,
-            "vocabulary": 6.5,
-            "grammar": 6.5,
-            "pronunciation": 6
-          },
-          "offTopic": false,
-          "meaningfulWords": 173,
-          "latencyMs": 19146
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 13827
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:21:48.082Z",
+          "timestamp": "2026-12-11T03:28:53.347Z",
           "overall": 6.5,
           "criteria": {
             "fluency": 6.5,
             "vocabulary": 6.5,
             "grammar": 6.5,
-            "pronunciation": 6
+            "pronunciation": 6.5
           },
           "offTopic": false,
           "meaningfulWords": 173,
-          "latencyMs": 37149
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14372
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:29:28.681Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 7,
+            "vocabulary": 7,
+            "grammar": 7,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 173,
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "latencyMs": 44809
         }
       ]
     },
@@ -693,35 +771,39 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:21:38.777Z",
-          "overall": 7,
+          "timestamp": "2026-12-11T03:29:03.727Z",
+          "overall": 6.5,
           "criteria": {
             "fluency": 6.5,
-            "vocabulary": 7,
-            "grammar": 7,
-            "pronunciation": 6.5
+            "vocabulary": 6.5,
+            "grammar": 6.5,
+            "pronunciation": 6
           },
           "offTopic": false,
           "meaningfulWords": 135,
-          "latencyMs": 20813
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T14:21:53.415Z",
-          "overall": 7,
-          "criteria": {
-            "fluency": 6.5,
-            "vocabulary": 7,
-            "grammar": 7,
-            "pronunciation": 6.5
-          },
-          "offTopic": false,
-          "meaningfulWords": 135,
-          "latencyMs": 20191
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15366
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:21:58.209Z",
+          "timestamp": "2026-12-11T03:29:18.585Z",
+          "overall": 7,
+          "criteria": {
+            "fluency": 6.5,
+            "vocabulary": 7,
+            "grammar": 7,
+            "pronunciation": 6.5
+          },
+          "offTopic": false,
+          "meaningfulWords": 135,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14599
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:29:38.308Z",
           "overall": 7,
           "criteria": {
             "fluency": 7,
@@ -731,7 +813,9 @@
           },
           "offTopic": false,
           "meaningfulWords": 135,
-          "latencyMs": 19266
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "latencyMs": 44702
         }
       ]
     },
@@ -744,46 +828,52 @@
       "referenceNotes": "Natural, expressive, well-paced answers with accurate idioms and complex clauses.",
       "runs": [
         {
-          "run": 3,
-          "timestamp": "2026-12-09T14:22:13.762Z",
-          "overall": 6.5,
-          "criteria": {
-            "fluency": 6.5,
-            "vocabulary": 6.5,
-            "grammar": 6.5,
-            "pronunciation": 6
-          },
-          "offTopic": false,
-          "meaningfulWords": 127,
-          "latencyMs": 20194
-        },
-        {
           "run": 1,
-          "timestamp": "2026-12-09T14:22:23.439Z",
+          "timestamp": "2026-12-11T03:29:33.637Z",
           "overall": 6.5,
           "criteria": {
             "fluency": 6.5,
             "vocabulary": 6.5,
-            "grammar": 6.5,
-            "pronunciation": 6
-          },
-          "offTopic": false,
-          "meaningfulWords": 127,
-          "latencyMs": 37458
-        },
-        {
-          "run": 2,
-          "timestamp": "2026-12-09T14:22:28.008Z",
-          "overall": 7,
-          "criteria": {
-            "fluency": 7,
-            "vocabulary": 7,
             "grammar": 6.5,
             "pronunciation": 6.5
           },
           "offTopic": false,
           "meaningfulWords": 127,
-          "latencyMs": 39768
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14800
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:29:43.572Z",
+          "overall": 6.5,
+          "criteria": {
+            "fluency": 6.5,
+            "vocabulary": 6.5,
+            "grammar": 6.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 127,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14632
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:29:48.531Z",
+          "overall": 6.5,
+          "criteria": {
+            "fluency": 6.5,
+            "vocabulary": 6.5,
+            "grammar": 6.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 127,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14631
         }
       ]
     },
@@ -796,36 +886,40 @@
       "referenceNotes": "Richly developed (~210 words), effortless discourse markers, precise collocations, wide grammatical range.",
       "runs": [
         {
-          "run": 2,
-          "timestamp": "2026-12-09T14:22:32.809Z",
+          "run": 1,
+          "timestamp": "2026-12-11T03:29:54.105Z",
           "overall": 7,
           "criteria": {
             "fluency": 7,
-            "vocabulary": 7,
+            "vocabulary": 6.5,
             "grammar": 7,
             "pronunciation": 6.5
           },
           "offTopic": false,
           "meaningfulWords": 205,
-          "latencyMs": 18888
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15541
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:22:42.854Z",
-          "overall": 6.5,
+          "timestamp": "2026-12-11T03:30:03.516Z",
+          "overall": 7,
           "criteria": {
             "fluency": 7,
             "vocabulary": 6.5,
-            "grammar": 6.5,
+            "grammar": 7,
             "pronunciation": 6.5
           },
           "offTopic": false,
           "meaningfulWords": 205,
-          "latencyMs": 19256
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14723
         },
         {
-          "run": 1,
-          "timestamp": "2026-12-09T14:23:27.265Z",
+          "run": 2,
+          "timestamp": "2026-12-11T03:30:13.370Z",
           "overall": 6.5,
           "criteria": {
             "fluency": 6.5,
@@ -835,7 +929,9 @@
           },
           "offTopic": false,
           "meaningfulWords": 205,
-          "latencyMs": 88902
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 29533
         }
       ]
     },
@@ -849,7 +945,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:22:55.516Z",
+          "timestamp": "2026-12-11T03:30:08.487Z",
           "overall": 7,
           "criteria": {
             "fluency": 7,
@@ -859,11 +955,13 @@
           },
           "offTopic": false,
           "meaningfulWords": 155,
-          "latencyMs": 27350
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14115
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:23:17.506Z",
+          "timestamp": "2026-12-11T03:30:33.876Z",
           "overall": 7,
           "criteria": {
             "fluency": 7,
@@ -873,21 +971,25 @@
           },
           "offTopic": false,
           "meaningfulWords": 155,
-          "latencyMs": 44544
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 30105
         },
         {
           "run": 3,
-          "timestamp": "2026-12-09T14:24:10.079Z",
-          "overall": 7.5,
+          "timestamp": "2026-12-11T03:30:38.727Z",
+          "overall": 7,
           "criteria": {
-            "fluency": 7.5,
-            "vocabulary": 7.5,
-            "grammar": 7.5,
-            "pronunciation": 7
+            "fluency": 7,
+            "vocabulary": 7,
+            "grammar": 7,
+            "pronunciation": 6.5
           },
           "offTopic": false,
           "meaningfulWords": 155,
-          "latencyMs": 87072
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 29988
         }
       ]
     },
@@ -901,21 +1003,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:23:57.583Z",
-          "overall": 7,
-          "criteria": {
-            "fluency": 7,
-            "vocabulary": 7,
-            "grammar": 7,
-            "pronunciation": 6.5
-          },
-          "offTopic": false,
-          "meaningfulWords": 126,
-          "latencyMs": 61911
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T14:24:05.443Z",
+          "timestamp": "2026-12-11T03:30:43.510Z",
           "overall": 6.5,
           "criteria": {
             "fluency": 6.5,
@@ -925,11 +1013,29 @@
           },
           "offTopic": false,
           "meaningfulWords": 126,
-          "latencyMs": 38021
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 29881
         },
         {
           "run": 2,
-          "timestamp": "2026-12-09T14:24:44.375Z",
+          "timestamp": "2026-12-11T03:30:48.801Z",
+          "overall": 6.5,
+          "criteria": {
+            "fluency": 6.5,
+            "vocabulary": 6.5,
+            "grammar": 6.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 126,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14673
+        },
+        {
+          "run": 3,
+          "timestamp": "2026-12-11T03:31:23.595Z",
           "overall": 7,
           "criteria": {
             "fluency": 7,
@@ -939,7 +1045,9 @@
           },
           "offTopic": false,
           "meaningfulWords": 126,
-          "latencyMs": 86704
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "latencyMs": 44604
         }
       ]
     },
@@ -953,7 +1061,23 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:24:34.702Z",
+          "timestamp": "2026-12-11T03:30:58.609Z",
+          "overall": 6.5,
+          "criteria": {
+            "fluency": 6.5,
+            "vocabulary": 6.5,
+            "grammar": 6.5,
+            "pronunciation": 6
+          },
+          "offTopic": false,
+          "meaningfulWords": 186,
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14839
+        },
+        {
+          "run": 2,
+          "timestamp": "2026-12-11T03:31:04.199Z",
           "overall": 7,
           "criteria": {
             "fluency": 7,
@@ -963,11 +1087,13 @@
           },
           "offTopic": false,
           "meaningfulWords": 186,
-          "latencyMs": 36963
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15135
         },
         {
-          "run": 2,
-          "timestamp": "2026-12-09T14:24:53.203Z",
+          "run": 3,
+          "timestamp": "2026-12-11T03:31:28.708Z",
           "overall": 6.5,
           "criteria": {
             "fluency": 6.5,
@@ -977,21 +1103,9 @@
           },
           "offTopic": false,
           "meaningfulWords": 186,
-          "latencyMs": 47604
-        },
-        {
-          "run": 3,
-          "timestamp": "2026-12-09T14:24:55.592Z",
-          "overall": 7,
-          "criteria": {
-            "fluency": 7,
-            "vocabulary": 6.5,
-            "grammar": 7,
-            "pronunciation": 6.5
-          },
-          "offTopic": false,
-          "meaningfulWords": 186,
-          "latencyMs": 45363
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 29846
         }
       ]
     },
@@ -1005,7 +1119,7 @@
       "runs": [
         {
           "run": 1,
-          "timestamp": "2026-12-09T14:25:16.650Z",
+          "timestamp": "2026-12-11T03:31:18.912Z",
           "overall": 7.5,
           "criteria": {
             "fluency": 7.5,
@@ -1015,38 +1129,44 @@
           },
           "offTopic": false,
           "meaningfulWords": 205,
-          "latencyMs": 41792
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 14457
         },
         {
-          "run": 3,
-          "timestamp": "2026-12-09T14:25:34.072Z",
+          "run": 2,
+          "timestamp": "2026-12-11T03:31:34.592Z",
           "overall": 7.5,
           "criteria": {
-            "fluency": 7.5,
-            "vocabulary": 8,
+            "fluency": 7,
+            "vocabulary": 7.5,
             "grammar": 7.5,
             "pronunciation": 7
           },
           "offTopic": false,
           "meaningfulWords": 205,
-          "latencyMs": 40706
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15419
         },
         {
-          "run": 2,
-          "timestamp": "2026-12-09T14:25:46.586Z",
-          "overall": 7,
+          "run": 3,
+          "timestamp": "2026-12-11T03:31:38.983Z",
+          "overall": 7.5,
           "criteria": {
-            "fluency": 6.5,
-            "vocabulary": 7,
+            "fluency": 7.5,
+            "vocabulary": 7.5,
             "grammar": 7,
-            "pronunciation": 6.5
+            "pronunciation": 7
           },
           "offTopic": false,
           "meaningfulWords": 205,
-          "latencyMs": 62045
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "latencyMs": 15128
         }
       ]
     }
   },
-  "completedAt": "2026-12-09T14:25:46.748Z"
+  "completedAt": "2026-12-11T03:31:39.246Z"
 }

@@ -1,0 +1,40 @@
+sequenceDiagram
+    autonumber
+    actor ND as Người dùng
+    participant FE as Giao diện React
+    participant BE as API Express
+    participant DB as PostgreSQL
+    participant GG as Google OAuth
+
+    ND->>FE: Mở chức năng đăng nhập
+    alt Đăng nhập bằng Email và Mật khẩu
+        ND->>FE: Nhập email, mật khẩu và gửi
+        FE->>BE: POST /api/auth/login
+        BE->>DB: Tìm tài khoản theo email
+        DB-->>BE: Bản ghi người dùng kèm mật khẩu băm
+        BE->>BE: Kiểm tra bcrypt, trạng thái xác thực và cờ khóa
+        alt Hợp lệ và đã xác thực email
+            BE-->>FE: Trả JWT kèm vai trò
+            FE-->>ND: Chuyển vào trang chủ theo vai trò
+        else Chưa xác thực email
+            BE-->>FE: Mã 403 yêu cầu nhập mã OTP 6 số
+            FE-->>ND: Mở màn hình xác thực email
+        else Sai mật khẩu hoặc tài khoản bị khóa
+            BE-->>FE: Mã 400/403 kèm thông báo lỗi
+            FE-->>ND: Hiển thị thông báo yêu cầu nhập lại
+        end
+    else Đăng nhập bằng tài khoản Google
+        ND->>FE: Chọn tài khoản Google
+        FE->>GG: Xác thực OAuth2
+        GG-->>FE: Trả mã chứng thực Google
+        FE->>BE: POST /api/auth/google
+        BE->>GG: Xác minh chữ ký và lấy thông tin email
+        BE->>DB: Tìm theo googleId hoặc liên kết theo email
+        alt Tài khoản hoạt động bình thường
+            BE-->>FE: Trả JWT kèm vai trò
+            FE-->>ND: Chuyển vào trang chủ theo vai trò
+        else Tài khoản bị khóa hoặc đã xóa mềm
+            BE-->>FE: Mã 403 từ chối truy cập
+            FE-->>ND: Hiển thị thông báo lỗi
+        end
+    end

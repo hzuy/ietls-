@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T02:30:11.209Z",
+  "generatedAt": "2026-12-11T03:31:39.248Z",
   "writing": {
     "skill": "writing",
     "sampleCount": 30,
@@ -10,75 +10,89 @@
       "fallback": "groq (openai/gpt-oss-120b)"
     },
     "providerCounts": {
-      "unrecorded": 90
+      "Gemini": 90
+    },
+    "byProvider": {
+      "Gemini": {
+        "count": 90,
+        "sharePct": 100,
+        "mae": 0.278,
+        "meanBias": 0.089,
+        "within05Count": 86,
+        "within05Rate": 95.56,
+        "within10Rate": 100,
+        "pearsonR": 0.926,
+        "meanLatencyMs": 17712,
+        "p50LatencyMs": 16460
+      }
     },
     "accuracyBySampleMean": {
-      "mae": 0.35,
-      "rmse": 0.448,
-      "meanBias": 0.183,
-      "within05Rate": 86.67,
-      "within05Count": 26,
-      "within10Rate": 96.67,
-      "within10Count": 29,
-      "exactRoundedRate": 40,
-      "pearsonR": 0.916,
-      "spearmanRho": 0.898
+      "mae": 0.278,
+      "rmse": 0.385,
+      "meanBias": 0.089,
+      "within05Rate": 93.33,
+      "within05Count": 28,
+      "within10Rate": 100,
+      "within10Count": 30,
+      "exactRoundedRate": 50,
+      "pearsonR": 0.934,
+      "spearmanRho": 0.964
     },
     "perCriterion": {
       "task_achievement": {
-        "mae": 0.328,
-        "meanBias": 0.039,
-        "within05Count": 25,
-        "within05Rate": 83.33,
-        "within10Rate": 100,
-        "pearsonR": 0.918
-      },
-      "coherence_cohesion": {
-        "mae": 0.55,
-        "meanBias": 0.317,
-        "within05Count": 20,
-        "within05Rate": 66.67,
-        "within10Rate": 96.67,
-        "pearsonR": 0.86
-      },
-      "lexical_resource": {
-        "mae": 0.283,
-        "meanBias": 0.061,
+        "mae": 0.267,
+        "meanBias": 0,
         "within05Count": 28,
         "within05Rate": 93.33,
+        "within10Rate": 100,
+        "pearsonR": 0.934
+      },
+      "coherence_cohesion": {
+        "mae": 0.494,
+        "meanBias": 0.228,
+        "within05Count": 23,
+        "within05Rate": 76.67,
         "within10Rate": 96.67,
-        "pearsonR": 0.911
+        "pearsonR": 0.875
+      },
+      "lexical_resource": {
+        "mae": 0.25,
+        "meanBias": 0.006,
+        "within05Count": 28,
+        "within05Rate": 93.33,
+        "within10Rate": 100,
+        "pearsonR": 0.935
       },
       "grammatical_range": {
-        "mae": 0.311,
-        "meanBias": 0.111,
-        "within05Count": 26,
-        "within05Rate": 86.67,
+        "mae": 0.256,
+        "meanBias": 0.056,
+        "within05Count": 28,
+        "within05Rate": 93.33,
         "within10Rate": 100,
-        "pearsonR": 0.922
+        "pearsonR": 0.937
       }
     },
     "accuracyAcrossAllRuns": {
-      "mae": 0.361,
-      "within05Rate": 88.89,
-      "within10Rate": 96.67,
-      "pearsonR": 0.88
+      "mae": 0.278,
+      "within05Rate": 95.56,
+      "within10Rate": 100,
+      "pearsonR": 0.926
     },
     "stability3Runs": {
-      "meanStdDev": 0.171,
-      "maxRange": 1.5,
-      "exactAll3Count": 15,
-      "exactAll3Rate": 50,
-      "rangeWithin05Count": 24,
-      "rangeWithin05Rate": 80
+      "meanStdDev": 0.055,
+      "maxRange": 0.5,
+      "exactAll3Count": 23,
+      "exactAll3Rate": 76.67,
+      "rangeWithin05Count": 30,
+      "rangeWithin05Rate": 100
     },
     "latencyMs": {
       "count": 90,
-      "min": 7195,
-      "mean": 68887,
-      "p50": 53311,
-      "p95": 141924,
-      "max": 227398
+      "min": 10836,
+      "mean": 17712,
+      "p50": 16460,
+      "p95": 32107,
+      "max": 47660
     },
     "errorCases": [
       {
@@ -87,130 +101,55 @@
         "subType": "Task 2",
         "referenceBand": 8,
         "runs": [
+          7,
           7.5,
-          6.5,
-          6.5
+          7
         ],
-        "meanAI": 6.83,
+        "meanAI": 7.17,
         "roundedAI": 7,
-        "signedError": -1.17,
-        "absError": 1.17,
-        "stdDev": 0.471,
-        "range": 1,
-        "avgLatencyMs": 156692,
+        "signedError": -0.83,
+        "absError": 0.83,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 15888,
         "lastCriteria": {
           "task_achievement": 7,
-          "coherence_cohesion": 6,
-          "lexical_resource": 5.5,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
           "grammatical_range": 7
         },
         "referenceNotes": "Band 8 exemplar (~330 words): razor-sharp thesis, sophisticated argumentation, effortless cohesion, wide range of natural academic collocations and complex structures with zero intrusive errors."
       },
       {
-        "id": "W21",
-        "topic": "University Student Enrollment Table",
-        "subType": "Task 1",
-        "referenceBand": 6.5,
+        "id": "W30",
+        "topic": "Meritocracy & Educational Inequality",
+        "subType": "Task 2",
+        "referenceBand": 8,
         "runs": [
           7,
           7.5,
-          7.5
-        ],
-        "meanAI": 7.33,
-        "roundedAI": 7.5,
-        "signedError": 0.83,
-        "absError": 0.83,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 89954,
-        "lastCriteria": {
-          "task_achievement": 7.5,
-          "coherence_cohesion": 7.5,
-          "lexical_resource": 7,
-          "grammatical_range": 7.5
-        },
-        "referenceNotes": "Accurate synthesis of two dimensions (~180 words), sharp overview, strong comparative structures."
-      },
-      {
-        "id": "W08",
-        "topic": "University Tuition Fees",
-        "subType": "Task 2",
-        "referenceBand": 5.5,
-        "runs": [
-          6.5,
-          6,
-          6
-        ],
-        "meanAI": 6.17,
-        "roundedAI": 6,
-        "signedError": 0.67,
-        "absError": 0.67,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 71480,
-        "lastCriteria": {
-          "task_achievement": 6,
-          "coherence_cohesion": 6.5,
-          "lexical_resource": 6,
-          "grammatical_range": 6
-        },
-        "referenceNotes": "Full length (~260 words), covers both views + opinion, clear paragraphing, but vocabulary is mostly everyday/general and complex sentences occasionally contain errors."
-      },
-      {
-        "id": "W17",
-        "topic": "Tourism and Local Culture",
-        "subType": "Task 2",
-        "referenceBand": 6.5,
-        "runs": [
-          7,
-          7,
-          7.5
+          7
         ],
         "meanAI": 7.17,
         "roundedAI": 7,
-        "signedError": 0.67,
-        "absError": 0.67,
+        "signedError": -0.83,
+        "absError": 0.83,
         "stdDev": 0.236,
         "range": 0.5,
-        "avgLatencyMs": 59562,
+        "avgLatencyMs": 16535,
         "lastCriteria": {
-          "task_achievement": 7.5,
-          "coherence_cohesion": 7.5,
+          "task_achievement": 7,
+          "coherence_cohesion": 6.5,
           "lexical_resource": 7,
           "grammatical_range": 7
         },
-        "referenceNotes": "Strong argument (~290 words), nuanced evaluation, good range of academic lexis and complex clauses with very few slips."
+        "referenceNotes": "Band 8 exemplar (~330 words): nuanced sociological perspective, natural flow, precise vocabulary, full grammatical flexibility."
       }
     ],
     "perItem": [
       {
         "id": "W01",
         "topic": "Technology & Social Interaction",
-        "subType": "Task 2",
-        "referenceBand": 4.5,
-        "runs": [
-          5,
-          5,
-          4.5
-        ],
-        "meanAI": 4.83,
-        "roundedAI": 5,
-        "signedError": 0.33,
-        "absError": 0.33,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 39141,
-        "lastCriteria": {
-          "task_achievement": 3.5,
-          "coherence_cohesion": 5,
-          "lexical_resource": 4.5,
-          "grammatical_range": 4.5
-        },
-        "referenceNotes": "Under-length (~145 words), basic repetitive vocabulary, frequent grammar/subject-verb errors, minimal paragraphing and weak cohesion."
-      },
-      {
-        "id": "W02",
-        "topic": "Remote Work",
         "subType": "Task 2",
         "referenceBand": 4.5,
         "runs": [
@@ -224,12 +163,37 @@
         "absError": 0.17,
         "stdDev": 0.236,
         "range": 0.5,
-        "avgLatencyMs": 54382,
+        "avgLatencyMs": 16157,
         "lastCriteria": {
-          "task_achievement": 3.5,
-          "coherence_cohesion": 5.5,
+          "task_achievement": 4,
+          "coherence_cohesion": 5,
           "lexical_resource": 5,
           "grammatical_range": 5
+        },
+        "referenceNotes": "Under-length (~145 words), basic repetitive vocabulary, frequent grammar/subject-verb errors, minimal paragraphing and weak cohesion."
+      },
+      {
+        "id": "W02",
+        "topic": "Remote Work",
+        "subType": "Task 2",
+        "referenceBand": 4.5,
+        "runs": [
+          4.5,
+          4.5,
+          4.5
+        ],
+        "meanAI": 4.5,
+        "roundedAI": 4.5,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 17278,
+        "lastCriteria": {
+          "task_achievement": 4,
+          "coherence_cohesion": 5,
+          "lexical_resource": 4.5,
+          "grammatical_range": 4.5
         },
         "referenceNotes": "Short (~155 words), simple sentences, recurring tense/article errors, limited lexical range."
       },
@@ -240,16 +204,16 @@
         "referenceBand": 4.5,
         "runs": [
           4.5,
-          5,
+          4.5,
           4.5
         ],
-        "meanAI": 4.67,
+        "meanAI": 4.5,
         "roundedAI": 4.5,
-        "signedError": 0.17,
-        "absError": 0.17,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 57980,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 17294,
         "lastCriteria": {
           "task_achievement": 4.5,
           "coherence_cohesion": 5,
@@ -274,12 +238,12 @@
         "absError": 0.5,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 44443,
+        "avgLatencyMs": 18473,
         "lastCriteria": {
           "task_achievement": 5,
           "coherence_cohesion": 6,
           "lexical_resource": 5.5,
-          "grammatical_range": 5
+          "grammatical_range": 5.5
         },
         "referenceNotes": "Meets word count (~210 words, slightly under 250), basic ideas with some repetition, noticeable grammar and collocation errors, simple linkers."
       },
@@ -299,12 +263,12 @@
         "absError": 0.5,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 34981,
+        "avgLatencyMs": 23075,
         "lastCriteria": {
           "task_achievement": 5,
           "coherence_cohesion": 6,
           "lexical_resource": 5.5,
-          "grammatical_range": 5.5
+          "grammatical_range": 5
         },
         "referenceNotes": "Addresses both parts superficially (~230 words), predictable vocabulary, frequent article/plural errors, mechanical connectors."
       },
@@ -314,17 +278,17 @@
         "subType": "Task 1",
         "referenceBand": 5,
         "runs": [
-          5.5,
+          5,
           5,
           5
         ],
-        "meanAI": 5.17,
+        "meanAI": 5,
         "roundedAI": 5,
-        "signedError": 0.17,
-        "absError": 0.17,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 63869,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 19463,
         "lastCriteria": {
           "task_achievement": 5,
           "coherence_cohesion": 5.5,
@@ -341,17 +305,17 @@
         "runs": [
           5,
           5,
-          5.5
+          5
         ],
-        "meanAI": 5.17,
+        "meanAI": 5,
         "roundedAI": 5,
-        "signedError": 0.17,
-        "absError": 0.17,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 52664,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 19252,
         "lastCriteria": {
-          "task_achievement": 6,
+          "task_achievement": 5,
           "coherence_cohesion": 5.5,
           "lexical_resource": 5,
           "grammatical_range": 5
@@ -364,20 +328,20 @@
         "subType": "Task 2",
         "referenceBand": 5.5,
         "runs": [
-          6.5,
+          6,
           6,
           6
         ],
-        "meanAI": 6.17,
+        "meanAI": 6,
         "roundedAI": 6,
-        "signedError": 0.67,
-        "absError": 0.67,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 71480,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 16555,
         "lastCriteria": {
           "task_achievement": 6,
-          "coherence_cohesion": 6.5,
+          "coherence_cohesion": 6,
           "lexical_resource": 6,
           "grammatical_range": 6
         },
@@ -390,18 +354,18 @@
         "referenceBand": 5.5,
         "runs": [
           5.5,
-          5.5,
-          5.5
+          6,
+          6
         ],
-        "meanAI": 5.5,
-        "roundedAI": 5.5,
-        "signedError": 0,
-        "absError": 0,
-        "stdDev": 0,
-        "range": 0,
-        "avgLatencyMs": 48612,
+        "meanAI": 5.83,
+        "roundedAI": 6,
+        "signedError": 0.33,
+        "absError": 0.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 17164,
         "lastCriteria": {
-          "task_achievement": 5.5,
+          "task_achievement": 6,
           "coherence_cohesion": 6,
           "lexical_resource": 5.5,
           "grammatical_range": 5.5
@@ -424,7 +388,7 @@
         "absError": 0.5,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 39945,
+        "avgLatencyMs": 32198,
         "lastCriteria": {
           "task_achievement": 5,
           "coherence_cohesion": 6.5,
@@ -449,7 +413,7 @@
         "absError": 0.5,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 45951,
+        "avgLatencyMs": 15862,
         "lastCriteria": {
           "task_achievement": 6,
           "coherence_cohesion": 6,
@@ -466,18 +430,18 @@
         "runs": [
           6,
           6,
-          6
+          6.5
         ],
-        "meanAI": 6,
+        "meanAI": 6.17,
         "roundedAI": 6,
-        "signedError": 0,
-        "absError": 0,
-        "stdDev": 0,
-        "range": 0,
-        "avgLatencyMs": 50209,
+        "signedError": 0.17,
+        "absError": 0.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 17381,
         "lastCriteria": {
-          "task_achievement": 6,
-          "coherence_cohesion": 6,
+          "task_achievement": 6.5,
+          "coherence_cohesion": 6.5,
           "lexical_resource": 6,
           "grammatical_range": 6
         },
@@ -499,10 +463,10 @@
         "absError": 0,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 31556,
+        "avgLatencyMs": 16270,
         "lastCriteria": {
-          "task_achievement": 6.5,
-          "coherence_cohesion": 6,
+          "task_achievement": 6,
+          "coherence_cohesion": 6.5,
           "lexical_resource": 6,
           "grammatical_range": 6
         },
@@ -524,7 +488,7 @@
         "absError": 0,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 50477,
+        "avgLatencyMs": 21380,
         "lastCriteria": {
           "task_achievement": 6,
           "coherence_cohesion": 6.5,
@@ -549,11 +513,11 @@
         "absError": 0,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 43669,
+        "avgLatencyMs": 22294,
         "lastCriteria": {
           "task_achievement": 6,
-          "coherence_cohesion": 6.5,
-          "lexical_resource": 6,
+          "coherence_cohesion": 6,
+          "lexical_resource": 5.5,
           "grammatical_range": 6
         },
         "referenceNotes": "Clear overview, accurate grouping and comparison (~175 words), good variety of verbs and structures."
@@ -574,11 +538,11 @@
         "absError": 0,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 41886,
+        "avgLatencyMs": 16226,
         "lastCriteria": {
           "task_achievement": 6,
-          "coherence_cohesion": 6.5,
-          "lexical_resource": 6,
+          "coherence_cohesion": 6,
+          "lexical_resource": 5.5,
           "grammatical_range": 6
         },
         "referenceNotes": "Good process overview, proper passive voice and sequencing markers (~165 words), clear and accurate."
@@ -590,20 +554,20 @@
         "referenceBand": 6.5,
         "runs": [
           7,
-          7,
-          7.5
+          6.5,
+          7
         ],
-        "meanAI": 7.17,
+        "meanAI": 6.83,
         "roundedAI": 7,
-        "signedError": 0.67,
-        "absError": 0.67,
+        "signedError": 0.33,
+        "absError": 0.33,
         "stdDev": 0.236,
         "range": 0.5,
-        "avgLatencyMs": 59562,
+        "avgLatencyMs": 14996,
         "lastCriteria": {
-          "task_achievement": 7.5,
-          "coherence_cohesion": 7.5,
-          "lexical_resource": 7,
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
+          "lexical_resource": 6.5,
           "grammatical_range": 7
         },
         "referenceNotes": "Strong argument (~290 words), nuanced evaluation, good range of academic lexis and complex clauses with very few slips."
@@ -624,7 +588,7 @@
         "absError": 0.5,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 52555,
+        "avgLatencyMs": 16065,
         "lastCriteria": {
           "task_achievement": 7,
           "coherence_cohesion": 7,
@@ -649,11 +613,11 @@
         "absError": 0.5,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 58826,
+        "avgLatencyMs": 16322,
         "lastCriteria": {
           "task_achievement": 7,
           "coherence_cohesion": 7,
-          "lexical_resource": 7,
+          "lexical_resource": 6.5,
           "grammatical_range": 7
         },
         "referenceNotes": "Clear stance (~280 words), well-supported paragraphs, precise vocabulary and natural complex sentences."
@@ -674,9 +638,9 @@
         "absError": 0.5,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 82419,
+        "avgLatencyMs": 15110,
         "lastCriteria": {
-          "task_achievement": 6.5,
+          "task_achievement": 7,
           "coherence_cohesion": 7,
           "lexical_resource": 7,
           "grammatical_range": 7
@@ -690,21 +654,21 @@
         "referenceBand": 6.5,
         "runs": [
           7,
-          7.5,
-          7.5
+          7,
+          7
         ],
-        "meanAI": 7.33,
-        "roundedAI": 7.5,
-        "signedError": 0.83,
-        "absError": 0.83,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 89954,
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 15993,
         "lastCriteria": {
-          "task_achievement": 7.5,
-          "coherence_cohesion": 7.5,
-          "lexical_resource": 7,
-          "grammatical_range": 7.5
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
+          "lexical_resource": 6.5,
+          "grammatical_range": 7
         },
         "referenceNotes": "Accurate synthesis of two dimensions (~180 words), sharp overview, strong comparative structures."
       },
@@ -715,21 +679,21 @@
         "referenceBand": 7,
         "runs": [
           7,
-          7.5,
-          8
+          7,
+          7
         ],
-        "meanAI": 7.5,
-        "roundedAI": 7.5,
-        "signedError": 0.5,
-        "absError": 0.5,
-        "stdDev": 0.408,
-        "range": 1,
-        "avgLatencyMs": 115214,
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 16503,
         "lastCriteria": {
-          "task_achievement": 8,
-          "coherence_cohesion": 8,
-          "lexical_resource": 7.5,
-          "grammatical_range": 7.5
+          "task_achievement": 6.5,
+          "coherence_cohesion": 7,
+          "lexical_resource": 6.5,
+          "grammatical_range": 7
         },
         "referenceNotes": "Cohesive, persuasive (~305 words), sophisticated vocabulary, varied complex structures with high grammatical accuracy."
       },
@@ -749,7 +713,7 @@
         "absError": 0,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 36333,
+        "avgLatencyMs": 17304,
         "lastCriteria": {
           "task_achievement": 7,
           "coherence_cohesion": 7,
@@ -764,22 +728,22 @@
         "subType": "Task 2",
         "referenceBand": 7,
         "runs": [
-          7.5,
-          7.5,
-          7.5
+          7,
+          7,
+          7
         ],
-        "meanAI": 7.5,
-        "roundedAI": 7.5,
-        "signedError": 0.5,
-        "absError": 0.5,
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 0,
+        "absError": 0,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 93628,
+        "avgLatencyMs": 15633,
         "lastCriteria": {
-          "task_achievement": 7.5,
-          "coherence_cohesion": 7.5,
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
           "lexical_resource": 7,
-          "grammatical_range": 7.5
+          "grammatical_range": 7
         },
         "referenceNotes": "Well-balanced discussion (~305 words), nuanced thesis, high lexical and grammatical control."
       },
@@ -789,20 +753,20 @@
         "subType": "Task 1",
         "referenceBand": 7,
         "runs": [
-          8,
+          7,
           7,
           7
         ],
-        "meanAI": 7.33,
-        "roundedAI": 7.5,
-        "signedError": 0.33,
-        "absError": 0.33,
-        "stdDev": 0.471,
-        "range": 1,
-        "avgLatencyMs": 133109,
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 15363,
         "lastCriteria": {
-          "task_achievement": 6.5,
-          "coherence_cohesion": 6.5,
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
           "lexical_resource": 7,
           "grammatical_range": 7
         },
@@ -814,20 +778,20 @@
         "subType": "Task 2",
         "referenceBand": 7.5,
         "runs": [
-          7.5,
+          7,
           7,
           7
         ],
-        "meanAI": 7.17,
+        "meanAI": 7,
         "roundedAI": 7,
-        "signedError": -0.33,
-        "absError": 0.33,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 106144,
+        "signedError": -0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 15955,
         "lastCriteria": {
-          "task_achievement": 6.5,
-          "coherence_cohesion": 6.5,
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
           "lexical_resource": 7,
           "grammatical_range": 7
         },
@@ -841,20 +805,20 @@
         "runs": [
           7,
           7,
-          8
+          7
         ],
-        "meanAI": 7.33,
-        "roundedAI": 7.5,
-        "signedError": -0.17,
-        "absError": 0.17,
-        "stdDev": 0.471,
-        "range": 1,
-        "avgLatencyMs": 91297,
+        "meanAI": 7,
+        "roundedAI": 7,
+        "signedError": -0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 16402,
         "lastCriteria": {
-          "task_achievement": 8,
-          "coherence_cohesion": 8,
-          "lexical_resource": 7.5,
-          "grammatical_range": 7.5
+          "task_achievement": 7,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
+          "grammatical_range": 7
         },
         "referenceNotes": "Sophisticated argument (~315 words), nuanced concessions, rich and natural academic lexis, near error-free syntax."
       },
@@ -865,21 +829,21 @@
         "referenceBand": 7.5,
         "runs": [
           7.5,
-          6,
+          7,
           7.5
         ],
-        "meanAI": 7,
-        "roundedAI": 7,
-        "signedError": -0.5,
-        "absError": 0.5,
-        "stdDev": 0.707,
-        "range": 1.5,
-        "avgLatencyMs": 132668,
+        "meanAI": 7.33,
+        "roundedAI": 7.5,
+        "signedError": -0.17,
+        "absError": 0.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 16954,
         "lastCriteria": {
           "task_achievement": 7.5,
-          "coherence_cohesion": 7.5,
+          "coherence_cohesion": 7,
           "lexical_resource": 7,
-          "grammatical_range": 7
+          "grammatical_range": 7.5
         },
         "referenceNotes": "Sophisticated synthesis linking income growth to budget shares (~195 words), natural cohesion, error-free grammar."
       },
@@ -889,21 +853,21 @@
         "subType": "Task 2",
         "referenceBand": 8,
         "runs": [
+          7,
           7.5,
-          6.5,
-          6.5
+          7
         ],
-        "meanAI": 6.83,
+        "meanAI": 7.17,
         "roundedAI": 7,
-        "signedError": -1.17,
-        "absError": 1.17,
-        "stdDev": 0.471,
-        "range": 1,
-        "avgLatencyMs": 156692,
+        "signedError": -0.83,
+        "absError": 0.83,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 15888,
         "lastCriteria": {
           "task_achievement": 7,
-          "coherence_cohesion": 6,
-          "lexical_resource": 5.5,
+          "coherence_cohesion": 7,
+          "lexical_resource": 7,
           "grammatical_range": 7
         },
         "referenceNotes": "Band 8 exemplar (~330 words): razor-sharp thesis, sophisticated argumentation, effortless cohesion, wide range of natural academic collocations and complex structures with zero intrusive errors."
@@ -914,19 +878,19 @@
         "subType": "Task 2",
         "referenceBand": 8,
         "runs": [
-          8,
-          8,
+          7,
+          7.5,
           7
         ],
-        "meanAI": 7.67,
-        "roundedAI": 7.5,
-        "signedError": -0.33,
-        "absError": 0.33,
-        "stdDev": 0.471,
-        "range": 1,
-        "avgLatencyMs": 86977,
+        "meanAI": 7.17,
+        "roundedAI": 7,
+        "signedError": -0.83,
+        "absError": 0.83,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 16535,
         "lastCriteria": {
-          "task_achievement": 6.5,
+          "task_achievement": 7,
           "coherence_cohesion": 6.5,
           "lexical_resource": 7,
           "grammatical_range": 7
@@ -945,75 +909,89 @@
       "fallback": "groq (openai/gpt-oss-120b)"
     },
     "providerCounts": {
-      "unrecorded": 60
+      "Gemini": 60
+    },
+    "byProvider": {
+      "Gemini": {
+        "count": 60,
+        "sharePct": 100,
+        "mae": 0.375,
+        "meanBias": 0.192,
+        "within05Count": 51,
+        "within05Rate": 85,
+        "within10Rate": 100,
+        "pearsonR": 0.912,
+        "meanLatencyMs": 17411,
+        "p50LatencyMs": 14826
+      }
     },
     "accuracyBySampleMean": {
-      "mae": 0.4,
-      "rmse": 0.494,
-      "meanBias": 0.217,
-      "within05Rate": 70,
-      "within05Count": 14,
+      "mae": 0.375,
+      "rmse": 0.496,
+      "meanBias": 0.192,
+      "within05Rate": 80,
+      "within05Count": 16,
       "within10Rate": 100,
       "within10Count": 20,
-      "exactRoundedRate": 35,
-      "pearsonR": 0.943,
-      "spearmanRho": 0.955
+      "exactRoundedRate": 40,
+      "pearsonR": 0.934,
+      "spearmanRho": 0.933
     },
     "perCriterion": {
       "fluency": {
-        "mae": 0.417,
-        "meanBias": 0.233,
-        "within05Count": 14,
-        "within05Rate": 70,
+        "mae": 0.383,
+        "meanBias": 0.183,
+        "within05Count": 15,
+        "within05Rate": 75,
         "within10Rate": 100,
-        "pearsonR": 0.96
+        "pearsonR": 0.932
       },
       "vocabulary": {
-        "mae": 0.292,
-        "meanBias": 0.108,
+        "mae": 0.275,
+        "meanBias": 0.058,
         "within05Count": 18,
         "within05Rate": 90,
         "within10Rate": 100,
-        "pearsonR": 0.938
+        "pearsonR": 0.956
       },
       "grammar": {
-        "mae": 0.283,
-        "meanBias": 0.067,
-        "within05Count": 17,
-        "within05Rate": 85,
+        "mae": 0.25,
+        "meanBias": 0.05,
+        "within05Count": 18,
+        "within05Rate": 90,
         "within10Rate": 100,
-        "pearsonR": 0.951
+        "pearsonR": 0.963
       },
       "pronunciation": {
-        "mae": 0.517,
-        "meanBias": 0.033,
-        "within05Count": 11,
-        "within05Rate": 55,
+        "mae": 0.508,
+        "meanBias": 0.042,
+        "within05Count": 12,
+        "within05Rate": 60,
         "within10Rate": 95,
-        "pearsonR": 0.915
+        "pearsonR": 0.881
       }
     },
     "accuracyAcrossAllRuns": {
-      "mae": 0.4,
+      "mae": 0.375,
       "within05Rate": 85,
       "within10Rate": 100,
-      "pearsonR": 0.904
+      "pearsonR": 0.912
     },
     "stability3Runs": {
-      "meanStdDev": 0.13,
+      "meanStdDev": 0.071,
       "maxRange": 0.5,
-      "exactAll3Count": 9,
-      "exactAll3Rate": 45,
+      "exactAll3Count": 14,
+      "exactAll3Rate": 70,
       "rangeWithin05Count": 20,
       "rangeWithin05Rate": 100
     },
     "latencyMs": {
       "count": 60,
-      "min": 3569,
-      "mean": 51920,
-      "p50": 40706,
-      "p95": 101269,
-      "max": 140107
+      "min": 3366,
+      "mean": 17411,
+      "p50": 14826,
+      "p95": 30396,
+      "max": 44809
     },
     "errorCases": [
       {
@@ -1032,11 +1010,11 @@
         "absError": 1,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 29617,
+        "avgLatencyMs": 7817,
         "lastCriteria": {
           "fluency": 5.5,
           "vocabulary": 5.5,
-          "grammar": 5.5,
+          "grammar": 5,
           "pronunciation": 5.5
         },
         "referenceNotes": "Very brief answers, frequent grammar/tense mistakes, basic vocabulary, noticeable hesitation/repetition."
@@ -1049,72 +1027,22 @@
         "runs": [
           6,
           6,
-          5.5
+          6
         ],
-        "meanAI": 5.83,
+        "meanAI": 6,
         "roundedAI": 6,
-        "signedError": 0.83,
-        "absError": 0.83,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 48481,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 14655,
         "lastCriteria": {
-          "fluency": 5.5,
-          "vocabulary": 5.5,
-          "grammar": 5,
-          "pronunciation": 5.5
-        },
-        "referenceNotes": "Around 130 words, covers cue card points simply, noticeable tense slips (past/present mixing) and basic vocabulary."
-      },
-      {
-        "id": "S02",
-        "topic": "A Book You Enjoyed",
-        "subType": "Part 2",
-        "referenceBand": 4.5,
-        "runs": [
-          5,
-          5,
-          5.5
-        ],
-        "meanAI": 5.17,
-        "roundedAI": 5,
-        "signedError": 0.67,
-        "absError": 0.67,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 18577,
-        "lastCriteria": {
-          "fluency": 5.5,
-          "vocabulary": 5,
-          "grammar": 5,
-          "pronunciation": 5.5
-        },
-        "referenceNotes": "Under 100 words (~82 words), simple repetitive structures, frequent verb tense and article errors, limited development."
-      },
-      {
-        "id": "S05",
-        "topic": "Sports and Health",
-        "subType": "Part 3",
-        "referenceBand": 5,
-        "runs": [
-          6,
-          5.5,
-          5.5
-        ],
-        "meanAI": 5.67,
-        "roundedAI": 5.5,
-        "signedError": 0.67,
-        "absError": 0.67,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 83121,
-        "lastCriteria": {
-          "fluency": 5.5,
+          "fluency": 6,
           "vocabulary": 5.5,
           "grammar": 5.5,
-          "pronunciation": 5.5
+          "pronunciation": 6
         },
-        "referenceNotes": "Basic ideas on abstract questions, short explanations, simple grammar with occasional errors."
+        "referenceNotes": "Around 130 words, covers cue card points simply, noticeable tense slips (past/present mixing) and basic vocabulary."
       },
       {
         "id": "S19",
@@ -1122,49 +1050,49 @@
         "subType": "Part 2",
         "referenceBand": 7.5,
         "runs": [
-          7,
           6.5,
-          7
+          7,
+          6.5
         ],
-        "meanAI": 6.83,
-        "roundedAI": 7,
-        "signedError": -0.67,
-        "absError": 0.67,
+        "meanAI": 6.67,
+        "roundedAI": 6.5,
+        "signedError": -0.83,
+        "absError": 0.83,
         "stdDev": 0.236,
         "range": 0.5,
-        "avgLatencyMs": 43310,
+        "avgLatencyMs": 19940,
         "lastCriteria": {
-          "fluency": 7,
+          "fluency": 6.5,
           "vocabulary": 6.5,
-          "grammar": 7,
+          "grammar": 6.5,
           "pronunciation": 6.5
         },
         "referenceNotes": "Band 7.5 exemplar (~220 words): vivid descriptive detail, effortless coherence, idiomatic yet natural phrasing, high grammatical accuracy."
       },
       {
-        "id": "S20",
-        "topic": "Media, Truth & Society",
+        "id": "S05",
+        "topic": "Sports and Health",
         "subType": "Part 3",
-        "referenceBand": 8,
+        "referenceBand": 5,
         "runs": [
-          7.5,
-          7.5,
-          7
+          5.5,
+          5.5,
+          6
         ],
-        "meanAI": 7.33,
-        "roundedAI": 7.5,
-        "signedError": -0.67,
+        "meanAI": 5.67,
+        "roundedAI": 5.5,
+        "signedError": 0.67,
         "absError": 0.67,
         "stdDev": 0.236,
         "range": 0.5,
-        "avgLatencyMs": 48181,
+        "avgLatencyMs": 15607,
         "lastCriteria": {
-          "fluency": 6.5,
-          "vocabulary": 7,
-          "grammar": 7,
-          "pronunciation": 6.5
+          "fluency": 6,
+          "vocabulary": 5.5,
+          "grammar": 5.5,
+          "pronunciation": 6
         },
-        "referenceNotes": "Band 8 exemplar: incisive, well-argued, natural academic spoken register, rich collocations and effortless complex structures."
+        "referenceNotes": "Basic ideas on abstract questions, short explanations, simple grammar with occasional errors."
       }
     ],
     "perItem": [
@@ -1184,11 +1112,11 @@
         "absError": 1,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 29617,
+        "avgLatencyMs": 7817,
         "lastCriteria": {
           "fluency": 5.5,
           "vocabulary": 5.5,
-          "grammar": 5.5,
+          "grammar": 5,
           "pronunciation": 5.5
         },
         "referenceNotes": "Very brief answers, frequent grammar/tense mistakes, basic vocabulary, noticeable hesitation/repetition."
@@ -1201,20 +1129,20 @@
         "runs": [
           5,
           5,
-          5.5
+          5
         ],
-        "meanAI": 5.17,
+        "meanAI": 5,
         "roundedAI": 5,
-        "signedError": 0.67,
-        "absError": 0.67,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 18577,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 14468,
         "lastCriteria": {
-          "fluency": 5.5,
+          "fluency": 5,
           "vocabulary": 5,
           "grammar": 5,
-          "pronunciation": 5.5
+          "pronunciation": 5
         },
         "referenceNotes": "Under 100 words (~82 words), simple repetitive structures, frequent verb tense and article errors, limited development."
       },
@@ -1234,7 +1162,7 @@
         "absError": 0.5,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 45497,
+        "avgLatencyMs": 14991,
         "lastCriteria": {
           "fluency": 5.5,
           "vocabulary": 5.5,
@@ -1251,20 +1179,20 @@
         "runs": [
           6,
           6,
-          5.5
+          6
         ],
-        "meanAI": 5.83,
+        "meanAI": 6,
         "roundedAI": 6,
-        "signedError": 0.83,
-        "absError": 0.83,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 48481,
+        "signedError": 1,
+        "absError": 1,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 14655,
         "lastCriteria": {
-          "fluency": 5.5,
+          "fluency": 6,
           "vocabulary": 5.5,
-          "grammar": 5,
-          "pronunciation": 5.5
+          "grammar": 5.5,
+          "pronunciation": 6
         },
         "referenceNotes": "Around 130 words, covers cue card points simply, noticeable tense slips (past/present mixing) and basic vocabulary."
       },
@@ -1274,9 +1202,9 @@
         "subType": "Part 3",
         "referenceBand": 5,
         "runs": [
-          6,
           5.5,
-          5.5
+          5.5,
+          6
         ],
         "meanAI": 5.67,
         "roundedAI": 5.5,
@@ -1284,12 +1212,12 @@
         "absError": 0.67,
         "stdDev": 0.236,
         "range": 0.5,
-        "avgLatencyMs": 83121,
+        "avgLatencyMs": 15607,
         "lastCriteria": {
-          "fluency": 5.5,
+          "fluency": 6,
           "vocabulary": 5.5,
           "grammar": 5.5,
-          "pronunciation": 5.5
+          "pronunciation": 6
         },
         "referenceNotes": "Basic ideas on abstract questions, short explanations, simple grammar with occasional errors."
       },
@@ -1309,10 +1237,10 @@
         "absError": 0.5,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 50037,
+        "avgLatencyMs": 13827,
         "lastCriteria": {
           "fluency": 6,
-          "vocabulary": 6,
+          "vocabulary": 5.5,
           "grammar": 6,
           "pronunciation": 6
         },
@@ -1326,19 +1254,19 @@
         "runs": [
           6,
           6,
-          5.5
+          6
         ],
-        "meanAI": 5.83,
+        "meanAI": 6,
         "roundedAI": 6,
-        "signedError": 0.33,
-        "absError": 0.33,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 65065,
+        "signedError": 0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 15202,
         "lastCriteria": {
           "fluency": 6,
           "vocabulary": 5.5,
-          "grammar": 5,
+          "grammar": 5.5,
           "pronunciation": 6
         },
         "referenceNotes": "Good length (~160 words), clear narrative sequence, some attempts at complex clauses with minor errors, everyday vocabulary."
@@ -1359,11 +1287,11 @@
         "absError": 0.5,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 37967,
+        "avgLatencyMs": 14996,
         "lastCriteria": {
           "fluency": 6,
           "vocabulary": 5.5,
-          "grammar": 5.5,
+          "grammar": 6,
           "pronunciation": 6
         },
         "referenceNotes": "Relevant and understandable answers, some development with examples, intermediate vocabulary and grammar."
@@ -1384,11 +1312,11 @@
         "absError": 0,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 112983,
+        "avgLatencyMs": 14267,
         "lastCriteria": {
           "fluency": 6,
           "vocabulary": 6,
-          "grammar": 5.5,
+          "grammar": 6,
           "pronunciation": 6
         },
         "referenceNotes": "Fluent, well-extended Part 1 answers, good everyday + topic vocabulary, mostly accurate complex sentences."
@@ -1409,9 +1337,9 @@
         "absError": 0,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 60433,
+        "avgLatencyMs": 14421,
         "lastCriteria": {
-          "fluency": 6.5,
+          "fluency": 6,
           "vocabulary": 6,
           "grammar": 6,
           "pronunciation": 6
@@ -1434,7 +1362,7 @@
         "absError": 0,
         "stdDev": 0,
         "range": 0,
-        "avgLatencyMs": 87764,
+        "avgLatencyMs": 20093,
         "lastCriteria": {
           "fluency": 6,
           "vocabulary": 6,
@@ -1449,21 +1377,21 @@
         "subType": "Part 1",
         "referenceBand": 6,
         "runs": [
-          6.5,
           6,
-          6.5
+          6,
+          6
         ],
-        "meanAI": 6.33,
-        "roundedAI": 6.5,
-        "signedError": 0.33,
-        "absError": 0.33,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 70406,
+        "meanAI": 6,
+        "roundedAI": 6,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 14630,
         "lastCriteria": {
-          "fluency": 6.5,
+          "fluency": 6,
           "vocabulary": 6,
-          "grammar": 6.5,
+          "grammar": 6,
           "pronunciation": 6
         },
         "referenceNotes": "Clear, fluent, natural Part 1 answers with good lexical variety and accurate tense control."
@@ -1476,20 +1404,20 @@
         "runs": [
           6.5,
           6.5,
-          6.5
+          7
         ],
-        "meanAI": 6.5,
+        "meanAI": 6.67,
         "roundedAI": 6.5,
-        "signedError": 0,
-        "absError": 0,
-        "stdDev": 0,
-        "range": 0,
-        "avgLatencyMs": 26847,
+        "signedError": 0.17,
+        "absError": 0.17,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 24336,
         "lastCriteria": {
-          "fluency": 6.5,
-          "vocabulary": 6.5,
-          "grammar": 6.5,
-          "pronunciation": 6
+          "fluency": 7,
+          "vocabulary": 7,
+          "grammar": 7,
+          "pronunciation": 6.5
         },
         "referenceNotes": "Well-developed (~195 words), natural cohesion, good idiomatic expressions and varied sentence structures."
       },
@@ -1499,17 +1427,17 @@
         "subType": "Part 3",
         "referenceBand": 6.5,
         "runs": [
-          7,
+          6.5,
           7,
           7
         ],
-        "meanAI": 7,
+        "meanAI": 6.83,
         "roundedAI": 7,
-        "signedError": 0.5,
-        "absError": 0.5,
-        "stdDev": 0,
-        "range": 0,
-        "avgLatencyMs": 20090,
+        "signedError": 0.33,
+        "absError": 0.33,
+        "stdDev": 0.236,
+        "range": 0.5,
+        "avgLatencyMs": 24889,
         "lastCriteria": {
           "fluency": 7,
           "vocabulary": 7,
@@ -1526,20 +1454,20 @@
         "runs": [
           6.5,
           6.5,
-          7
+          6.5
         ],
-        "meanAI": 6.67,
+        "meanAI": 6.5,
         "roundedAI": 6.5,
-        "signedError": 0.17,
-        "absError": 0.17,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 32473,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 14688,
         "lastCriteria": {
-          "fluency": 7,
-          "vocabulary": 7,
+          "fluency": 6.5,
+          "vocabulary": 6.5,
           "grammar": 6.5,
-          "pronunciation": 6.5
+          "pronunciation": 6
         },
         "referenceNotes": "Natural, expressive, well-paced answers with accurate idioms and complex clauses."
       },
@@ -1550,16 +1478,16 @@
         "referenceBand": 7,
         "runs": [
           7,
-          6.5,
+          7,
           6.5
         ],
-        "meanAI": 6.67,
-        "roundedAI": 6.5,
-        "signedError": -0.33,
-        "absError": 0.33,
+        "meanAI": 6.83,
+        "roundedAI": 7,
+        "signedError": -0.17,
+        "absError": 0.17,
         "stdDev": 0.236,
         "range": 0.5,
-        "avgLatencyMs": 42349,
+        "avgLatencyMs": 19932,
         "lastCriteria": {
           "fluency": 6.5,
           "vocabulary": 6.5,
@@ -1576,20 +1504,20 @@
         "runs": [
           7,
           7,
-          7.5
+          7
         ],
-        "meanAI": 7.17,
+        "meanAI": 7,
         "roundedAI": 7,
-        "signedError": 0.17,
-        "absError": 0.17,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 52989,
+        "signedError": 0,
+        "absError": 0,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 24736,
         "lastCriteria": {
-          "fluency": 7.5,
-          "vocabulary": 7.5,
-          "grammar": 7.5,
-          "pronunciation": 7
+          "fluency": 7,
+          "vocabulary": 7,
+          "grammar": 7,
+          "pronunciation": 6.5
         },
         "referenceNotes": "Sophisticated, well-structured discussion with nuanced perspectives, natural C1 vocabulary and accurate complex syntax."
       },
@@ -1599,17 +1527,17 @@
         "subType": "Part 1",
         "referenceBand": 7,
         "runs": [
-          7,
+          6.5,
           6.5,
           7
         ],
-        "meanAI": 6.83,
-        "roundedAI": 7,
-        "signedError": -0.17,
-        "absError": 0.17,
+        "meanAI": 6.67,
+        "roundedAI": 6.5,
+        "signedError": -0.33,
+        "absError": 0.33,
         "stdDev": 0.236,
         "range": 0.5,
-        "avgLatencyMs": 62212,
+        "avgLatencyMs": 29719,
         "lastCriteria": {
           "fluency": 7,
           "vocabulary": 7,
@@ -1624,21 +1552,21 @@
         "subType": "Part 2",
         "referenceBand": 7.5,
         "runs": [
-          7,
           6.5,
-          7
+          7,
+          6.5
         ],
-        "meanAI": 6.83,
-        "roundedAI": 7,
-        "signedError": -0.67,
-        "absError": 0.67,
+        "meanAI": 6.67,
+        "roundedAI": 6.5,
+        "signedError": -0.83,
+        "absError": 0.83,
         "stdDev": 0.236,
         "range": 0.5,
-        "avgLatencyMs": 43310,
+        "avgLatencyMs": 19940,
         "lastCriteria": {
-          "fluency": 7,
+          "fluency": 6.5,
           "vocabulary": 6.5,
-          "grammar": 7,
+          "grammar": 6.5,
           "pronunciation": 6.5
         },
         "referenceNotes": "Band 7.5 exemplar (~220 words): vivid descriptive detail, effortless coherence, idiomatic yet natural phrasing, high grammatical accuracy."
@@ -1651,20 +1579,20 @@
         "runs": [
           7.5,
           7.5,
-          7
+          7.5
         ],
-        "meanAI": 7.33,
+        "meanAI": 7.5,
         "roundedAI": 7.5,
-        "signedError": -0.67,
-        "absError": 0.67,
-        "stdDev": 0.236,
-        "range": 0.5,
-        "avgLatencyMs": 48181,
+        "signedError": -0.5,
+        "absError": 0.5,
+        "stdDev": 0,
+        "range": 0,
+        "avgLatencyMs": 15001,
         "lastCriteria": {
-          "fluency": 6.5,
-          "vocabulary": 7,
+          "fluency": 7.5,
+          "vocabulary": 7.5,
           "grammar": 7,
-          "pronunciation": 6.5
+          "pronunciation": 7
         },
         "referenceNotes": "Band 8 exemplar: incisive, well-argued, natural academic spoken register, rich collocations and effortless complex structures."
       }

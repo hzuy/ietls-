@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor HV as Học viên
+    participant FE as Giao diện React
+    participant BE as API Express
+    participant DB as PostgreSQL
+    participant GM as Gemini API (Chính)
+    participant GQ as Groq API (Dự phòng)
+
+    HV->>FE: Mở hộp thoại trợ lý AI và nhập câu hỏi
+    FE->>BE: POST /api/chatbot/chat
+    BE->>BE: Kiểm tra bộ giới hạn 20 tin nhắn mỗi giờ
+
+    alt Vượt giới hạn 20 tin nhắn trong giờ
+        BE-->>FE: Mã 429 kèm thông báo thời điểm có thể tiếp tục
+        FE-->>HV: Hiển thị thông báo giới hạn tần suất
+    else Trong giới hạn cho phép
+        BE->>DB: Nạp lịch sử học tập, band hiện tại và danh mục đề (khi cần)
+        DB-->>BE: Ngữ cảnh cá nhân hóa của học viên
+        BE->>GM: Gửi câu hỏi kèm ngữ cảnh và quy tắc chống thao túng prompt
+        alt Gemini phản hồi thành công
+            GM-->>BE: Nội dung câu trả lời tiếng Việt
+        else Gemini gặp lỗi 429/503 hoặc hết thời gian chờ
+            BE->>GQ: Tự động chuyển sang mô hình dự phòng
+            GQ-->>BE: Nội dung câu trả lời tiếng Việt
+        end
+        BE-->>FE: Trả nội dung tư vấn kèm số lượt còn lại
+        FE-->>HV: Hiển thị câu trả lời trong khung trò chuyện
+    end

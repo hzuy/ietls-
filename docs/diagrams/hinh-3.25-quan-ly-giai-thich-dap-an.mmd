@@ -1,0 +1,45 @@
+sequenceDiagram
+    autonumber
+    actor GV as Giáo viên
+    participant FE as Giao diện React
+    participant BE as API Express
+    participant DB as PostgreSQL
+    participant GM as Gemini API (Chính)
+    participant GQ as Groq API (Dự phòng)
+
+    GV->>FE: Mở khu vực quản lý giải thích của đề
+    FE->>BE: GET /api/admin/exams/{id}/explanation-status
+    BE->>DB: Thống kê số câu đã duyệt, chờ duyệt, lỗi thời và còn thiếu
+    BE-->>FE: Trả tiến độ và danh sách câu cần xử lý
+    FE-->>GV: Hiển thị bảng trạng thái từng câu hỏi
+
+    GV->>FE: Yêu cầu sinh giải thích tự động bằng AI
+    FE->>BE: POST /api/admin/exams/{id}/generate-explanations
+    BE->>BE: Kiểm tra khóa độc quyền theo mã đề thi
+
+    alt Đang có tiến trình sinh giải thích khác chạy trên đề này
+        BE-->>FE: Mã 409 kèm thông báo tránh xung đột
+        FE-->>GV: Hiển thị cảnh báo đang có tiến trình chạy
+    else Cấp khóa thành công
+        loop Từng câu hỏi còn thiếu lời giải
+            BE->>GM: Gửi ngữ cảnh đoạn văn/lời thoại, câu hỏi và đáp án đúng
+            alt Gemini phản hồi JSON hợp lệ
+                GM-->>BE: Lời giải 4 phần kèm trích dẫn bằng chứng
+            else Gemini quá tải hoặc lỗi
+                BE->>GQ: Chuyển sang mô hình dự phòng
+                GQ-->>BE: Lời giải 4 phần kèm trích dẫn bằng chứng
+            end
+            BE->>DB: Lưu bản nháp lời giải vào câu hỏi
+        end
+        BE-->>FE: Trả báo cáo tổng hợp số câu sinh thành công/thất bại
+    end
+
+    alt Giáo viên biên tập lại lời giải một câu
+        GV->>FE: Chỉnh sửa nội dung và lưu
+        FE->>BE: PUT /api/admin/exams/{id}/questions/{qId}/explanation
+        BE->>DB: Lưu nội dung sửa và gắn trạng thái đã được giáo viên chỉnh sửa
+    else Giáo viên duyệt xuất bản lời giải
+        GV->>FE: Bấm duyệt lời giải
+        FE->>BE: POST /api/admin/exams/{id}/questions/{qId}/review-explanation
+        BE->>DB: Chuyển trạng thái sang đã được giáo viên rà soát và mở cho học viên
+    end
