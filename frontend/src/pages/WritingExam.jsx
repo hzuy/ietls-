@@ -6,6 +6,7 @@ import { getPublicSettings } from '../services/adminService'
 import { saveDraft, loadDraft, clearDraft, isDataEmpty } from '../services/draftService'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { queryClient } from '../lib/queryClient'
 import { useBrowserHistoryGuard } from '../hooks/useBrowserHistoryGuard'
 import { Clock, CheckCircle2, RotateCcw, AlertCircle, ChevronRight, X, History, ChevronDown, ChevronUp, FileQuestion, TrendingUp, FileText, Loader2 } from 'lucide-react'
 import ReportIssueButton from '../components/common/ReportIssueButton'
@@ -963,6 +964,8 @@ export default function WritingExam() {
         setGradingTask(null)
         setRetryingTask(null)
         clearTaskError(task.id)
+        queryClient.invalidateQueries({ queryKey: ['userStats'] })
+        queryClient.invalidateQueries({ queryKey: ['myHistory'] })
       } else if (res.status === 'failed') {
         setGradingErrors(prev => ({ ...prev, [task.id]: { error: res.error || 'Lỗi chấm bài AI', answerId: res.answerId ?? answerId } }))
         setGradingTask(null)

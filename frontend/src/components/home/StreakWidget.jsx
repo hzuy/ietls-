@@ -26,6 +26,7 @@ function useHeatmapMatrix(streak = 0, activityMap = {}) {
     const weeks = []
     const monthLabels = []
     let lastSeenMonth = -1
+    const hasActivityData = Boolean(activityMap && Object.keys(activityMap).length > 0)
 
     for (let w = 0; w < WEEKS_COUNT; w++) {
       const days = []
@@ -45,9 +46,10 @@ function useHeatmapMatrix(streak = 0, activityMap = {}) {
 
         let count = activityMap?.[dateKey] || 0
 
-        // Nếu streak > 0 nhưng không có bài tập trong activityMap,
-        // phản ánh các ngày trong chuỗi streak gần đây
-        if (count === 0 && streak > 0 && !isFuture) {
+        // Chỉ tổng hợp ô streak dự phòng khi API không trả về activityMap;
+        // nếu đã có activityMap thật thì tôn trọng chính xác từng ngày (tránh tô xanh
+        // nhầm ngày hôm nay khi streak đang được giữ từ hôm qua).
+        if (!hasActivityData && count === 0 && streak > 0 && !isFuture) {
           const diffDays = Math.floor((today.getTime() - date.getTime()) / (1000 * 60 * 60 * 24))
           if (diffDays >= 0 && diffDays < streak) {
             count = 1

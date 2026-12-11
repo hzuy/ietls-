@@ -7,6 +7,7 @@ import { getSpeakingExam, submitSpeakingExam, getSpeakingStatus, getFullTestStat
 import { saveDraft, loadDraft, clearDraft, isDataEmpty, formatSavedAt } from '../services/draftService'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { queryClient } from '../lib/queryClient'
 import { useBrowserHistoryGuard } from '../hooks/useBrowserHistoryGuard'
 import { useSpeechRecording } from '../hooks/useSpeechRecording'
 import { Mic, X, Square, Play, Pause, AlertCircle, RotateCcw, Eye, Volume2, History, CheckCircle2, ChevronUp, ChevronDown, Share, BookOpen } from 'lucide-react'
@@ -1687,6 +1688,8 @@ export default function SpeakingExam() {
         markPartSubmitting(part.id, false)
         setRetryingPart(prev => (prev === part.id ? null : prev))
         clearPartError(part.id)
+        queryClient.invalidateQueries({ queryKey: ['userStats'] })
+        queryClient.invalidateQueries({ queryKey: ['myHistory'] })
       } else if (res.status === 'failed') {
         clearPollTimer(part.id)
         const failMsg = res.error || 'Lỗi nhận xét AI'

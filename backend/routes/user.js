@@ -29,7 +29,7 @@ router.get('/stats', authMiddleware, learnerOnly, async (req, res) => {
   try {
     const userId = req.user.userId
 
-    const [attempts, writingAnswers, speakingAnswers] = await Promise.all([
+    const [attempts, writingAnswers, speakingAnswers, practiceAttempts] = await Promise.all([
       prisma.attempt.findMany({
         where: { userId, finishedAt: { not: null } },
         select: { score: true, correctCount: true, finishedAt: true, exam: { select: { skill: true } } },
@@ -48,17 +48,29 @@ router.get('/stats', authMiddleware, learnerOnly, async (req, res) => {
         orderBy: { createdAt: 'desc' },
         take: 500,
       }),
+      typeof prisma.practiceAttempt?.findMany === 'function'
+        ? prisma.practiceAttempt.findMany({
+            where: { userId },
+            select: { createdAt: true },
+            orderBy: { createdAt: 'desc' },
+            take: 500,
+          })
+        : Promise.resolve([]),
     ])
 
     const submissions = collectSubmissions({ attempts, writingAnswers, speakingAnswers })
     const { bandBySkill, sampleBySkill, avgBand } = currentBands(submissions)
-    const totalAttempts = submissions.length
+    const totalAttempts = submissions.length + practiceAttempts.length
 
-    const streak = computeStreak(submissions.map(x => x.finishedAt))
+    const activityDates = [
+      ...submissions.map(x => x.finishedAt),
+      ...practiceAttempts.map(p => p.createdAt).filter(Boolean),
+    ]
+    const streak = computeStreak(activityDates)
 
     const activityMap = {}
-    for (const x of submissions) {
-      const key = vnDateKey(x.finishedAt)
+    for (const dt of activityDates) {
+      const key = vnDateKey(dt)
       activityMap[key] = (activityMap[key] || 0) + 1
     }
 

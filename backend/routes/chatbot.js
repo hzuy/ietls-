@@ -9,13 +9,11 @@ const { getGroqModel } = require('../lib/groqClient')
 const { roundBand, ieltsOverall } = require('../lib/scoreUtils')
 const { computeStreak } = require('../lib/streak')
 const { vnStartOfToday } = require('../lib/vnDate')
-const statsMod = require('./stats')
-const statsExports = statsMod.fetchErrorBreakdown ? statsMod : (statsMod.default || statsMod)
 const {
   fetchErrorBreakdown,
   fetchWritingCriteriaStats,
   fetchSpeakingCriteriaStats,
-} = statsExports
+} = require('./stats')
 const { isExplanationVisibleToLearner, filterLearnerExplanation } = require('../services/explanationGeneratorService')
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -170,17 +168,28 @@ async function buildUserContext(userId, { recentCount = RECENT_ATTEMPTS } = {}) 
   })
   if (!user) return null
 
-  const attempts = await prisma.attempt.findMany({
-    where: { userId, finishedAt: { not: null } },
-    orderBy: { finishedAt: 'desc' },
-    take: 300,
-    select: {
-      id: true,
-      score: true,
-      finishedAt: true,
-      exam: { select: { skill: true, title: true, bookNumber: true, testNumber: true, series: { select: { name: true } } } },
-    },
-  })
+  const [attempts, writingDates, speakingDates, practiceDates] = await Promise.all([
+    prisma.attempt.findMany({
+      where: { userId, finishedAt: { not: null } },
+      orderBy: { finishedAt: 'desc' },
+      take: 300,
+      select: {
+        id: true,
+        score: true,
+        finishedAt: true,
+        exam: { select: { skill: true, title: true, bookNumber: true, testNumber: true, series: { select: { name: true } } } },
+      },
+    }),
+    typeof prisma.writingAnswer?.findMany === 'function'
+      ? prisma.writingAnswer.findMany({ where: { userId }, select: { createdAt: true }, orderBy: { createdAt: 'desc' }, take: 300 })
+      : Promise.resolve([]),
+    typeof prisma.speakingAnswer?.findMany === 'function'
+      ? prisma.speakingAnswer.findMany({ where: { userId }, select: { createdAt: true }, orderBy: { createdAt: 'desc' }, take: 300 })
+      : Promise.resolve([]),
+    typeof prisma.practiceAttempt?.findMany === 'function'
+      ? prisma.practiceAttempt.findMany({ where: { userId }, select: { createdAt: true }, orderBy: { createdAt: 'desc' }, take: 300 })
+      : Promise.resolve([]),
+  ])
 
   const skillScores = { reading: [], listening: [], writing: [], speaking: [] }
   const skillCounts = { reading: 0, listening: 0, writing: 0, speaking: 0 }
@@ -195,7 +204,12 @@ async function buildUserContext(userId, { recentCount = RECENT_ATTEMPTS } = {}) 
   const bandBySkill = Object.fromEntries(Object.entries(skillScores).map(([k, v]) => [k, avg(v)]))
   const activeBands = Object.values(bandBySkill).filter(v => v !== null)
   const overallBand = activeBands.length ? ieltsOverall(activeBands) : null
-  const streak = computeStreak(attempts.map(a => a.finishedAt))
+  const streak = computeStreak([
+    ...attempts.map(a => a.finishedAt),
+    ...writingDates.map(w => w.createdAt),
+    ...speakingDates.map(s => s.createdAt),
+    ...practiceDates.map(p => p.createdAt),
+  ].filter(Boolean))
   const weekStart = startOfVnWeek()
   const thisWeek = attempts.filter(a => new Date(a.finishedAt) >= weekStart).length
   const last7Days = attempts.filter(a => Date.now() - new Date(a.finishedAt).getTime() < 7 * DAY_MS).length

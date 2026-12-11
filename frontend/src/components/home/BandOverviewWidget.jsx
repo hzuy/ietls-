@@ -51,6 +51,7 @@ export default function BandOverviewWidget({ stats, isAuthenticated, loading = f
   const bandBySkill = isAuthenticated ? (stats?.bandBySkill ?? null) : null
   const hasAnyScore = bandBySkill && Object.values(bandBySkill).some(v => v != null && v > 0)
   const hasOverall = hasAnyScore && stats?.avgBand != null && stats?.avgBand > 0
+  const totalAttempts = isAuthenticated ? (stats?.totalAttempts ?? 0) : 0
 
   return (
     <div aria-busy={loading || undefined} className={`rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 shadow-xs h-full flex flex-col justify-between min-h-[220px] ${className}`}>
@@ -91,6 +92,19 @@ export default function BandOverviewWidget({ stats, isAuthenticated, loading = f
             <span className="text-[11px] font-mono font-medium text-zinc-500">
               {stats?.totalAttempts ? `${stats.totalAttempts} bài đã nộp` : 'IELTS Scale'}
             </span>
+          </>
+        ) : totalAttempts > 0 ? (
+          <>
+            <p className="text-[11px] text-zinc-400">
+              Đã nộp {totalAttempts} bài · Chưa có band Full Test
+            </p>
+            <button
+              type="button"
+              onClick={() => navigate('/profile?tab=results')}
+              className="text-[11px] font-semibold text-zinc-700 hover:text-zinc-900 cursor-pointer inline-flex items-center gap-1 transition-colors whitespace-nowrap"
+            >
+              Xem phân tích →
+            </button>
           </>
         ) : (
           <>

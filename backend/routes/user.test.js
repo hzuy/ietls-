@@ -15,6 +15,9 @@ const prismaMock = {
   speakingAnswer: {
     findMany: vi.fn().mockResolvedValue([]),
   },
+  practiceAttempt: {
+    findMany: vi.fn().mockResolvedValue([]),
+  },
 }
 
 const prismaPath = require.resolve('../lib/prisma')
@@ -39,6 +42,7 @@ describe('GET /api/user/stats — streak theo ngày lịch Việt Nam', () => {
     prismaMock.attempt.findMany.mockResolvedValue([])
     prismaMock.writingAnswer.findMany.mockResolvedValue([])
     prismaMock.speakingAnswer.findMany.mockResolvedValue([])
+    prismaMock.practiceAttempt.findMany.mockResolvedValue([])
   })
 
   afterEach(() => {
@@ -125,5 +129,28 @@ describe('GET /api/user/stats — streak theo ngày lịch Việt Nam', () => {
     expect(res.body.bandBySkill.speaking).toBe(5.5)
     expect(res.body.avgBand).toBe(6.0)
     expect(res.body.totalAttempts).toBe(2)
+  })
+
+  it('tính streak, activityMap và totalAttempts cho bài luyện đề lẻ (PracticeAttempt)', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-09-16T08:00:00.000Z')) // VN 16/09 15:00
+
+    prismaMock.practiceAttempt.findMany.mockResolvedValue([
+      { createdAt: new Date('2026-09-16T04:00:00.000Z') }, // VN 16/09 11:00
+      { createdAt: new Date('2026-09-15T10:00:00.000Z') }, // VN 15/09 17:00
+    ])
+
+    const res = await request(app)
+      .get('/api/user/stats')
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200)
+
+    expect(res.body.streak).toBe(2)
+    expect(res.body.totalAttempts).toBe(2)
+    expect(res.body.activityMap).toEqual({
+      '2026-09-16': 1,
+      '2026-09-15': 1,
+    })
+    expect(res.body.avgBand).toBe(0)
   })
 })

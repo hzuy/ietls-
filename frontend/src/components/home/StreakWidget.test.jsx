@@ -59,4 +59,31 @@ describe('StreakWidget — Heatmap & Day Streak Banner', () => {
     fireEvent.mouseLeave(todayCell)
     expect(screen.queryByTestId('heatmap-tooltip')).not.toBeInTheDocument()
   })
+
+  it('does not falsely paint today when streak > 0 is carried over from yesterday in activityMap', () => {
+    const today = new Date()
+    const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+
+    const yesterday = new Date(today)
+    yesterday.setDate(today.getDate() - 1)
+    const yesterdayKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`
+
+    render(
+      <StreakWidget
+        streak={1}
+        isAuthenticated={true}
+        activityMap={{ [yesterdayKey]: 5 }}
+      />
+    )
+
+    const todayCell = screen.getByTestId(`heatmap-cell-${todayKey}`)
+    expect(todayCell.className).toContain('bg-[#edeef1]')
+
+    fireEvent.mouseEnter(todayCell)
+    expect(screen.getByText(`Lười quá, không luyện vào ngày ${today.getDate()}/${today.getMonth() + 1}`)).toBeInTheDocument()
+
+    const yesterdayCell = screen.getByTestId(`heatmap-cell-${yesterdayKey}`)
+    fireEvent.mouseEnter(yesterdayCell)
+    expect(screen.getByText(`Luyện 5 lần vào ngày ${yesterday.getDate()}/${yesterday.getMonth() + 1}`)).toBeInTheDocument()
+  })
 })
