@@ -191,4 +191,67 @@ describe('Admin Users & Accounts Role Guards (BUG-21)', () => {
       })
     })
   })
+
+  describe('PUT /api/admin/accounts/:id - Lock & Unlock Staff Account', () => {
+    it('allows admin to lock and unlock a teacher account', async () => {
+      prismaMock.user.findUnique.mockResolvedValueOnce({ role: 'teacher', isLocked: false, deletedAt: null })
+      prismaMock.user.update.mockResolvedValueOnce({
+        id: 2,
+        name: 'Teacher Minh',
+        email: 'teacher@example.com',
+        role: 'teacher',
+        isLocked: true,
+        createdAt: '2026-01-01'
+      })
+
+      const lockRes = await request(app)
+        .put('/api/admin/accounts/2')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ isLocked: true })
+        .expect(200)
+      expect(lockRes.body.isLocked).toBe(true)
+
+      prismaMock.user.findUnique.mockResolvedValueOnce({ role: 'teacher', isLocked: true, deletedAt: null })
+      prismaMock.user.update.mockResolvedValueOnce({
+        id: 2,
+        name: 'Teacher Minh',
+        email: 'teacher@example.com',
+        role: 'teacher',
+        isLocked: false,
+        createdAt: '2026-01-01'
+      })
+
+      const unlockRes = await request(app)
+        .put('/api/admin/accounts/2')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ isLocked: false })
+        .expect(200)
+      expect(unlockRes.body.isLocked).toBe(false)
+    })
+
+    it('rejects locking a soft-deleted staff account with 404', async () => {
+      prismaMock.user.findUnique.mockResolvedValueOnce({ role: 'teacher', isLocked: true, deletedAt: new Date() })
+
+      await request(app)
+        .put('/api/admin/accounts/2')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ isLocked: false })
+        .expect(404)
+
+      expect(prismaMock.user.update).not.toHaveBeenCalled()
+    })
+
+    it('blocks locking the last active admin (409 Conflict)', async () => {
+      prismaMock.user.findUnique.mockResolvedValueOnce({ role: 'admin', isLocked: false, deletedAt: null })
+      prismaMock.user.count.mockResolvedValueOnce(0)
+
+      await request(app)
+        .put('/api/admin/accounts/9')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ isLocked: true })
+        .expect(409)
+
+      expect(prismaMock.user.update).not.toHaveBeenCalled()
+    })
+  })
 })

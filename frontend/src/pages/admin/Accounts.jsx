@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Eye, EyeOff, Pencil, Lock, Unlock, Trash2 } from 'lucide-react'
-import { getAdminAccounts, createAdminAccount, updateAdminAccount, deleteAdminAccount, toggleUserLock } from '../../services/adminService'
+import { getAdminAccounts, createAdminAccount, updateAdminAccount, deleteAdminAccount } from '../../services/adminService'
 import { useToast } from '../../context/ToastContext'
 import { showAlert } from '../../utils/alertUtils'
 import { SkeletonTable } from '../../components/skeletons'
@@ -89,12 +89,14 @@ export default function Accounts() {
   })
 
   const lockMutation = useMutation({
-    mutationFn: (accId) => toggleUserLock(accId),
-    onSuccess: () => {
+    mutationFn: ({ id, isLocked }) => updateAdminAccount(id, { isLocked }),
+    onSuccess: (updated, variables) => {
       queryClient.invalidateQueries({ queryKey: ['admin', 'accounts'] })
+      const locked = updated?.isLocked ?? variables.isLocked
+      showToast(locked ? 'Đã khóa tài khoản' : 'Đã mở khóa tài khoản', 'success')
     },
-    onError: () => {
-      showToast('Lỗi thao tác', 'error')
+    onError: (err) => {
+      showToast(err.response?.data?.message || 'Lỗi thao tác', 'error')
     },
     onSettled: () => {
       setTogglingId(null)
@@ -143,12 +145,12 @@ export default function Accounts() {
     deleteAccountMutation.mutate(confirmDelete.id)
   }
 
-  const executeLock = (accId) => {
+  const executeLock = (accId, nextLocked) => {
     if (lockMutation.isPending) return
     setConfirmLock(null)
     setConfirmUnlock(null)
     setTogglingId(accId)
-    lockMutation.mutate(accId)
+    lockMutation.mutate({ id: accId, isLocked: nextLocked })
   }
 
   const fmtDate = (iso) => iso ? new Date(iso).toLocaleDateString('vi-VN') : '—'
@@ -354,7 +356,7 @@ export default function Accounts() {
           </p>
           <div className="flex gap-2.5 justify-end">
             <button onClick={() => setConfirmLock(null)} disabled={lockMutation.isPending} className="h-9 px-5 rounded-full border border-zinc-200 text-xs sm:text-sm text-zinc-700 hover:bg-zinc-50 font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">Huỷ</button>
-            <button onClick={() => executeLock(confirmLock.id, false)} disabled={lockMutation.isPending} className="h-9 px-5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed inline-flex items-center gap-2">
+            <button onClick={() => executeLock(confirmLock.id, true)} disabled={lockMutation.isPending} className="h-9 px-5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed inline-flex items-center gap-2">
               {lockMutation.isPending && <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />}
               {lockMutation.isPending ? 'Đang xử lý...' : 'Khoá'}
             </button>
@@ -370,7 +372,7 @@ export default function Accounts() {
           </p>
           <div className="flex gap-2.5 justify-end">
             <button onClick={() => setConfirmUnlock(null)} disabled={lockMutation.isPending} className="h-9 px-5 rounded-full border border-zinc-200 text-xs sm:text-sm text-zinc-700 hover:bg-zinc-50 font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">Huỷ</button>
-            <button onClick={() => executeLock(confirmUnlock.id, true)} disabled={lockMutation.isPending} className="h-9 px-5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed inline-flex items-center gap-2">
+            <button onClick={() => executeLock(confirmUnlock.id, false)} disabled={lockMutation.isPending} className="h-9 px-5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed inline-flex items-center gap-2">
               {lockMutation.isPending && <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />}
               {lockMutation.isPending ? 'Đang xử lý...' : 'Mở khoá'}
             </button>

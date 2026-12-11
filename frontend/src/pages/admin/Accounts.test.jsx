@@ -87,11 +87,11 @@ describe('Accounts page — TanStack Query & Skeleton caching', () => {
     expect(screen.getByRole('button', { name: 'Role' })).toHaveTextContent('Admin (Quản lý hệ thống)')
   })
 
-  it('sends only one toggle-lock request and re-disables the row action while it is in flight (modal closes immediately on confirm)', async () => {
+  it('locks a staff account via updateAdminAccount({ isLocked: true }) with single-flight protection', async () => {
     vi.spyOn(adminService, 'getAdminAccounts').mockResolvedValue(mockAccounts)
-    let resolveToggle
-    const togglePromise = new Promise((resolve) => { resolveToggle = resolve })
-    const toggleSpy = vi.spyOn(adminService, 'toggleUserLock').mockReturnValue(togglePromise)
+    let resolveUpdate
+    const updatePromise = new Promise((resolve) => { resolveUpdate = resolve })
+    const updateSpy = vi.spyOn(adminService, 'updateAdminAccount').mockReturnValue(updatePromise)
 
     renderAccounts()
     await screen.findByText('Teacher User')
@@ -101,17 +101,38 @@ describe('Accounts page — TanStack Query & Skeleton caching', () => {
     const confirmBtn = await screen.findByRole('button', { name: 'Khoá' })
 
     fireEvent.click(confirmBtn)
-    await vi.waitFor(() => expect(toggleSpy).toHaveBeenCalledTimes(1))
+    await vi.waitFor(() => expect(updateSpy).toHaveBeenCalledTimes(1))
+    expect(updateSpy).toHaveBeenCalledWith(2, { isLocked: true })
 
     // Modal closes immediately; row action must stay disabled until the mutation settles
-    // so a second click (e.g. a fast double-click) cannot start a second toggle.
+    // so a second click (e.g. a fast double-click) cannot start a second request.
     expect(screen.queryByRole('button', { name: 'Khoá' })).not.toBeInTheDocument()
     expect(lockRowBtn).toBeDisabled()
     fireEvent.click(lockRowBtn)
-    expect(toggleSpy).toHaveBeenCalledTimes(1)
+    expect(updateSpy).toHaveBeenCalledTimes(1)
 
-    resolveToggle({ isLocked: true })
+    resolveUpdate({ ...mockAccounts[1], isLocked: true })
     await vi.waitFor(() => expect(lockRowBtn).not.toBeDisabled())
+    expect(await screen.findByText('Đã khóa tài khoản')).toBeInTheDocument()
+  })
+
+  it('unlocks a locked staff account via updateAdminAccount({ isLocked: false })', async () => {
+    const lockedAccounts = [
+      mockAccounts[0],
+      { ...mockAccounts[1], isLocked: true },
+    ]
+    vi.spyOn(adminService, 'getAdminAccounts').mockResolvedValue(lockedAccounts)
+    const updateSpy = vi.spyOn(adminService, 'updateAdminAccount').mockResolvedValue({ ...mockAccounts[1], isLocked: false })
+
+    renderAccounts()
+    await screen.findByText('Teacher User')
+
+    fireEvent.click(screen.getByTitle('Mở khoá'))
+    const dialogButtons = await screen.findAllByRole('button', { name: 'Mở khoá' })
+    fireEvent.click(dialogButtons[dialogButtons.length - 1])
+
+    await vi.waitFor(() => expect(updateSpy).toHaveBeenCalledWith(2, { isLocked: false }))
+    expect(await screen.findByText('Đã mở khóa tài khoản')).toBeInTheDocument()
   })
 
   it('disables the delete confirm button while the delete mutation is pending, so a double-click sends only one delete request', async () => {

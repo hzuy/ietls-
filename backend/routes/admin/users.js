@@ -302,7 +302,7 @@ router.put('/accounts/:id', authMiddleware, teacherOrAdmin, validate(updateAccou
       return res.status(400).json({ message: 'Không thể tự hạ quyền tài khoản đang đăng nhập' })
     }
     const existingAccount = await prisma.user.findUnique({ where: { id }, select: { role: true, isLocked: true, deletedAt: true } })
-    if (!existingAccount) return res.status(404).json({ message: 'Không tìm thấy tài khoản' })
+    if (!existingAccount || existingAccount.deletedAt) return res.status(404).json({ message: 'Không tìm thấy tài khoản' })
     const deactivatesLastAdmin = existingAccount.role === 'admin' && !existingAccount.isLocked && !existingAccount.deletedAt &&
       ((data.role !== undefined && data.role !== 'admin') || data.isLocked === true)
     if (deactivatesLastAdmin && await countOtherActiveAdmins(id) === 0) {
